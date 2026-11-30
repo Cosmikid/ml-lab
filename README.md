@@ -109,6 +109,17 @@ notes/*.md (RL curriculum modules)
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
 - **Knowledge base:** `rl-modules` (6 module files, uploaded to Open WebUI)
 
+### Notes Vault (Obsidian)
+
+Structure follows a local-first wiki pattern (index + log + wikilinks, no plugins):
+
+- **`index.md`** — catalog of all notes, their topics, and outgoing links
+- **`log.md`** — append-only changelog (newest first): what was added, when, and what it links to
+- **`[[wikilinks]]`** — cross-references between modules (visible in Graph View)
+- **No plugins, no cloud sync** — plain `.md` files, git-versioned, readable anywhere
+
+Rationale: the vault is both Z3PO's knowledge base (RAG) and a human-readable curriculum. One source of truth, two consumers. The index/log pattern keeps it lintable without tooling.
+
 ---
 
 ## Greedy Agent — Epsilon-Greedy Multi-Armed Bandit
