@@ -9,3 +9,4 @@ checkpoints/
 EOF   
 checkpoints/vector_db/
 checkpoints/
+.obsidian/
