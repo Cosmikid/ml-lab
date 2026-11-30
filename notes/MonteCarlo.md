@@ -1,4 +1,4 @@
-Here's **Module 3** — save as `~/projects/ml-lab/notes/MonteCarlo.md`:
+
 
 ```
 \# Module 3: Monte Carlo Learning  
@@ -107,3 +107,4 @@ The Bellman equation is the \*definition\*. MC is the \*estimator\*.
 ```
 
 
+[[TD_Learning]]

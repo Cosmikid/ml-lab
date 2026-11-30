@@ -215,3 +215,6 @@ The next step: pick an environment, implement one algorithm end-to-end, and watc
 
 **Same number, different target.** The critic learns V. The actor learns pi. They work together. 
 
+[[PolicyGradients]]
+
+[[TD_Learning]]

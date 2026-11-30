@@ -101,3 +101,4 @@ DQN solves the **generalization** problem. A2C solves the **speed** problem. The
 
 - The TD error (r + gamma \* max Q\[s'\] - Q\[s,a\]) is the same signal that drives the critic in A2C
 
+[[TD_Learning]]

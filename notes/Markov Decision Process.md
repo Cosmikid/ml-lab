@@ -98,3 +98,4 @@ A bandit is a **degenerate MDP** with:
 
 So everything in Module 1 is a special case of Module 2.
 
+[[MonteCarlo]]

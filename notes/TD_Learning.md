@@ -1,4 +1,4 @@
-Here's **Module 4** — save as `~/projects/ml-lab/notes/TD\_Learning.md`:
+
 
 ```
 \# Module 4: Temporal-Difference Learning  
@@ -122,4 +122,5 @@ Both are \*\*model-free\*\*. Both converge to the right answer. TD is just \*fas
 Module 5 (Policy Gradients) flips the approach: instead of learning a \*\*value function\*\* and deriving a policy from it, you directly learn the \*\*policy\*\* as a parameterized function and optimize it with gradient descent. TD errors become the \*signal\* for the gradient.
 ```
 
-
+[[MonteCarlo]]
+[[PolicyGradients]]
