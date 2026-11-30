@@ -10,3 +10,4 @@
 | PyTorch | Module 6: Implementation | → TD, PG |
 | a2c_cartpole | A2C experiment | → Policy Gradients |
 | Q_Learning | Q-Learning / DQN | → TD Learning |
+| Pendulum | Continuous control (A2C vs SAC) | → PolicyGradients, TD_Learning |

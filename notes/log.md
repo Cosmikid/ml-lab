@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-30] ingest | Pendulum.md
+- Added A2C vs SAC comparison on continuous control
+- Backlinks: → PolicyGradients, → TD_Learning
+
 ## [2026-11-30] ingest | Q_Learning.md
 - Added tabular Q + DQN comparison
 - Backlink: → TD_Learning
