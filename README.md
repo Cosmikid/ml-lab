@@ -1,6 +1,7 @@
-# ml-lab
+Here's the full updated README:
 
-> Local-first machine learning experiments. No cloud dependencies.
+```markdown
+## Local-first machine learning experiments. No cloud dependencies.
 
 A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDNA 2, 18 GB RAM). Everything runs locally — inference, embeddings, vector search.
 
@@ -20,12 +21,14 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 | Ollama | latest | `~/.ollama` |
 | OpenWebUI | v0.13.5 | `~/openwebui/` |
 | numpy | latest | `ml-lab/.venv` |
+| gymnasium | 1.4.0 | `~/openwebui/` (venv) |
+| torch | latest (CPU) | `~/openwebui/` (venv) |
+| Obsidian | latest | flatpak / AppImage |
 
 ### Launch OpenWebUI (Z3PO + RAG)
 
 ```bash
-source ~/openwebui/bin/activate
-DATA_DIR=/home/daily/.open-webui open-webui serve
+~/projects/ml-lab/start-webui.sh
 ```
 
 → **http://localhost:8080** (admin login)
@@ -37,6 +40,20 @@ cd ~/ml_projects/bandits
 pip install numpy  # first time only
 python epsilon_greedy.py
 ```
+
+### Run REINFORCE on CartPole
+
+```bash
+source ~/openwebui/bin/activate
+python3 ~/projects/ml-lab/reinforce_cartpole.py
+```
+
+### Open Obsidian Vault
+
+```bash
+flatpak run md.obsidian.Obsidian
+```
+→ Open folder as vault: `~/projects/ml-lab/notes/`
 
 ---
 
@@ -53,6 +70,7 @@ python epsilon_greedy.py
 │  OpenWebUI v0.13.5 (port 8080)                             │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
+│       │     ├── rl-modules/ (6 module .md files)            │
 │       │     ├── embed.py (chunk + nomic-embed-text)         │
 │       │     ├── ChromaDB (file-based vector store)          │
 │       │     ├── retrieve.py (top-5 chunks)                  │
@@ -60,7 +78,18 @@ python epsilon_greedy.py
 │       │                                                     │
 │       └── Z3PO (agent with Intent)                          │
 │                                                             │
+│  Obsidian vault (~/projects/ml-lab/notes/)                  │
+│       │                                                     │
+│       ├── 01-bandits/ (ε-greedy, UCB1, Thompson Sampling)  │
+│       ├── 02-mdps/                                        │
+│       ├── 03-monte-carlo/                                 │
+│       ├── 04-td-learning/                                 │
+│       ├── 05-policy-gradients/                            │
+│       ├── 06-pytorch/                                     │
+│       └── experiments/ (results, reward curves)            │
+│                                                             │
 │  epsilon_greedy.py (standalone, CPU)                        │
+│  reinforce_cartpole.py (REINFORCE, CPU)                     │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -68,7 +97,7 @@ python epsilon_greedy.py
 ### RAG Pipeline
 
 ```
-data/sample_wiki.md (Karpathy wiki)
+notes/*.md (RL curriculum modules)
     → embed.py (chunk 1500 chars, paragraph-aware + nomic-embed-text 768-dim)
     → ChromaDB (persistent, file-based, no server)
     → retrieve.py (top-5 most relevant chunks)
@@ -78,7 +107,7 @@ data/sample_wiki.md (Karpathy wiki)
 - **`embed.py`** — chunks source files, runs through `nomic-embed-text` (274 MB, GPU), stores in ChromaDB
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Source:** `data/sample_wiki.md` (Karpathy educational materials — Zero to Hero, micrograd, nanoGPT, llm.c, nanochat)
+- **Knowledge base:** `rl-modules` (6 module files, uploaded to Open WebUI)
 
 ---
 
@@ -154,29 +183,91 @@ All four parameters and the return signature correctly retrieved from the source
 
 ---
 
+## REINFORCE on CartPole
+
+### Experiment 1: Single Linear Layer
+
+**Config:** `nn.Linear(4, 2)`, lr=1e-3, 5000 episodes, CPU
+
+| Episode | Reward |
+|---------|--------|
+| 0 | 12 |
+| 100 | 19 |
+| 200 | 29 |
+| 300 | 22 |
+| 400 | 20 |
+| 500 | 45 |
+| 600 | 33 |
+| 700 | 41 |
+| 800 | 16 |
+| 900 | 88 |
+
+**Result:** Slow convergence, high variance. Hit 500 sporadically near the end.
+
+### Experiment 2: Hidden Layer (128 units)
+
+**Config:** `nn.Sequential(Linear(4,128), ReLU, Linear(128,2))`, lr=1e-3, 5000 episodes, CPU
+
+| Episode | Reward |
+|---------|--------|
+| 0 | 14 |
+| 100 | 31 |
+| 200 | 38 |
+| 300 | 63 |
+| 400 | 94 |
+| 500 | 22 |
+| 600 | 84 |
+| 700 | 273 |
+| 800 | 147 |
+| 900 | 180 |
+| **1000** | **500** |
+| 1100 | 225 |
+| 1200 | 273 |
+| **1300** | **500** |
+
+**Result:** Hit 500 (max) by episode 1000. Wobble (500→225→500) is classic REINFORCE variance — full-return gradient is unbiased but noisy.
+
+### Key Observations
+
+| Observation | RL Concept |
+|-------------|-----------|
+| Hits 500, then drops to 20 | **High variance** in REINFORCE (full-return gradient) |
+| Gets better over time but wobbly | Unbiased but noisy → converges slowly |
+| Hidden layer converges 3× faster | Policy needs capacity to represent the mapping |
+| Would be smoother with A2C/PPO | **TD error as advantage** reduces variance (Module 5) |
+
+### Next Steps
+
+- [ ] Lower LR to 3e-4 to reduce wobble
+- [ ] Implement A2C (actor-critic with TD error baseline)
+- [ ] Implement PPO (clipped surrogate objective)
+- [ ] Try Pendulum-v1 (continuous actions — requires policy gradients)
+
+---
+
 ## RL Curriculum — Roadmap
 
 Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems).
 
-| # | Module | Core Concepts | What Z3PO Learns |
-|---|--------|---------------|-----------------|
-| **1** | **Multi-Armed Bandits** | Explore vs Exploit, Epsilon-Greedy, UCB, Thompson Sampling | The fundamental trade-off: *try new things* or *stick with what works?* |
-| **2** | **Markov Decision Processes** | Bellman Equations, State-Action Value (Q), Policy, Discount Factor (gamma) | The casino gets *states*. Today's choice shapes tomorrow's options. |
-| **3** | **Monte Carlo Learning** | Model-free, On-policy vs Off-policy, Episode-based estimation | The agent learns by *doing* — no model of the world needed. |
-| **4** | **Temporal-Difference Learning** | Q-Learning, SARSA, Bootstrapping, One-step vs Multi-step | The agent updates estimates *mid-episode*. Faster, more efficient. |
-| **5** | **Policy Gradients** | REINFORCE, Baselines, Actor-Critic | The agent learns *behavior* directly. The policy is what gets optimized. |
-| **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on the 680M. |
+| # | Module | Core Concepts | What Z3PO Learns | Status |
+|---|--------|---------------|-----------------|--------|
+| **1** | **Multi-Armed Bandits** | Explore vs Exploit, Epsilon-Greedy, UCB, Thompson Sampling | The fundamental trade-off: *try new things* or *stick with what works?* | ✅ Complete |
+| **2** | **Markov Decision Processes** | Bellman Equations, State-Action Value (Q), Policy, Discount Factor (gamma) | The casino gets *states*. Today's choice shapes tomorrow's options. | ✅ Complete |
+| **3** | **Monte Carlo Learning** | Model-free, On-policy vs Off-policy, Episode-based estimation | The agent learns by *doing* — no model of the world needed. | ✅ Complete |
+| **4** | **Temporal-Difference Learning** | Q-Learning, SARSA, Bootstrapping, One-step vs Multi-step | The agent updates estimates *mid-episode*. Faster, more efficient. | ✅ Complete |
+| **5** | **Policy Gradients** | REINFORCE, Baselines, Actor-Critic, PPO | The agent learns *behavior* directly. The policy is what gets optimized. | ✅ Complete |
+| **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
 
 ### Practical Plan
 
-| Module | What We Build | Runs On |
-|--------|--------------|---------|
-| #1 Bandits | Epsilon-greedy + UCB in Python, 10 arms, plot regret | CPU |
-| #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU |
-| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU |
-| #4 TD | Q-Learning on CartPole (Gymnasium) | CPU / GPU |
-| #5 Policy Gradients | REINFORCE on CartPole, then Pendulum | **GPU (680M)** |
-| #6 PyTorch | Neural network policy, Actor-Critic, PPO | **GPU (680M)** |
+| Module | What We Build | Runs On | Status |
+|--------|--------------|---------|--------|
+| #1 Bandits | Epsilon-greedy + UCB + Thompson Sampling in Python, 10 arms, plot regret | CPU | ✅ Done |
+| #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU | ⬜ |
+| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU | ⬜ |
+| #4 TD | Q-Learning on CartPole (Gymnasium) | CPU | ⬜ |
+| #5 Policy Gradients | REINFORCE on CartPole, then Pendulum | CPU | 🔄 REINFORCE done |
+| #6 PyTorch | Neural network policy, Actor-Critic, PPO | CPU | ⬜ |
 
 ### Z3PO ↔ RL Mapping
 
@@ -188,6 +279,32 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | User feedback / task success | Reward (r) |
 | Learning from past conversations | Experience replay / TD updates |
 | Choosing between responses | Explore vs Exploit |
+
+---
+
+## Z3PO Knowledge Base — Test Questions
+
+Each module has a verification question that tests whether Z3PO's RAG retrieval is pulling from the correct chunk.
+
+| Module | Test Question | Why It Works |
+|--------|--------------|--------------|
+| **1: Bandits** | "What was the empirical MAE for Thompson Sampling vs UCB1 vs epsilon-greedy in our experiments, and why does Thompson Sampling have the best regret?" | Specific MAE numbers (0.018, 0.037) only exist in our notes. Tests retrieval of the comparison table + explanation. |
+| **2: MDP** | "According to our notes, how is a bandit a special case of an MDP, and what does the Bellman equation collapse to in that case?" | The "degenerate MDP" framing and `V(s₀) = max_a R(s₀, a)` is our notes' language. Tests the "Connection to Module 1" section. |
+| **3: Monte Carlo** | "What's the difference between first-visit and every-visit Monte Carlo, and what's the importance sampling weight used for off-policy MC?" | First-visit/every-visit distinction + the formula `C(s) = G_t × (π(a|s) / b(a|s))` is specific to our notes. |
+| **4: TD Learning** | "What's the bias-variance tradeoff between MC and TD(0), and why does TD have lower variance?" | Tests the comparison table and the "one-step bootstrap vs full episode noise" explanation. |
+| **5: Policy Gradients** | "In RLHF what is the state, the action, and the reward? And what is the PPO clip loss formula?" | The state/action/reward mapping for LLMs + the PPO clip formula is our notes' specific framing. |
+| **6: PyTorch** | "What's the difference between how the TD error is used in Module 4 vs Module 5?" | Tests the "same number, different target" connection at the bottom of the notes. |
+
+### Retrieval Results (Nov 29–30, 2026)
+
+| Module | Result |
+|--------|--------|
+| 1: Bandits | ✅ Pulled MAE numbers + explained conjugate prior |
+| 2: MDP | ✅ Pulled all three bullet points + added explanation |
+| 3: Monte Carlo | ✅ Pulled formula + first-visit/every-visit + on/off-policy |
+| 4: TD Learning | ✅ Pulled bias-variance table + explained lower variance |
+| 5: Policy Gradients | ✅ Pulled state/action/reward mapping + PPO clip formula |
+| 6: PyTorch | ⬜ Pending |
 
 ---
 
@@ -203,12 +320,8 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | Karpathy Wiki | Ground the agent in real knowledge |
 | RAG Pipeline | Memory ≠ context window |
 | Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
-| RL Curriculum (next) | The agent doesn't just know — it *learns* |
+| RL Curriculum (6 modules) | The agent doesn't just know — it *learns* |
+| REINFORCE CartPole | You felt the variance. Now you know why A2C exists. |
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 ```
-
----
-
-Good luck — you've got this. 🤙
-
