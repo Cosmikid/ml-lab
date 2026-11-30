@@ -294,6 +294,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **4: TD Learning** | "What's the bias-variance tradeoff between MC and TD(0), and why does TD have lower variance?" | Tests the comparison table and the "one-step bootstrap vs full episode noise" explanation. |
 | **5: Policy Gradients** | "In RLHF what is the state, the action, and the reward? And what is the PPO clip loss formula?" | The state/action/reward mapping for LLMs + the PPO clip formula is our notes' specific framing. |
 | **6: PyTorch** | "What's the difference between how the TD error is used in Module 4 vs Module 5?" | Tests the "same number, different target" connection at the bottom of the notes. |
+| **7: A2C** | "In A2C, why does the critic use a higher learning rate than the actor, and what happens if the critic loss stays high?" | Tests the LR asymmetry rationale + the "critic must be good enough" dependency. |   
 
 ### Retrieval Results (Nov 29–30, 2026)
 
@@ -305,6 +306,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | 4: TD Learning | ✅ Pulled bias-variance table + explained lower variance |
 | 5: Policy Gradients | ✅ Pulled state/action/reward mapping + PPO clip formula |
 | 6: PyTorch | ✅ Pulled "same number, different target" + actor/critic distinction |
+| 7: A2C | ✅ Pulled LR rationale + critic loss consequences + TD error dependency |   
 ---
 
 ## A2C on CartPole
@@ -354,7 +356,6 @@ Episode 3: 500 steps
 Episode 4: 500 steps
 Episode 5: 500 steps
 ```
-
 ### Custom A2C vs SB3 A2C
 
 | | Custom A2C | SB3 A2C |
@@ -376,6 +377,45 @@ Episode 5: 500 steps
 ### Lesson Logged
 
 > A2C is harder than the textbook makes it look. The critic is a moving target that bootstraps from itself. One update per episode is not enough. The debugging process (6 attempts) taught more than any clean run would have. You now understand *why* gradient clipping, shared trunks, and GAE exist.
+
+## Q-Learning & DQN on CartPole
+
+### Experiment 5: Tabular Q-Learning (10 bins, 10,000 states)
+
+**Config:** n_bins=10, alpha=0.1, gamma=0.99, eps decay 0.995, 5000 episodes, CPU
+
+| Episode | Eval (greedy) | Epsilon |
+|---------|--------------|---------|
+| 0 | 10 | 0.995 |
+| 400 | 139 | 0.134 |
+| 1600 | 206 | 0.010 |
+| 3600 | 423 | 0.010 |
+
+**Test (greedy):** 34, 69, 31, 118, 34 steps
+
+**Result: BROKEN.** 10,000 states, most unvisited. Greedy policy is random in unexplored regions.
+
+### Experiment 6: DQN (SB3)
+
+| Timesteps | Result |
+|-----------|--------|
+| 50k | 69-103 steps |
+| 200k | 157-175 steps |
+| 500k | 18-32 steps (overtrained) |
+
+**Result: Converges slowly, overfits at high timesteps. Wrong tool for CartPole.**
+
+### Full Comparison
+
+| Method | Best Result | Timesteps | Verdict |
+|--------|------------|-----------|---------|
+| **A2C (SB3)** | **500 x 5** | 50k (48 sec) | Best for small discrete/continuous |
+| **DQN (SB3)** | ~160 | 200k | Overkill; shines on Atari/robotics |
+| **Tabular Q** | Broken | 5000 episodes | Only works < ~1000 states |
+
+### Lesson Logged
+
+> Tabular Q can't scale. DQN scales but is slower on simple tasks. A2C is the sweet spot for small environments. Each tool for a different job — CartPole is too simple for DQN to shine.   
 
 ## The Through-Line
 
