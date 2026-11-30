@@ -266,7 +266,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU | ⬜ |
 | #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU | ⬜ |
 | #4 TD | Q-Learning on CartPole (Gymnasium) | CPU | ⬜ |
-| #5 Policy Gradients | REINFORCE on CartPole, then Pendulum | CPU | 🔄 REINFORCE done |
+| #5 Policy Gradients | REINFORCE + A2C (custom + SB3) on CartPole | CPU | ✅ Done |
 | #6 PyTorch | Neural network policy, Actor-Critic, PPO | CPU | ⬜ |
 
 ### Z3PO ↔ RL Mapping
@@ -304,9 +304,78 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | 3: Monte Carlo | ✅ Pulled formula + first-visit/every-visit + on/off-policy |
 | 4: TD Learning | ✅ Pulled bias-variance table + explained lower variance |
 | 5: Policy Gradients | ✅ Pulled state/action/reward mapping + PPO clip formula |
-| 6: PyTorch | ⬜ Pending |
-
+| 6: PyTorch | ✅ Pulled "same number, different target" + actor/critic distinction |
 ---
+
+## A2C on CartPole
+
+### Experiment 3: Custom A2C (Shared Trunk, Gradient Clipping)
+
+**Config:** Shared trunk (2×128 ReLU), separate actor/critic heads, lr=3e-4, clip_norm=0.5, 3000 episodes, CPU
+
+| Episode | Reward | Value Loss |
+|---------|--------|------------|
+| 0 | 9 | 1.02 |
+| 500 | 46 | 6.08 |
+| 900 | 211 | 4.14 |
+| 1500 | **500** | 3.40 |
+| 2000 | 73 | 5.20 |
+| 2500 | 102 | 0.38 |
+| 2900 | 216 | 0.56 |
+
+**Result:** Hit 500 at episode 1500. Still wobbly (500 → 60 → 500). Value loss spikes to 83.8.
+
+### Debugging Log (the real lesson)
+
+| Attempt | Bug | Fix |
+|---------|-----|-----|
+| 1 | `.item()` severed computation graph → `RuntimeError: does not require grad` | Store tensors, call `.item()` only in TD loop |
+| 2 | Separate actor/critic, lr_critic=1e-3 → critic oscillated (0.3 → 28 → 0.3) | Lower lr_critic to 3e-4 |
+| 3 | lr_critic=3e-4 → critic too slow, stuck at reward ~10 for 2700 episodes | Add gradient clipping, raise lr back |
+| 4 | Gradient clipping + lr_critic=1e-3 → still oscillated (critic chasing own bootstrap) | Switch to shared trunk architecture |
+| 5 | Shared trunk, normalized advantages as critic target → value loss exploded (50 → 897) | Use raw TD targets: `r + γV(s')` |
+| 6 | Shared trunk, raw TD targets → hit 500, still wobbly | Accept: single-update-per-episode is inherently noisy |
+
+### Experiment 4: SB3 A2C (stable-baselines3)
+
+**Config:** `A2C("MlpPolicy")`, 50,000 timesteps, default hyperparams, CPU
+
+**Training metrics (final):**
+- `value_loss: 2.45e-06`
+- `policy_loss: -6.26e-05`
+- `entropy_loss: -0.147`
+- `time_elapsed: 48 sec`
+
+**Test episodes (post-training):**
+```
+Episode 1: 500 steps
+Episode 2: 500 steps
+Episode 3: 500 steps
+Episode 4: 500 steps
+Episode 5: 500 steps
+```
+
+### Custom A2C vs SB3 A2C
+
+| | Custom A2C | SB3 A2C |
+|---|---|---|
+| **Timesteps** | ~150k (3000 episodes) | 50k |
+| **Final reward** | Wobbly (50–500) | **500 × 5** |
+| **Value loss** | Oscillated (0.2 → 83.8) | **2.45e-06** |
+| **Time** | ~3 min | **48 sec** |
+| **Updates per rollout** | 1 | Multiple (every 20 steps) |
+| **Advantage estimate** | Raw TD error | GAE (λ-weighted multi-step) |
+
+### Why SB3 Wins
+
+- **Multiple gradient updates per rollout** — averages out single-step noise
+- **GAE (Generalized Advantage Estimation)** — smoother advantage than raw one-step TD
+- **Entropy bonus scheduling** — controlled exploration that decays over training
+- **Proper vectorization** — batched forward passes, better gradient estimates
+
+### Lesson Logged
+
+> A2C is harder than the textbook makes it look. The critic is a moving target that bootstraps from itself. One update per episode is not enough. The debugging process (6 attempts) taught more than any clean run would have. You now understand *why* gradient clipping, shared trunks, and GAE exist.
 
 ## The Through-Line
 
@@ -322,6 +391,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
 | RL Curriculum (6 modules) | The agent doesn't just know — it *learns* |
 | REINFORCE CartPole | You felt the variance. Now you know why A2C exists. |
+| A2C debugging (6 attempts) | The critic is a moving target. Clipping, shared trunks, and GAE exist for a reason. |   
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 ```
