@@ -437,3 +437,54 @@ Episode 5: 500 steps
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 ```
+
+---
+
+## Pendulum-v1 (Continuous Actions)
+
+### Why This Environment Is Different
+
+CartPole: action = 2 choices (left/right). Pendulum: action = **any number from -1.0 to +1.0** (torque). No Q-table, no DQN. Only policy gradients work.
+
+### Experiment 7: A2C on Pendulum (500k timesteps)
+
+| Episode | Reward |
+|---------|--------|
+| 1 | -922.4 |
+| 2 | -988.3 |
+| 3 | -651.8 |
+| 4 | -943.6 |
+| 5 | -650.0 |
+
+### Experiment 8: SAC on Pendulum (500k timesteps)
+
+| Episode | Reward |
+|---------|--------|
+| 1 | -242.6 |
+| 2 | -120.3 |
+| 3 | -128.6 |
+| 4 | -124.1 |
+| 5 | -121.5 |
+
+### Why SAC Wins on Continuous Control
+
+| | A2C | SAC |
+|---|-----|-----|
+| **Policy** | Stochastic (Gaussian) | Deterministic + exploration noise |
+| **Objective** | Maximize reward | Maximize reward + entropy |
+| **Critic** | One | Two (twin Q-networks) |
+| **Best for** | Discrete actions | **Continuous actions, robotics** |
+
+### Full Method Comparison
+
+| Method | CartPole | Pendulum | Best For |
+|--------|----------|----------|----------|
+| Tabular Q | Broken | N/A | < 1000 states |
+| DQN | ~160 (slow) | N/A | Pixel inputs, Atari |
+| **A2C** | **500 x 5** (48 sec) | -650 to -1000 | Discrete actions |
+| **SAC** | N/A | **-120 to -242** | **Continuous actions** |
+
+### Lesson Logged
+
+> Each algorithm is a tool for a specific job. A2C for discrete. SAC for continuous. Tabular Q can't scale. DQN is overkill on simple tasks. Knowing which tool to reach for is the skill.
+EOF   
