@@ -308,7 +308,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **5: Policy Gradients** | "In RLHF what is the state, the action, and the reward? And what is the PPO clip loss formula?" | The state/action/reward mapping for LLMs + the PPO clip formula is our notes' specific framing. |
 | **6: PyTorch** | "What's the difference between how the TD error is used in Module 4 vs Module 5?" | Tests the "same number, different target" connection at the bottom of the notes. |
 | **7: A2C** | "In A2C, why does the critic use a higher learning rate than the actor, and what happens if the critic loss stays high?" | Tests the LR asymmetry rationale + the "critic must be good enough" dependency. |
-| **8: Q-Learning/DQN** | "According to our notes, why did tabular Q-Learning fail on CartPole, and why is DQN the wrong tool for this environment even though it scales?" | Tests the specific failure mode (10k states, unvisited → Q=0) + the "generalization vs speed" distinction. | 
+| **8: Q-Learning/DQN** | "According to our notes, why did tabular Q-Learning fail on CartPole, and why is DQN the wrong tool for this environment even though it scales?" | Tests the specific failure mode (10k states, unvisited → Q=0) + the "generalization vs speed" distinction. |
+| **9: PPO** | "According to our notes, at what episode did PPO first hit 500, what was the wall time, and why does PPO produce a clean 500×5 eval while A2C custom wobbles?" | Episode 1100, 2m 30s, and the 500→60→500 A2C pattern are specific to our notes. Tests cross-note retrieval (PPO + A2C). |   
 
 ### Retrieval Results (Nov 29–30, 2026)
 
@@ -322,6 +323,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | 6: PyTorch | ✅ Pulled "same number, different target" + actor/critic distinction |
 | 7: A2C | ✅ Pulled LR rationale + critic loss consequences + TD error dependency | 
 | 8: Q-Learning/DQN | ✅ Pulled failure mode + non-uniform distribution + "wrong tool" conclusion |  
+| 9: PPO | ✅ Pulled ep 1100, 2m 30s, clip formula + A2C wobble cross-reference |   
 ---
 
 ## A2C on CartPole
