@@ -1,5 +1,17 @@
 # Log
 
+## [2026-12-02] ingest | ppo_cartpole.md
+- Added PPO experiment, 500×5 in 2m30s, first 500 at ep 1100
+- Backlink: → PolicyGradients, a2c_cartpole   
+
+## [2026-12-01] session | z3po-api-session.md
+- Logged GBrain decision, API setup, vault updates
+- Backlink: → z3po-api, z3po-api-startup   
+
+## [2026-12-01] ingest | z3po-api.md + z3po-api-startup.md
+- Added FastAPI endpoint reference + uvicorn startup troubleshooting
+- Backlink: → z3po-api-startup → z3po-api   
+
 ## [2026-11-30] ingest | Pendulum.md
 - Added A2C vs SAC comparison on continuous control
 - Backlinks: → PolicyGradients, → TD_Learning

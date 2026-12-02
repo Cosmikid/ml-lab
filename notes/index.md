@@ -11,3 +11,7 @@
 | a2c_cartpole | A2C experiment | → Policy Gradients |
 | Q_Learning | Q-Learning / DQN | → TD Learning |
 | Pendulum | Continuous control (A2C vs SAC) | → PolicyGradients, TD_Learning |
+| z3po-api | FastAPI endpoint reference (POST /ask) | → Z3PO RAG |
+| z3po-api-startup | Uvicorn startup + venv activation | → z3po-api |   
+| z3po-api-session | Session log: API setup + GBrain decision | → z3po-api, z3po-api-startup |   
+| ppo_cartpole | PPO experiment (clipped surrogate + GAE) | → PolicyGradients, a2c_cartpole |   

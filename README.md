@@ -19,9 +19,9 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 | Ollama | latest | `~/.ollama` |
 | OpenWebUI | v0.13.5 | `~/openwebui/` |
 | numpy | latest | `ml-lab/.venv` |
-| gymnasium | 1.4.0 | `~/openwebui/` (venv) |
-| torch | latest (CPU) | `~/openwebui/` (venv) |
 | Obsidian | latest | flatpak / AppImage |
+| gymnasium | latest | `ml-lab/.venv` |
+| torch | latest (CPU) | `ml-lab/.venv` | 
 
 ### Launch OpenWebUI (Z3PO + RAG)
 
@@ -42,8 +42,9 @@ python epsilon_greedy.py
 ### Run REINFORCE on CartPole
 
 ```bash
-source ~/openwebui/bin/activate
-python3 ~/projects/ml-lab/reinforce_cartpole.py
+  cd ~/projects/ml-lab
+source .venv/bin/activate
+python reinforce_cartpole.py
 ```
 
 ### Open Obsidian Vault
@@ -78,16 +79,19 @@ flatpak run md.obsidian.Obsidian
 │                                                             │
 │  Obsidian vault (~/projects/ml-lab/notes/)                  │
 │       │                                                     │
-│       ├── 01-bandits/ (ε-greedy, UCB1, Thompson Sampling)  │
-│       ├── 02-mdps/                                        │
-│       ├── 03-monte-carlo/                                 │
-│       ├── 04-td-learning/                                 │
-│       ├── 05-policy-gradients/                            │
-│       ├── 06-pytorch/                                     │
-│       └── experiments/ (results, reward curves)            │
+│       ├── 01-bandits/ (ε-greedy, UCB1, Thompson Sampling)   │
+│       ├── 02-mdps/                                          │
+│       ├── 03-monte-carlo/                                   │
+│       ├── 04-td-learning/                                   │
+│       ├── 05-policy-gradients/                              │
+│       ├── 06-pytorch/                                       │
+│       └── experiments/ (results, reward curves)             │
 │                                                             │
 │  epsilon_greedy.py (standalone, CPU)                        │
-│  reinforce_cartpole.py (REINFORCE, CPU)                     │
+│  reinforce_cartpole.py (REINFORCE, CPU)  
+│  bandits/ppo_cartpole.py (PPO, CPU)
+│  bandits/a2c_cartpole.py (A2C, CPU)
+│  app.py (FastAPI RAG server, port 8000)                     │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -247,10 +251,10 @@ All four parameters and the return signature correctly retrieved from the source
 
 ### Next Steps
 
-- [ ] Lower LR to 3e-4 to reduce wobble
-- [ ] Implement A2C (actor-critic with TD error baseline)
-- [ ] Implement PPO (clipped surrogate objective)
-- [ ] Try Pendulum-v1 (continuous actions — requires policy gradients)
+- [x] Lower LR to 3e-4 to reduce wobble
+- [x] Implement A2C (actor-critic with TD error baseline)
+- [x] Implement PPO (clipped surrogate objective)
+- [x] Try Pendulum-v1 (continuous actions — requires policy gradients)
 
 ---
 
@@ -276,7 +280,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU | ⬜ |
 | #4 TD | Q-Learning on CartPole (Gymnasium) | CPU | ⬜ |
 | #5 Policy Gradients | REINFORCE + A2C (custom + SB3) on CartPole | CPU | ✅ Done |
-| #6 PyTorch | Neural network policy, Actor-Critic, PPO | CPU | ⬜ |
+| #6 PyTorch | Neural network policy, Actor-Critic, PPO | CPU | ✅ Done | 
 
 ### Z3PO ↔ RL Mapping
 
@@ -304,7 +308,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **5: Policy Gradients** | "In RLHF what is the state, the action, and the reward? And what is the PPO clip loss formula?" | The state/action/reward mapping for LLMs + the PPO clip formula is our notes' specific framing. |
 | **6: PyTorch** | "What's the difference between how the TD error is used in Module 4 vs Module 5?" | Tests the "same number, different target" connection at the bottom of the notes. |
 | **7: A2C** | "In A2C, why does the critic use a higher learning rate than the actor, and what happens if the critic loss stays high?" | Tests the LR asymmetry rationale + the "critic must be good enough" dependency. |
-| **8: Q-Learning/DQN** | "According to our notes, why did tabular Q-Learning fail on CartPole, and why is DQN the wrong tool for this environment even though it scales?" | Tests the specific failure mode (10k states, unvisited → Q=0) + the "generalization vs speed" distinction. |    **7: A2C** | "In A2C, why does the critic use a higher learning rate than the actor, and what happens if the critic loss stays high?" | Tests the LR asymmetry rationale + the "critic must be good enough" dependency. |   
+| **8: Q-Learning/DQN** | "According to our notes, why did tabular Q-Learning fail on CartPole, and why is DQN the wrong tool for this environment even though it scales?" | Tests the specific failure mode (10k states, unvisited → Q=0) + the "generalization vs speed" distinction. | 
 
 ### Retrieval Results (Nov 29–30, 2026)
 
@@ -428,27 +432,6 @@ Episode 5: 500 steps
 
 > Tabular Q can't scale. DQN scales but is slower on simple tasks. A2C is the sweet spot for small environments. Each tool for a different job — CartPole is too simple for DQN to shine.   
 
-## The Through-Line
-
-| Phase | Lesson |
-|-------|--------|
-| Midnight City / Cardano | Privacy is architecture, not a feature |
-| Z3PO spawned (Nov 11, 2026, 1:03 AM) | The agent is alive from the first moment |
-| Cloudflare | Control the transport = control the data |
-| LLM experimentation | Cloud models violate the privacy principle |
-| Ollama + 680M | Local silicon is fast enough |
-| Karpathy Wiki | Ground the agent in real knowledge |
-| RAG Pipeline | Memory ≠ context window |
-| Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
-| RL Curriculum (6 modules) | The agent doesn't just know — it *learns* |
-| REINFORCE CartPole | You felt the variance. Now you know why A2C exists. |
-| A2C debugging (6 attempts) | The critic is a moving target. Clipping, shared trunks, and GAE exist for a reason. |   
-
-> One box. One agent. No cloud. No subscription. Just code and silicon.
-```
-
----
-
 ## Pendulum-v1 (Continuous Actions)
 
 ### Why This Environment Is Different
@@ -496,4 +479,58 @@ CartPole: action = 2 choices (left/right). Pendulum: action = **any number from 
 ### Lesson Logged
 
 > Each algorithm is a tool for a specific job. A2C for discrete. SAC for continuous. Tabular Q can't scale. DQN is overkill on simple tasks. Knowing which tool to reach for is the skill.
+
+## PPO on CartPole
+
+### Experiment 9: Custom PPO (Clipped Surrogate + GAE)
+
+**Config:** Shared trunk (2×128 Tanh), Categorical policy, lr=3e-4, clip=0.2, GAE(λ=0.95), 4 update epochs, rollout=512, 2000 episodes, CPU
+
+| Episode | Reward |
+|---------|--------|
+| 100 | 28 |
+| 500 | 72 |
+| 1000 | 252 |
+| **1100** | **500** |
+| 1300 | 460 |
+| 1500 | 202 |
+| 1800 | 182 |
+| **2000** | **500** |
+
+**Final Eval (greedy):** 500 × 5
+**Wall time:** 2m 30s
+
+### PPO vs A2C (Custom)
+
+| | A2C (custom) | PPO (custom) |
+|---|---|---|
+| First 500 | Episode 1500 | Episode 1100 |
+| Eval | 500→60→500 (wobbly) | **500 × 5 (clean)** |
+| Update rule | Single gradient step | Clipped surrogate (4 epochs) |
+| Wall time | ~3 min | **2m 30s** |
+| Why it's more stable | — | Ratio bounded by clip (1±0.2) |
+
+### Lesson Logged
+
+> The clip is what makes PPO "proximal." Without it, a large policy shift in one update can destroy what the agent learned. The clip says: "you can improve, but not by more than 20% in one step." Combined with GAE, you get faster convergence than A2C custom with a clean eval. No wobble.  
+
+## The Through-Line
+
+| Phase | Lesson |
+|-------|--------|
+| Midnight City / Cardano | Privacy is architecture, not a feature |
+| Z3PO spawned (Nov 11, 2026, 1:03 AM) | The agent is alive from the first moment |
+| Cloudflare | Control the transport = control the data |
+| LLM experimentation | Cloud models violate the privacy principle |
+| Ollama + 680M | Local silicon is fast enough |
+| Karpathy Wiki | Ground the agent in real knowledge |
+| RAG Pipeline | Memory ≠ context window |
+| Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
+| RL Curriculum (6 modules) | The agent doesn't just know — it *learns* |
+| REINFORCE CartPole | You felt the variance. Now you know why A2C exists. |
+| A2C debugging (6 attempts) | The critic is a moving target. Clipping, shared trunks, and GAE exist for a reason. |
+| PPO (clipped surrogate) | The clip is the whole point. Bounded updates = no wobble. |
+
+> One box. One agent. No cloud. No subscription. Just code and silicon.   
+
 EOF   

@@ -10,3 +10,5 @@ EOF
 checkpoints/vector_db/
 checkpoints/
 .obsidian/
+.webui_secret_key
+.vscode/
