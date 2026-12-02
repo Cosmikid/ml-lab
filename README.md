@@ -269,7 +269,7 @@ All four parameters and the return signature correctly retrieved from the source
 ### Value Function
 
 ```
- -1   +0.914  +1.076  +1.240
+-1   +0.914  +1.076  +1.240
 +0.914 +1.080 +1.281  +1.488
 +1.076 +1.281 +1.514  +1.776
 +1.240 +1.488 +1.776  +1
@@ -278,10 +278,12 @@ All four parameters and the return signature correctly retrieved from the source
 
 ### Optimal Policy
 
-· → ↓ ↓
-↓ ↓ ↓ ↓
-→ → ↓ ↓
-→ → → ·
+```
+ ·    →     ↓     ↓
+ ↓    ↓     ↓     ↓
+ →    →     ↓     ↓
+ →    →     →     ·
+```
 
 
 ### Key Insight
