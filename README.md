@@ -258,6 +258,39 @@ All four parameters and the return signature correctly retrieved from the source
 
 ---
 
+## Gridworld — Value Iteration (Module 2)
+
+### Experiment: 4×4 Gridworld (Stochastic, CPU)
+
+**Config:** 4×4 grid, γ=0.9, step reward=-0.04, 80/10/10 transitions, terminal: (0,0)=-1, (3,3)=+1
+
+**Converged.** Bellman equation verified (Δ = 1.76e-07).
+
+### Value Function
+
+```
+ -1   +0.914  +1.076  +1.240
++0.914 +1.080 +1.281  +1.488
++1.076 +1.281 +1.514  +1.776
++1.240 +1.488 +1.776  +1
+``` 
+
+
+### Optimal Policy
+
+· → ↓ ↓
+↓ ↓ ↓ ↓
+→ → ↓ ↓
+→ → → ·
+
+
+### Key Insight
+
+> A bandit is a degenerate MDP: one state, no transitions. `V(s₀) = max_a R(s₀, a)`. The gridworld adds multiple states, stochastic transitions, and discounting — the full Bellman optimality equation. Value iteration solves it exactly; TD learning (Module 4) will approximate it when the state space is too large.
+
+---
+   
+
 ## RL Curriculum — Roadmap
 
 Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems).
@@ -276,7 +309,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | Module | What We Build | Runs On | Status |
 |--------|--------------|---------|--------|
 | #1 Bandits | Epsilon-greedy + UCB + Thompson Sampling in Python, 10 arms, plot regret | CPU | ✅ Done |
-| #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU | ⬜ |
+| #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU | ✅ Done |
 | #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU | ⬜ |
 | #4 TD | Q-Learning on CartPole (Gymnasium) | CPU | ⬜ |
 | #5 Policy Gradients | REINFORCE + A2C (custom + SB3) on CartPole | CPU | ✅ Done |
