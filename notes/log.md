@@ -1,3 +1,7 @@
+## [2026-12-02] ingest | gridworld_value_iteration.md
+- Added Module 2 gridworld, value iteration, Bellman verification
+- Backlink: → Markov Decision Process, TD_Learning
+
 # Log
 
 ## [2026-12-02] ingest | ppo_cartpole.md

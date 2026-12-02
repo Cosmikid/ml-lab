@@ -1,0 +1,24 @@
+# Gridworld — Value Iteration
+
+## Summary
+
+4×4 gridworld with stochastic transitions (80% intended, 10% each perpendicular). Value iteration to convergence. Terminal states: (0,0) = -1 (pit), (3,3) = +1 (goal). Per-step penalty: -0.04.
+
+## Config
+
+| Param | Value |
+| - | - |
+| Grid | 4×4 |
+| γ (gamma) | 0.9 |
+| Step reward | -0.04 |
+| Transition noise | 80% intended, 10% each perpendicular |
+| Convergence ε | 1e-6 |
+| Terminal states | (0,0) = -1, (3,3) = +1 |
+
+
+## Results
+
+**Converged** (Bellman equation verified: Δ = 1.76e-07 ✅)
+
+### Value Function
+
