@@ -59,6 +59,13 @@ HSA_OVERRIDE_GFX_VERSION=10.3.0 OLLAMA_IGPU_ENABLE=1 OLLAMA_NUM_THREADS=8 ollama
 
 → **http://localhost:8080** (admin login)
 
+### Launch RAG API (FastAPI)
+
+```bash
+cd ~/projects/ml-lab
+source .venv/bin/activate
+uvicorn app:app --host 0.0.0.0 --port 8000   
+
 ### Run the Epsilon-Greedy Agent
 
 ```bash
@@ -130,7 +137,7 @@ flatpak run md.obsidian.Obsidian
 │       ├── NOTES.md / CHANGELOG.md                           │
 │       └── GPU-Issue.md                                      │
 │                                                             │
-│  bandits/ (15 .py experiment scripts)                       │
+│  bandits/ (17 .py experiment scripts)                       │
 │       │                                                     │
 │       ├── epsilon_greedy.py (standalone, CPU)               │
 │       ├── ucb1.py (standalone, CPU)                         │
@@ -144,11 +151,13 @@ flatpak run md.obsidian.Obsidian
 │       ├── gridworld_value_iteration.py (CPU)                │
 │       ├── pendulum_a2c.py (SB3 A2C, CPU)                    │
 │       ├── pendulum_sac.py (SB3 SAC, CPU)                    │
+│       ├── monte_carlo_gridworld.py (MC, CPU)
+│       ├── speed_test.py (benchmark, CPU)
 │       ├── embed.py (RAG ingestion)                          │
 │       ├── retrieve.py (RAG retrieval)                       │
 │       └── generate.py (RAG generation)                      │
 │                                                             │
-│  Root: app.py (FastAPI RAG server), research.py             │
+│  Root: app.py (FastAPI RAG server, port 8000)             │
 │  data → symlink to notes/                                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
@@ -168,6 +177,8 @@ notes/*.md (20 files, flat)
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
 - **Vector store:** 80 chunks, cosine similarity, collection name `wiki`
+
+> **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
 ### Notes Vault (Obsidian)
 
@@ -416,6 +427,41 @@ MAE:         0.0079
 > A bandit is a degenerate MDP: one state, no transitions. `V(s₀) = max_a R(s₀, a)`. The gridworld adds multiple states, stochastic transitions, and discounting — the full Bellman optimality equation. Value iteration solves it exactly; TD learning (Module 4) will approximate it when the state space is too large.
 
 ---
+## Monte Carlo — Policy Evaluation (Module 3)
+
+### Experiment: First-Visit MC on 4×4 Gridworld
+
+**Config:** Same grid as Module 2, fixed policy (toward (3,3)), 5000 episodes, CPU
+
+| Episode | V(1,1) | V(2,2) | V(0,3) |
+|---------|--------|--------|--------|
+| 2000 | +1.110 | +1.609 | +1.336 |
+| 3000 | +1.119 | +1.614 | +1.343 |
+| 5000 | +1.110 | +1.612 | +1.338 |
+
+**MC Value Function (5000 episodes):**
+ 0.000 +0.931 +1.156 +1.338
++0.695 +1.110 +1.347 +1.598
++1.087 +1.313 +1.612 +1.895
++1.313 +1.550 +1.844 0.000
+
+
+**Result:** Converged by ~3000 episodes. MAE vs Module 2: **0.077**. Max error: 0.219.
+
+### MC vs Value Iteration
+
+| | Value Iteration (Mod 2) | Monte Carlo (Mod 3) |
+|---|---|---|
+| **Model** | Required (transition probs) | Not required |
+| **Convergence** | Exact (Δ < threshold) | Asymptotic (more episodes → better) |
+| **Variance** | Zero | High (each episode is one sample) |
+| **MAE** | 1.76e-07 | 0.077 |
+| **Best for** | Small, known environments | Large/unknown environments, real data |
+
+### Key Insight
+
+> MC is unbiased but high-variance. Each episode is an independent sample of the return — no bootstrapping, no model. It converges to V_π, but slowly, and you never get a "converged" signal like value iteration's Δ threshold. The cost of model-freeness is sample efficiency.   
+
 
 ## A2C on CartPole
 
@@ -621,7 +667,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 |--------|--------------|--------|--------|
 | #1 Bandits | Epsilon-greedy + UCB1 + Thompson Sampling | `epsilon_greedy.py`, `ucb1.py`, `thompson_sampling.py` | ✅ Done |
 | #2 MDP | Gridworld solver, Bellman backup, value iteration | `gridworld_value_iteration.py` | ✅ Done |
-| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | — | ⬜ |
+| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | `monte_carlo_gridworld.py` | ✅ Done |
 | #4 TD | Q-Learning on CartPole (Gymnasium) | `q_learning_cartpole.py` | ✅ Done |
 | #5 Policy Gradients | REINFORCE + A2C + PPO on CartPole | `reinforce_cartpole.py`, `a2c_cartpole.py`, `ppo_cartpole.py` | ✅ Done |
 | #6 PyTorch | Neural network policy, Actor-Critic, PPO | `a2c_sb3.py`, `dqn_cartpole.py`, `pendulum_a2c.py`, `pendulum_sac.py` | ✅ Done |
@@ -672,7 +718,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── STORY.md
 ├── start-webui.sh
 ├── app.py                    # FastAPI RAG server (port 8000)
-├── research.py               # Utility script
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/            # Symlink (embed.py reads from here)
 ├── checkpoints/
@@ -699,7 +744,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── GPU-Issue.md
 │   ├── NOTES.md
 │   └── CHANGELOG.md
-├── bandits/                  # Experiment scripts + RAG pipeline (15 .py)
+├── bandits/                  # Experiment scripts + RAG pipeline (17 .py)
 │   ├── epsilon_greedy.py
 │   ├── ucb1.py
 │   ├── thompson_sampling.py
@@ -710,17 +755,20 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── dqn_cartpole.py
 │   ├── q_learning_cartpole.py
 │   ├── gridworld_value_iteration.py
+│   ├── monte_carlo_gridworld.py
 │   ├── pendulum_a2c.py
 │   ├── pendulum_sac.py
-│   ├── speed_test.py
+│   ├── speed_test.py         # Benchmark: tok/s, embed latency, retrieval ms
 │   ├── embed.py             # RAG: chunk + embed + upsert
 │   ├── retrieve.py          # RAG: query ChromaDB
 │   └── generate.py          # RAG: context → Ollama → answer
-└── tools/                    # Duplicate RAG scripts + utilities
+└── tools/                    # Legacy RAG + utilities
     ├── __init__.py
+    ├── RESEARCH.md           # Future-use doc for research.py
     ├── embed.py
     ├── retrieve.py
     ├── generate.py
+    ├── research.py           # Brave Search → raw/*.md (parked)
     ├── gh_ops.py
     └── git_ops.py
 ```
