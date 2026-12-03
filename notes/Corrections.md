@@ -12,3 +12,4 @@ overrides or refines something in the existing vault.
 > [2026-12-03] (template — replace with first real correction)
 > [2026-12-03] User corrected: Z3PO said Thompson Sampling MAE was 0.018 → correct value is 0.0079 (0.018 is epsilon-greedy's MAE)   
 EOF   
+> [2026-12-03] User corrected: Z3PO said Thompson Sampling MAE was 0.018 → correct value is 0.0079 (0.018 is epsilon-greedy)
