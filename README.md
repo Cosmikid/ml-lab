@@ -38,7 +38,6 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 | Ollama | 0.40.16 | `~/.ollama` |
 | OpenWebUI | v0.13.5 | `~/openwebui/` |
 | numpy | latest | `ml-lab/.venv` |
-| Obsidian | latest | flatpak / AppImage |
 | gymnasium | latest | `ml-lab/.venv` |
 | torch | latest (CPU) | `ml-lab/.venv` |
 | chromadb | 1.5.9 | `ml-lab/.venv` |
@@ -92,13 +91,6 @@ source ~/projects/ml-lab/.venv/bin/activate
 python reinforce_cartpole.py
 ```
 
-### Open Obsidian Vault
-
-```bash
-flatpak run md.obsidian.Obsidian
-```
-
-→ Open folder as vault: `~/projects/ml-lab/notes/`
 
 ---
 
@@ -190,7 +182,7 @@ notes/*.md (20 files, flat)
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
-### Notes Vault (Obsidian)
+### Notes Vault
 
 Structure follows a local-first wiki pattern (index + log + wikilinks, no plugins):
 
@@ -732,7 +724,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── data → notes/            # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/           # ChromaDB persistent store (82 chunks)
-├── notes/                    # Obsidian vault + RAG source (20 .md files)
+├── notes/                    # Notes vault + RAG source (24 .md files)
 │   ├── index.md             # Catalog
 │   ├── log.md               # Changelog (newest first)
 │   ├── EpsilonGreedy.md
