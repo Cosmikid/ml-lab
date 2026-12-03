@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-03] ingest | Jasmin.md
+- Added Jasmin reference (verified compiler, constant-time IR, Coq proofs)
+- Backlink: → Silverfire, Cardano, Haskell
+
 ## [2026-12-03] ingest | Haskell.md
 - Added Haskell reference (why Cardano chose it, ADTs, monads, lazy eval, Plutus pipeline)
 - Backlink: → Cardano, Midnight, Silverfire
