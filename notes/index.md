@@ -22,3 +22,4 @@
 | TransformerAttention | Multi-head attention explainer | → PolicyGradients, PyTorch |   
 | Cardano | Smart contracts, Plutus, UTxO, governance | → Midnight, Silverfire |
 | Midnight | Privacy partner chain, Compact, ZK proofs | → Cardano, Silverfire |
+| Haskell | Functional language, Plutus/Plutarch, type system | → Cardano, Midnight, Silverfire |

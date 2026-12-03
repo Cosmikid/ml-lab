@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-03] ingest | Haskell.md
+- Added Haskell reference (why Cardano chose it, ADTs, monads, lazy eval, Plutus pipeline)
+- Backlink: → Cardano, Midnight, Silverfire
+
 ## [2026-12-03] ingest | Cardano.md + Midnight.md
 - Added Cardano (Plutus, UTxO, van Rossem, formal verification)
 - Added Midnight (programmable privacy, Compact, ZK, dual-state)
