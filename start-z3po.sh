@@ -89,7 +89,7 @@ fi
 
 # --- 7. Open browser ---
 echo "[7/7] Opening browser..."
-$BROWSER http://localhost:8080 &
+$BROWSER http://localhost:8080 2>/dev/null &   
 echo "      ✓ http://localhost:8080 (OpenWebUI)"
 echo "      ✓ http://localhost:8000 (RAG API)"
 
