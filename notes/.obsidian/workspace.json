@@ -13,15 +13,44 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "PyTorch.md",
-                "mode": "source",
+                "file": "z3po-api.md",
+                "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "PyTorch"
+              "title": "z3po-api"
+            }
+          },
+          {
+            "id": "28bb9734095ea47d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:/home/daily/projects/ml-lab/README.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "README"
+            }
+          },
+          {
+            "id": "32517d6ac3458485",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Thompson Sampling.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Thompson Sampling"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -99,7 +128,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "PyTorch.md",
+                "file": "Markov Decision Process.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -174,7 +203,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -187,15 +217,25 @@
       "bases:Create new base": false
     }
   },
-  "active": "17729bb92da6c8a0",
+  "active": "32517d6ac3458485",
   "lastOpenFiles": [
+    "file:/home/daily/projects/ml-lab/README.md",
+    "Thompson Sampling.md",
+    "Thompson Sampling2.md",
+    "gridworld_value_iteration.md",
+    "lu4811658u37uj.tmp",
+    "z3po-api-session.md",
+    "z3po-api-startup.md",
+    "log.md",
+    "index.md",
     "Markov Decision Process.md",
-    "MonteCarlo.md",
-    "PolicyGradients.md",
+    "sedmFeD5y",
+    "Pendulum.md",
+    "TD_Learning.md",
     "PyTorch.md",
     "Q_Learning.md",
-    "TD_Learning.md",
-    "Thompson Sampling.md",
+    "MonteCarlo.md",
+    "PolicyGradients.md",
     "a2c_cartpole.md"
   ]
 }

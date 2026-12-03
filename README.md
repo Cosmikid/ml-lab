@@ -13,15 +13,43 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 
 ### Prerequisites
 
+Here's your corrected README. Copy this into `nano ~/projects/ml-lab/README.md`:
+
+```markdown
+# ml-lab
+
+## Local-first machine learning experiments. No cloud dependencies.
+
+A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDNA 2, 18 GB RAM). Everything runs locally — inference, embeddings, vector search.
+
+## The Story
+
+[From Blockchain to Machine Learning Local Silicon](STORY.md)
+
+---
+
+## Quick Start
+
+### Prerequisites
+
 | Component | Version | Location |
 |-----------|---------|----------|
 | Python | 3.14 (ml-lab), 3.12 (OpenWebUI) | system |
-| Ollama | latest | `~/.ollama` |
+| Ollama | 0.40.16 | `~/.ollama` |
 | OpenWebUI | v0.13.5 | `~/openwebui/` |
 | numpy | latest | `ml-lab/.venv` |
 | Obsidian | latest | flatpak / AppImage |
 | gymnasium | latest | `ml-lab/.venv` |
-| torch | latest (CPU) | `ml-lab/.venv` | 
+| torch | latest (CPU) | `ml-lab/.venv` |
+| chromadb | 1.5.9 | `ml-lab/.venv` |
+
+### Ollama Startup (GPU flags)
+
+```bash
+HSA_OVERRIDE_GFX_VERSION=10.3.0 OLLAMA_IGPU_ENABLE=1 OLLAMA_NUM_THREADS=8 ollama serve &
+```
+
+> **Note:** The Radeon 680M (gfx1035) is not yet supported for inference by Ollama's ROCm runtime. These flags are set for future compatibility. Currently running CPU-only (8 threads). See [GPU-Issue.md](notes/GPU-Issue.md).
 
 ### Launch OpenWebUI (Z3PO + RAG)
 
@@ -34,16 +62,16 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 ### Run the Epsilon-Greedy Agent
 
 ```bash
-cd ~/ml_projects/bandits
-pip install numpy  # first time only
+cd ~/projects/ml-lab/bandits
+source ~/projects/ml-lab/.venv/bin/activate
 python epsilon_greedy.py
 ```
 
 ### Run REINFORCE on CartPole
 
 ```bash
-  cd ~/projects/ml-lab
-source .venv/bin/activate
+cd ~/projects/ml-lab/bandits
+source ~/projects/ml-lab/.venv/bin/activate
 python reinforce_cartpole.py
 ```
 
@@ -52,6 +80,7 @@ python reinforce_cartpole.py
 ```bash
 flatpak run md.obsidian.Obsidian
 ```
+
 → Open folder as vault: `~/projects/ml-lab/notes/`
 
 ---
@@ -60,38 +89,67 @@ flatpak run md.obsidian.Obsidian
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  AMD Ryzen 7 6800U / Radeon 680M (Vulkan) / 18 GB RAM      │
+│  AMD Ryzen 7 6800U / Radeon 680M (unused) / 18 GB RAM      │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  Ollama (qwen3.5:9b)                                       │
+│  Ollama (qwen3.5:4b, nomic-embed-text)                     │
 │       │                                                     │
 │       ▼                                                     │
-│  OpenWebUI v0.13.5 (port 8080)                             │
+│  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── rl-modules/ (6 module .md files)            │
-│       │     ├── embed.py (chunk + nomic-embed-text)         │
-│       │     ├── ChromaDB (file-based vector store)          │
-│       │     ├── retrieve.py (top-5 chunks)                  │
-│       │     └── generate.py (Z3PO context → answer)         │
+│       │     ├── notes/ (20 .md files, flat)                │
+│       │     ├── embed.py (chunk 800 chars, paragraph-aware │
+│       │     │   + nomic-embed-text 768-dim)                │
+│       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
+│       │     ├── retrieve.py (top-5 chunks)                 │
+│       │     └── generate.py (context → Z3PO → answer)      │
 │       │                                                     │
 │       └── Z3PO (agent with Intent)                          │
 │                                                             │
 │  Obsidian vault (~/projects/ml-lab/notes/)                  │
 │       │                                                     │
-│       ├── 01-bandits/ (ε-greedy, UCB1, Thompson Sampling)   │
-│       ├── 02-mdps/                                          │
-│       ├── 03-monte-carlo/                                   │
-│       ├── 04-td-learning/                                   │
-│       ├── 05-policy-gradients/                              │
-│       ├── 06-pytorch/                                       │
-│       └── experiments/ (results, reward curves)             │
+│       ├── EpsilonGreedy.md                                  │
+│       ├── Thompson_Sampling.md                              │
+│       ├── ucb1.py (in bandits/)                             │
+│       ├── Markov Decision Process.md                        │
+│       ├── gridworld_value_iteration.md                      │
+│       ├── MonteCarlo.md                                     │
+│       ├── TD_Learning.md                                    │
+│       ├── PolicyGradients.md                                │
+│       ├── PyTorch.md                                        │
+│       ├── a2c_cartpole.md                                   │
+│       ├── ppo_cartpole.md                                   │
+│       ├── Q_Learning.md                                     │
+│       ├── Pendulum.md                                       │
+│       ├── TransformerAttention.md                           │
+│       ├── z3po-api.md / z3po-api-startup.md /              │
+│       │   z3po-api-session.md                               │
+│       ├── index.md (catalog)                                │
+│       ├── log.md (changelog, newest first)                  │
+│       ├── NOTES.md / CHANGELOG.md                           │
+│       └── GPU-Issue.md                                      │
 │                                                             │
-│  epsilon_greedy.py (standalone, CPU)                        │
-│  reinforce_cartpole.py (REINFORCE, CPU)  
-│  bandits/ppo_cartpole.py (PPO, CPU)
-│  bandits/a2c_cartpole.py (A2C, CPU)
-│  app.py (FastAPI RAG server, port 8000)                     │
+│  bandits/ (15 .py experiment scripts)                       │
+│       │                                                     │
+│       ├── epsilon_greedy.py (standalone, CPU)               │
+│       ├── ucb1.py (standalone, CPU)                         │
+│       ├── thompson_sampling.py (standalone, CPU)            │
+│       ├── reinforce_cartpole.py (REINFORCE, CPU)            │
+│       ├── a2c_cartpole.py (custom A2C, CPU)                 │
+│       ├── a2c_sb3.py (SB3 A2C, CPU)                         │
+│       ├── ppo_cartpole.py (custom PPO, CPU)                 │
+│       ├── dqn_cartpole.py (SB3 DQN, CPU)                    │
+│       ├── q_learning_cartpole.py (tabular Q, CPU)           │
+│       ├── gridworld_value_iteration.py (CPU)                │
+│       ├── pendulum_a2c.py (SB3 A2C, CPU)                    │
+│       ├── pendulum_sac.py (SB3 SAC, CPU)                    │
+│       ├── embed.py (RAG ingestion)                          │
+│       ├── retrieve.py (RAG retrieval)                       │
+│       └── generate.py (RAG generation)                      │
+│                                                             │
+│  Root: app.py (FastAPI RAG server), research.py             │
+│  data → symlink to notes/                                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -99,17 +157,17 @@ flatpak run md.obsidian.Obsidian
 ### RAG Pipeline
 
 ```
-notes/*.md (RL curriculum modules)
-    → embed.py (chunk 1500 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server)
+notes/*.md (20 files, flat)
+    → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
+    → ChromaDB (persistent, file-based, no server, 80 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 ```
 
-- **`embed.py`** — chunks source files, runs through `nomic-embed-text` (274 MB, GPU), stores in ChromaDB
+- **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Knowledge base:** `rl-modules` (6 module files, uploaded to Open WebUI)
+- **Vector store:** 80 chunks, cosine similarity, collection name `wiki`
 
 ### Notes Vault (Obsidian)
 
@@ -121,6 +179,39 @@ Structure follows a local-first wiki pattern (index + log + wikilinks, no plugin
 - **No plugins, no cloud sync** — plain `.md` files, git-versioned, readable anywhere
 
 Rationale: the vault is both Z3PO's knowledge base (RAG) and a human-readable curriculum. One source of truth, two consumers. The index/log pattern keeps it lintable without tooling.
+
+---
+
+## Performance
+
+Measured on AMD Ryzen 7 6800U, 8 threads, CPU-only (GPU not supported by Ollama).
+
+| Metric | Value | Notes |
+|--------|-------|-------|
+| qwen3.5:4b inference | **0.7 tok/s** | ~75s per 50-token answer |
+| qwen3.5:9b inference | **0.4 tok/s** | Chokes on long RAG context |
+| nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
+| ChromaDB retrieve | **77–155ms** | Instant |
+| Total RAG (4B) | **~75s** | Dominated by LLM generation |
+
+### GPU Status
+
+| Component | Status |
+|-----------|--------|
+| Radeon 680M (gfx1035, RDNA 2) | **Not supported** by Ollama 0.40.16 |
+| ROCm path | `no rocblas support for gfx target` |
+| Vulkan path | `compute=0.0` (RADV driver) |
+| Workaround | CPU-only, 8 threads |
+| Fix | Wait for Ollama gfx1035 support → est. 5+ tok/s |
+
+See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
+
+### Model Selection
+
+| Model | Speed | Use Case |
+|-------|-------|----------|
+| **qwen3.5:4b** | 0.7 tok/s | **Default for Z3PO** (interactive) |
+| qwen3.5:9b | 0.4 tok/s | Quality answers, batch/async only |
 
 ---
 
@@ -177,22 +268,65 @@ Best arm:    2, estimated best: 2
 - **Optimal arm identified:** ✓ (arm 2)
 - **Mean absolute error:** ~0.018 across all arms
 
-### Z3PO Verification (RAG Test)
+---
 
-Asked via OpenWebUI: *"What parameters are in the webui?"*
+## Thompson Sampling
 
-Z3PO (`qwen3.5:9b-rl`) responded:
+### Implementation
 
-> The epsilon_greedy function has the following parameters:
->
-> - `n_arms` (default: 5): Number of arms in the multi-armed bandit
-> - `n_steps` (default: 1000): Number of steps/iterations to run the simulation
-> - `eps` (default: 0.1): Exploration rate (epsilon) - probability of random action
-> - `seed` (default: 42): Random seed for reproducibility
->
-> The function returns a tuple containing `actions` (list of chosen actions), `true_means` (actual reward means), and `values` (running estimates).
+```python
+import numpy as np
 
-All four parameters and the return signature correctly retrieved from the source file via the RAG pipeline.
+
+def thompson_sampling(n_arms=5, n_steps=1000, seed=42):
+    rng = np.random.default_rng(seed)
+    true_means = rng.uniform(0, 1, n_arms)
+    alpha = np.ones(n_arms)
+    beta = np.ones(n_arms)
+    counts = np.zeros(n_arms)
+    values = np.zeros(n_arms)
+    actions = []
+
+    for t in range(n_steps):
+        samples = rng.beta(alpha, beta)
+        a = np.argmax(samples)
+        reward = rng.normal(true_means[a], 1.0)
+        counts[a] += 1
+        values[a] += (reward - values[a]) / counts[a]
+        alpha[a] += 1 if reward > true_means[a] else 0
+        beta[a] += 1 if reward <= true_means[a] else 0
+        actions.append(a)
+
+    return actions, true_means, values
+```
+
+### Results (50,000 steps, 5 arms, seed=42)
+
+```
+True means:  [0.774 0.439 0.859 0.697 0.094]
+Estimates:   [0.769 0.438 0.871 0.68  0.091]
+Best arm:    2, estimated best: 2
+MAE:         0.0079
+```
+
+| Arm | True Mean | Estimate | Abs Error |
+|-----|-----------|----------|-----------|
+| 0 | 0.774 | 0.769 | 0.005 |
+| 1 | 0.439 | 0.438 | 0.001 |
+| 2 | 0.859 | 0.871 | 0.012 |
+| 3 | 0.697 | 0.680 | 0.017 |
+| 4 | 0.094 | 0.091 | 0.003 |
+
+- **Optimal arm identified:** ✓ (arm 2)
+- **Mean absolute error:** 0.0079
+
+### All Three, Side by Side
+
+| | ε-Greedy | UCB1 | Thompson Sampling |
+|---|---|---|---|
+| **Empirical MAE** | 0.018 | 0.037 | **0.0079** |
+| **Regret** | O(εT) | O(K log T) | O(K log T) — matches lower bound |
+| **Empirical regret** | Worst | Middle | **Best** |
 
 ---
 
@@ -238,7 +372,7 @@ All four parameters and the return signature correctly retrieved from the source
 | 1200 | 273 |
 | **1300** | **500** |
 
-**Result:** Hit 500 (max) by episode 1000. Wobble (500→225→500) is classic REINFORCE variance — full-return gradient is unbiased but noisy.
+**Result:** Hit 500 (max) by episode 1000. Wobble (500→225→500) is classic REINFORCE variance.
 
 ### Key Observations
 
@@ -247,14 +381,7 @@ All four parameters and the return signature correctly retrieved from the source
 | Hits 500, then drops to 20 | **High variance** in REINFORCE (full-return gradient) |
 | Gets better over time but wobbly | Unbiased but noisy → converges slowly |
 | Hidden layer converges 3× faster | Policy needs capacity to represent the mapping |
-| Would be smoother with A2C/PPO | **TD error as advantage** reduces variance (Module 5) |
-
-### Next Steps
-
-- [x] Lower LR to 3e-4 to reduce wobble
-- [x] Implement A2C (actor-critic with TD error baseline)
-- [x] Implement PPO (clipped surrogate objective)
-- [x] Try Pendulum-v1 (continuous actions — requires policy gradients)
+| Would be smoother with A2C/PPO | **TD error as advantage** reduces variance |
 
 ---
 
@@ -273,8 +400,7 @@ All four parameters and the return signature correctly retrieved from the source
 +0.914 +1.080 +1.281  +1.488
 +1.076 +1.281 +1.514  +1.776
 +1.240 +1.488 +1.776  +1
-``` 
-
+```
 
 ### Optimal Policy
 
@@ -285,80 +411,10 @@ All four parameters and the return signature correctly retrieved from the source
  →    →     →     ·
 ```
 
-
 ### Key Insight
 
 > A bandit is a degenerate MDP: one state, no transitions. `V(s₀) = max_a R(s₀, a)`. The gridworld adds multiple states, stochastic transitions, and discounting — the full Bellman optimality equation. Value iteration solves it exactly; TD learning (Module 4) will approximate it when the state space is too large.
 
----
-   
-
-## RL Curriculum — Roadmap
-
-Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems).
-
-| # | Module | Core Concepts | What Z3PO Learns | Status |
-|---|--------|---------------|-----------------|--------|
-| **1** | **Multi-Armed Bandits** | Explore vs Exploit, Epsilon-Greedy, UCB, Thompson Sampling | The fundamental trade-off: *try new things* or *stick with what works?* | ✅ Complete |
-| **2** | **Markov Decision Processes** | Bellman Equations, State-Action Value (Q), Policy, Discount Factor (gamma) | The casino gets *states*. Today's choice shapes tomorrow's options. | ✅ Complete |
-| **3** | **Monte Carlo Learning** | Model-free, On-policy vs Off-policy, Episode-based estimation | The agent learns by *doing* — no model of the world needed. | ✅ Complete |
-| **4** | **Temporal-Difference Learning** | Q-Learning, SARSA, Bootstrapping, One-step vs Multi-step | The agent updates estimates *mid-episode*. Faster, more efficient. | ✅ Complete |
-| **5** | **Policy Gradients** | REINFORCE, Baselines, Actor-Critic, PPO | The agent learns *behavior* directly. The policy is what gets optimized. | ✅ Complete |
-| **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
-
-### Practical Plan
-
-| Module | What We Build | Runs On | Status |
-|--------|--------------|---------|--------|
-| #1 Bandits | Epsilon-greedy + UCB + Thompson Sampling in Python, 10 arms, plot regret | CPU | ✅ Done |
-| #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU | ✅ Done |
-| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU | ⬜ |
-| #4 TD | Q-Learning on CartPole (Gymnasium) | CPU | ⬜ |
-| #5 Policy Gradients | REINFORCE + A2C (custom + SB3) on CartPole | CPU | ✅ Done |
-| #6 PyTorch | Neural network policy, Actor-Critic, PPO | CPU | ✅ Done | 
-
-### Z3PO ↔ RL Mapping
-
-| Z3PO Concept | RL Equivalent |
-|---|---|
-| Intent | Policy (pi) |
-| Context (RAG retrieval) | State (s) |
-| Action it takes | Action (a) |
-| User feedback / task success | Reward (r) |
-| Learning from past conversations | Experience replay / TD updates |
-| Choosing between responses | Explore vs Exploit |
-
----
-
-## Z3PO Knowledge Base — Test Questions
-
-Each module has a verification question that tests whether Z3PO's RAG retrieval is pulling from the correct chunk.
-
-| Module | Test Question | Why It Works |
-|--------|--------------|--------------|
-| **1: Bandits** | "What was the empirical MAE for Thompson Sampling vs UCB1 vs epsilon-greedy in our experiments, and why does Thompson Sampling have the best regret?" | Specific MAE numbers (0.018, 0.037) only exist in our notes. Tests retrieval of the comparison table + explanation. |
-| **2: MDP** | "According to our notes, how is a bandit a special case of an MDP, and what does the Bellman equation collapse to in that case?" | The "degenerate MDP" framing and `V(s₀) = max_a R(s₀, a)` is our notes' language. Tests the "Connection to Module 1" section. |
-| **3: Monte Carlo** | "What's the difference between first-visit and every-visit Monte Carlo, and what's the importance sampling weight used for off-policy MC?" | First-visit/every-visit distinction + the formula `C(s) = G_t × (π(a|s) / b(a|s))` is specific to our notes. |
-| **4: TD Learning** | "What's the bias-variance tradeoff between MC and TD(0), and why does TD have lower variance?" | Tests the comparison table and the "one-step bootstrap vs full episode noise" explanation. |
-| **5: Policy Gradients** | "In RLHF what is the state, the action, and the reward? And what is the PPO clip loss formula?" | The state/action/reward mapping for LLMs + the PPO clip formula is our notes' specific framing. |
-| **6: PyTorch** | "What's the difference between how the TD error is used in Module 4 vs Module 5?" | Tests the "same number, different target" connection at the bottom of the notes. |
-| **7: A2C** | "In A2C, why does the critic use a higher learning rate than the actor, and what happens if the critic loss stays high?" | Tests the LR asymmetry rationale + the "critic must be good enough" dependency. |
-| **8: Q-Learning/DQN** | "According to our notes, why did tabular Q-Learning fail on CartPole, and why is DQN the wrong tool for this environment even though it scales?" | Tests the specific failure mode (10k states, unvisited → Q=0) + the "generalization vs speed" distinction. |
-| **9: PPO** | "According to our notes, at what episode did PPO first hit 500, what was the wall time, and why does PPO produce a clean 500×5 eval while A2C custom wobbles?" | Episode 1100, 2m 30s, and the 500→60→500 A2C pattern are specific to our notes. Tests cross-note retrieval (PPO + A2C). |   
-
-### Retrieval Results (Nov 29–30, 2026)
-
-| Module | Result |
-|--------|--------|
-| 1: Bandits | ✅ Pulled MAE numbers + explained conjugate prior |
-| 2: MDP | ✅ Pulled all three bullet points + added explanation |
-| 3: Monte Carlo | ✅ Pulled formula + first-visit/every-visit + on/off-policy |
-| 4: TD Learning | ✅ Pulled bias-variance table + explained lower variance |
-| 5: Policy Gradients | ✅ Pulled state/action/reward mapping + PPO clip formula |
-| 6: PyTorch | ✅ Pulled "same number, different target" + actor/critic distinction |
-| 7: A2C | ✅ Pulled LR rationale + critic loss consequences + TD error dependency | 
-| 8: Q-Learning/DQN | ✅ Pulled failure mode + non-uniform distribution + "wrong tool" conclusion |  
-| 9: PPO | ✅ Pulled ep 1100, 2m 30s, clip formula + A2C wobble cross-reference |   
 ---
 
 ## A2C on CartPole
@@ -379,15 +435,15 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 **Result:** Hit 500 at episode 1500. Still wobbly (500 → 60 → 500). Value loss spikes to 83.8.
 
-### Debugging Log (the real lesson)
+### Debugging Log
 
 | Attempt | Bug | Fix |
 |---------|-----|-----|
-| 1 | `.item()` severed computation graph → `RuntimeError: does not require grad` | Store tensors, call `.item()` only in TD loop |
-| 2 | Separate actor/critic, lr_critic=1e-3 → critic oscillated (0.3 → 28 → 0.3) | Lower lr_critic to 3e-4 |
-| 3 | lr_critic=3e-4 → critic too slow, stuck at reward ~10 for 2700 episodes | Add gradient clipping, raise lr back |
-| 4 | Gradient clipping + lr_critic=1e-3 → still oscillated (critic chasing own bootstrap) | Switch to shared trunk architecture |
-| 5 | Shared trunk, normalized advantages as critic target → value loss exploded (50 → 897) | Use raw TD targets: `r + γV(s')` |
+| 1 | `.item()` severed computation graph | Store tensors, call `.item()` only in TD loop |
+| 2 | Separate actor/critic, lr_critic=1e-3 → critic oscillated | Lower lr_critic to 3e-4 |
+| 3 | lr_critic=3e-4 → critic too slow, stuck at reward ~10 | Add gradient clipping, raise lr back |
+| 4 | Gradient clipping + lr_critic=1e-3 → still oscillated | Switch to shared trunk architecture |
+| 5 | Shared trunk, normalized advantages → value loss exploded | Use raw TD targets: `r + γV(s')` |
 | 6 | Shared trunk, raw TD targets → hit 500, still wobbly | Accept: single-update-per-episode is inherently noisy |
 
 ### Experiment 4: SB3 A2C (stable-baselines3)
@@ -400,14 +456,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 - `entropy_loss: -0.147`
 - `time_elapsed: 48 sec`
 
-**Test episodes (post-training):**
-```
-Episode 1: 500 steps
-Episode 2: 500 steps
-Episode 3: 500 steps
-Episode 4: 500 steps
-Episode 5: 500 steps
-```
+**Test episodes (post-training):** 500 × 5
+
 ### Custom A2C vs SB3 A2C
 
 | | Custom A2C | SB3 A2C |
@@ -419,107 +469,15 @@ Episode 5: 500 steps
 | **Updates per rollout** | 1 | Multiple (every 20 steps) |
 | **Advantage estimate** | Raw TD error | GAE (λ-weighted multi-step) |
 
-### Why SB3 Wins
-
-- **Multiple gradient updates per rollout** — averages out single-step noise
-- **GAE (Generalized Advantage Estimation)** — smoother advantage than raw one-step TD
-- **Entropy bonus scheduling** — controlled exploration that decays over training
-- **Proper vectorization** — batched forward passes, better gradient estimates
-
 ### Lesson Logged
 
-> A2C is harder than the textbook makes it look. The critic is a moving target that bootstraps from itself. One update per episode is not enough. The debugging process (6 attempts) taught more than any clean run would have. You now understand *why* gradient clipping, shared trunks, and GAE exist.
+> A2C is harder than the textbook makes it look. The critic is a moving target that bootstraps from itself. One update per episode is not enough. The debugging process (6 attempts) taught more than any clean run would have.
 
-## Q-Learning & DQN on CartPole
-
-### Experiment 5: Tabular Q-Learning (10 bins, 10,000 states)
-
-**Config:** n_bins=10, alpha=0.1, gamma=0.99, eps decay 0.995, 5000 episodes, CPU
-
-| Episode | Eval (greedy) | Epsilon |
-|---------|--------------|---------|
-| 0 | 10 | 0.995 |
-| 400 | 139 | 0.134 |
-| 1600 | 206 | 0.010 |
-| 3600 | 423 | 0.010 |
-
-**Test (greedy):** 34, 69, 31, 118, 34 steps
-
-**Result: BROKEN.** 10,000 states, most unvisited. Greedy policy is random in unexplored regions.
-
-### Experiment 6: DQN (SB3)
-
-| Timesteps | Result |
-|-----------|--------|
-| 50k | 69-103 steps |
-| 200k | 157-175 steps |
-| 500k | 18-32 steps (overtrained) |
-
-**Result: Converges slowly, overfits at high timesteps. Wrong tool for CartPole.**
-
-### Full Comparison
-
-| Method | Best Result | Timesteps | Verdict |
-|--------|------------|-----------|---------|
-| **A2C (SB3)** | **500 x 5** | 50k (48 sec) | Best for small discrete/continuous |
-| **DQN (SB3)** | ~160 | 200k | Overkill; shines on Atari/robotics |
-| **Tabular Q** | Broken | 5000 episodes | Only works < ~1000 states |
-
-### Lesson Logged
-
-> Tabular Q can't scale. DQN scales but is slower on simple tasks. A2C is the sweet spot for small environments. Each tool for a different job — CartPole is too simple for DQN to shine.   
-
-## Pendulum-v1 (Continuous Actions)
-
-### Why This Environment Is Different
-
-CartPole: action = 2 choices (left/right). Pendulum: action = **any number from -1.0 to +1.0** (torque). No Q-table, no DQN. Only policy gradients work.
-
-### Experiment 7: A2C on Pendulum (500k timesteps)
-
-| Episode | Reward |
-|---------|--------|
-| 1 | -922.4 |
-| 2 | -988.3 |
-| 3 | -651.8 |
-| 4 | -943.6 |
-| 5 | -650.0 |
-
-### Experiment 8: SAC on Pendulum (500k timesteps)
-
-| Episode | Reward |
-|---------|--------|
-| 1 | -242.6 |
-| 2 | -120.3 |
-| 3 | -128.6 |
-| 4 | -124.1 |
-| 5 | -121.5 |
-
-### Why SAC Wins on Continuous Control
-
-| | A2C | SAC |
-|---|-----|-----|
-| **Policy** | Stochastic (Gaussian) | Deterministic + exploration noise |
-| **Objective** | Maximize reward | Maximize reward + entropy |
-| **Critic** | One | Two (twin Q-networks) |
-| **Best for** | Discrete actions | **Continuous actions, robotics** |
-
-### Full Method Comparison
-
-| Method | CartPole | Pendulum | Best For |
-|--------|----------|----------|----------|
-| Tabular Q | Broken | N/A | < 1000 states |
-| DQN | ~160 (slow) | N/A | Pixel inputs, Atari |
-| **A2C** | **500 x 5** (48 sec) | -650 to -1000 | Discrete actions |
-| **SAC** | N/A | **-120 to -242** | **Continuous actions** |
-
-### Lesson Logged
-
-> Each algorithm is a tool for a specific job. A2C for discrete. SAC for continuous. Tabular Q can't scale. DQN is overkill on simple tasks. Knowing which tool to reach for is the skill.
+---
 
 ## PPO on CartPole
 
-### Experiment 9: Custom PPO (Clipped Surrogate + GAE)
+### Experiment 5: Custom PPO (Clipped Surrogate + GAE)
 
 **Config:** Shared trunk (2×128 Tanh), Categorical policy, lr=3e-4, clip=0.2, GAE(λ=0.95), 4 update epochs, rollout=512, 2000 episodes, CPU
 
@@ -549,7 +507,225 @@ CartPole: action = 2 choices (left/right). Pendulum: action = **any number from 
 
 ### Lesson Logged
 
-> The clip is what makes PPO "proximal." Without it, a large policy shift in one update can destroy what the agent learned. The clip says: "you can improve, but not by more than 20% in one step." Combined with GAE, you get faster convergence than A2C custom with a clean eval. No wobble.  
+> The clip is what makes PPO "proximal." Without it, a large policy shift in one update can destroy what the agent learned. The clip says: "you can improve, but not by more than 20% in one step."
+
+---
+
+## Q-Learning & DQN on CartPole
+
+### Experiment 6: Tabular Q-Learning (10 bins, 10,000 states)
+
+**Config:** n_bins=10, alpha=0.1, gamma=0.99, eps decay 0.995, 5000 episodes, CPU
+
+| Episode | Eval (greedy) | Epsilon |
+|---------|--------------|---------|
+| 0 | 10 | 0.995 |
+| 400 | 139 | 0.134 |
+| 1600 | 206 | 0.010 |
+| 3600 | 423 | 0.010 |
+
+**Test (greedy):** 34, 69, 31, 118, 34 steps
+
+**Result: BROKEN.** 10,000 states, most unvisited. Greedy policy is random in unexplored regions.
+
+### Experiment 7: DQN (SB3)
+
+| Timesteps | Result |
+|-----------|--------|
+| 50k | 69–103 steps |
+| 200k | 157–175 steps |
+| 500k | 18–32 steps (overtrained) |
+
+**Result: Converges slowly, overfits at high timesteps. Wrong tool for CartPole.**
+
+### Full Comparison
+
+| Method | Best Result | Timesteps | Verdict |
+|--------|------------|-----------|---------|
+| **A2C (SB3)** | **500 × 5** | 50k (48 sec) | Best for small discrete/continuous |
+| **DQN (SB3)** | ~160 | 200k | Overkill; shines on Atari/robotics |
+| **Tabular Q** | Broken | 5000 episodes | Only works < ~1000 states |
+
+### Lesson Logged
+
+> Tabular Q can't scale. DQN scales but is slower on simple tasks. A2C is the sweet spot for small environments. Each tool for a different job.
+
+---
+
+## Pendulum-v1 (Continuous Actions)
+
+### Why This Environment Is Different
+
+CartPole: action = 2 choices (left/right). Pendulum: action = **any number from -1.0 to +1.0** (torque). No Q-table, no DQN. Only policy gradients work.
+
+### Experiment 8: A2C on Pendulum (500k timesteps)
+
+| Episode | Reward |
+|---------|--------|
+| 1 | -922.4 |
+| 2 | -988.3 |
+| 3 | -651.8 |
+| 4 | -943.6 |
+| 5 | -650.0 |
+
+### Experiment 9: SAC on Pendulum (500k timesteps)
+
+| Episode | Reward |
+|---------|--------|
+| 1 | -242.6 |
+| 2 | -120.3 |
+| 3 | -128.6 |
+| 4 | -124.1 |
+| 5 | -121.5 |
+
+### Why SAC Wins on Continuous Control
+
+| | A2C | SAC |
+|---|-----|-----|
+| **Policy** | Stochastic (Gaussian) | Deterministic + exploration noise |
+| **Objective** | Maximize reward | Maximize reward + entropy |
+| **Critic** | One | Two (twin Q-networks) |
+| **Best for** | Discrete actions | **Continuous actions, robotics** |
+
+### Full Method Comparison
+
+| Method | CartPole | Pendulum | Best For |
+|--------|----------|----------|----------|
+| Tabular Q | Broken | N/A | < 1000 states |
+| DQN | ~160 (slow) | N/A | Pixel inputs, Atari |
+| **A2C** | **500 × 5** (48 sec) | -650 to -1000 | Discrete actions |
+| **SAC** | N/A | **-120 to -242** | **Continuous actions** |
+
+### Lesson Logged
+
+> Each algorithm is a tool for a specific job. A2C for discrete. SAC for continuous. Tabular Q can't scale. DQN is overkill on simple tasks. Knowing which tool to reach for is the skill.
+
+---
+
+## RL Curriculum — Roadmap
+
+Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems).
+
+| # | Module | Core Concepts | What Z3PO Learns | Status |
+|---|--------|---------------|-----------------|--------|
+| **1** | **Multi-Armed Bandits** | Explore vs Exploit, Epsilon-Greedy, UCB, Thompson Sampling | The fundamental trade-off: *try new things* or *stick with what works?* | ✅ Complete |
+| **2** | **Markov Decision Processes** | Bellman Equations, State-Action Value (Q), Policy, Discount Factor | The casino gets *states*. Today's choice shapes tomorrow's options. | ✅ Complete |
+| **3** | **Monte Carlo Learning** | Model-free, On-policy vs Off-policy, Episode-based estimation | The agent learns by *doing* — no model of the world needed. | ✅ Complete |
+| **4** | **Temporal-Difference Learning** | Q-Learning, SARSA, Bootstrapping, One-step vs Multi-step | The agent updates estimates *mid-episode*. Faster, more efficient. | ✅ Complete |
+| **5** | **Policy Gradients** | REINFORCE, Baselines, Actor-Critic, PPO | The agent learns *behavior* directly. The policy is what gets optimized. | ✅ Complete |
+| **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
+
+### Practical Plan
+
+| Module | What We Build | Script | Status |
+|--------|--------------|--------|--------|
+| #1 Bandits | Epsilon-greedy + UCB1 + Thompson Sampling | `epsilon_greedy.py`, `ucb1.py`, `thompson_sampling.py` | ✅ Done |
+| #2 MDP | Gridworld solver, Bellman backup, value iteration | `gridworld_value_iteration.py` | ✅ Done |
+| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | — | ⬜ |
+| #4 TD | Q-Learning on CartPole (Gymnasium) | `q_learning_cartpole.py` | ✅ Done |
+| #5 Policy Gradients | REINFORCE + A2C + PPO on CartPole | `reinforce_cartpole.py`, `a2c_cartpole.py`, `ppo_cartpole.py` | ✅ Done |
+| #6 PyTorch | Neural network policy, Actor-Critic, PPO | `a2c_sb3.py`, `dqn_cartpole.py`, `pendulum_a2c.py`, `pendulum_sac.py` | ✅ Done |
+
+### Z3PO ↔ RL Mapping
+
+| Z3PO Concept | RL Equivalent |
+|---|---|
+| Intent | Policy (π) |
+| Context (RAG retrieval) | State (s) |
+| Action it takes | Action (a) |
+| User feedback / task success | Reward (r) |
+| Learning from past conversations | Experience replay / TD updates |
+| Choosing between responses | Explore vs Exploit |
+
+---
+
+## Z3PO Knowledge Base — Test Questions
+
+Each module has a verification question that tests whether Z3PO's RAG retrieval is pulling from the correct chunk.
+
+| Module | Test Question | Status |
+|--------|--------------|--------|
+| **1: Bandits** | "What was the empirical MAE for Thompson Sampling vs UCB1 vs epsilon-greedy in our experiments?" | ✅ 0.0079 / 0.037 / 0.018 |
+| **2: MDP** | "How is a bandit a special case of an MDP?" | ✅ |
+| **3: Monte Carlo** | "What's the difference between first-visit and every-visit Monte Carlo?" | ✅ |
+| **4: TD Learning** | "What's the bias-variance tradeoff between MC and TD(0)?" | ✅ |
+| **5: Policy Gradients** | "In RLHF what is the state, the action, and the reward?" | ✅ |
+| **6: PyTorch** | "What's the difference between how the TD error is used in Module 4 vs Module 5?" | ✅ |
+| **7: A2C** | "Why does the critic use a higher learning rate than the actor in A2C?" | ✅ |
+| **8: Q-Learning/DQN** | "Why did tabular Q-Learning fail on CartPole?" | ✅ |
+| **9: PPO** | "At what episode did PPO first hit 500, and what was the wall time?" | ✅ Ep 1100, 2m 30s |
+| **10: Gridworld** | "What was the Bellman equation verification delta for our gridworld?" | ✅ Δ = 1.76e-07 |
+| **11: Pendulum** | "Why does SAC win on continuous control?" | ✅ |
+| **12: Transformer** | "How does multi-head attention work?" | ✅ |
+| **13: Z3PO API** | "What does the POST /ask endpoint do?" | ✅ |
+| **14: EpsilonGreedy** | "What parameters are in the epsilon_greedy function?" | ✅ All 4 params + return |
+
+**All 14 passing as of 2026-12-02.**
+
+---
+
+## File Structure
+
+```
+~/projects/ml-lab/
+├── README.md
+├── STORY.md
+├── start-webui.sh
+├── app.py                    # FastAPI RAG server (port 8000)
+├── research.py               # Utility script
+├── .venv/                    # Python 3.14 virtual environment
+├── data → notes/            # Symlink (embed.py reads from here)
+├── checkpoints/
+│   └── vector_db/           # ChromaDB persistent store (80 chunks)
+├── notes/                    # Obsidian vault + RAG source (20 .md files)
+│   ├── index.md             # Catalog
+│   ├── log.md               # Changelog (newest first)
+│   ├── EpsilonGreedy.md
+│   ├── Thompson_Sampling.md
+│   ├── Markov Decision Process.md
+│   ├── gridworld_value_iteration.md
+│   ├── MonteCarlo.md
+│   ├── TD_Learning.md
+│   ├── PolicyGradients.md
+│   ├── PyTorch.md
+│   ├── a2c_cartpole.md
+│   ├── ppo_cartpole.md
+│   ├── Q_Learning.md
+│   ├── Pendulum.md
+│   ├── TransformerAttention.md
+│   ├── z3po-api.md
+│   ├── z3po-api-startup.md
+│   ├── z3po-api-session.md
+│   ├── GPU-Issue.md
+│   ├── NOTES.md
+│   └── CHANGELOG.md
+├── bandits/                  # Experiment scripts + RAG pipeline (15 .py)
+│   ├── epsilon_greedy.py
+│   ├── ucb1.py
+│   ├── thompson_sampling.py
+│   ├── reinforce_cartpole.py
+│   ├── a2c_cartpole.py
+│   ├── a2c_sb3.py
+│   ├── ppo_cartpole.py
+│   ├── dqn_cartpole.py
+│   ├── q_learning_cartpole.py
+│   ├── gridworld_value_iteration.py
+│   ├── pendulum_a2c.py
+│   ├── pendulum_sac.py
+│   ├── speed_test.py
+│   ├── embed.py             # RAG: chunk + embed + upsert
+│   ├── retrieve.py          # RAG: query ChromaDB
+│   └── generate.py          # RAG: context → Ollama → answer
+└── tools/                    # Duplicate RAG scripts + utilities
+    ├── __init__.py
+    ├── embed.py
+    ├── retrieve.py
+    ├── generate.py
+    ├── gh_ops.py
+    └── git_ops.py
+```
+
+---
 
 ## The Through-Line
 
@@ -559,7 +735,7 @@ CartPole: action = 2 choices (left/right). Pendulum: action = **any number from 
 | Z3PO spawned (Nov 11, 2026, 1:03 AM) | The agent is alive from the first moment |
 | Cloudflare | Control the transport = control the data |
 | LLM experimentation | Cloud models violate the privacy principle |
-| Ollama + 680M | Local silicon is fast enough |
+| Ollama + 680M | Local silicon is fast enough (when the software supports it) |
 | Karpathy Wiki | Ground the agent in real knowledge |
 | RAG Pipeline | Memory ≠ context window |
 | Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
@@ -567,7 +743,32 @@ CartPole: action = 2 choices (left/right). Pendulum: action = **any number from 
 | REINFORCE CartPole | You felt the variance. Now you know why A2C exists. |
 | A2C debugging (6 attempts) | The critic is a moving target. Clipping, shared trunks, and GAE exist for a reason. |
 | PPO (clipped surrogate) | The clip is the whole point. Bounded updates = no wobble. |
+| GPU issue (gfx1035) | The silicon is there. The software hasn't caught up. |
 
-> One box. One agent. No cloud. No subscription. Just code and silicon.   
+> One box. One agent. No cloud. No subscription. Just code and silicon.
+```
 
-EOF   
+That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, and you're ready to `git add . && git commit -m "README: full rewrite reflecting actual file structure, performance data, GPU status, and RAG verification"`.
+
+**Key changes from the old README:**
+
+| What changed | Why |
+|---|---|
+| Architecture diagram | Flat `notes/` instead of numbered subdirectories |
+| `Thompson_Sampling.md` | Renamed from `Thompson Sampling.md` |
+| `thompson_sampling.py` | New script added |
+| `speed_test.py` | New script added |
+| `GPU-Issue.md` | New file documenting the gfx1035 gap |
+| Performance section | New — actual measured numbers |
+| Model selection | 4B as default, 9B noted as too slow |
+| Ollama startup | GPU flags documented |
+| File structure tree | Actual `ls` output, not aspirational |
+| Test questions | All 14 listed with ✅ status |
+| Practical plan | Script names added |
+| `data → notes/` symlink | Documented |
+| `tools/` directory | Documented (duplicate RAG scripts) |
+| ChromaDB location | `checkpoints/vector_db` |
+| Chunk size | 800 chars (not 1500 as old README said) |
+| 80 chunks | Actual count |
+
+

@@ -2,6 +2,7 @@
 
 | File | Topic | Links to |
 |------|-------|----------|
+| EpsilonGreedy | Module 1: ε-greedy bandit | → Thompson Sampling, MDP |   
 | Thompson Sampling | Module 1: Bandits | → MDP |
 | Markov Decision Process | Module 2: MDPs | → Monte Carlo |
 | MonteCarlo | Module 3: MC Learning | → TD Learning |
