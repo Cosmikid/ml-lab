@@ -24,3 +24,4 @@
 | Midnight | Privacy partner chain, Compact, ZK proofs | → Cardano, Silverfire |
 | Haskell | Functional language, Plutus/Plutarch, type system | → Cardano, Midnight, Silverfire |
 | Jasmin | Verified compiler → constant-time assembly, Coq proofs | → Silverfire, Cardano, Haskell |
+| Rust | Ownership, memory safety, no GC, Solana/Polkadot | → Haskell, Silverfire, Cardano, Jasmin |

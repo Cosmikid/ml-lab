@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-03] ingest | Rust.md
+- Added Rust reference (ownership, borrowing, why not Plutus, blockchain ecosystem)
+- Backlink: → Haskell, Silverfire, Cardano, Jasmin
+
 ## [2026-12-03] ingest | Jasmin.md
 - Added Jasmin reference (verified compiler, constant-time IR, Coq proofs)
 - Backlink: → Silverfire, Cardano, Haskell
