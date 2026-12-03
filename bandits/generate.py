@@ -10,7 +10,7 @@ from ollama import Client
 from retrieve import format_context, retrieve
 
 OLLAMA_URL = "http://localhost:11434"
-MODEL = "qwen2.5:1.5b"
+MODEL = "qwen3.5:4b"
 
 SYSTEM_PROMPT = """You are Z3PO, a helpful assistant. Answer the user's question
 using ONLY the context provided below. If the context doesn't contain the
