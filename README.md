@@ -168,7 +168,7 @@ flatpak run md.obsidian.Obsidian
 ```
 notes/*.md (20 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 80 chunks)
+    → ChromaDB (persistent, file-based, no server, 82 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 ```
@@ -176,7 +176,7 @@ notes/*.md (20 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 80 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 82 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -721,7 +721,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/            # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/           # ChromaDB persistent store (80 chunks)
+│   └── vector_db/           # ChromaDB persistent store (82 chunks)
 ├── notes/                    # Obsidian vault + RAG source (20 .md files)
 │   ├── index.md             # Catalog
 │   ├── log.md               # Changelog (newest first)
@@ -817,6 +817,6 @@ That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, a
 | `tools/` directory | Documented (duplicate RAG scripts) |
 | ChromaDB location | `checkpoints/vector_db` |
 | Chunk size | 800 chars (not 1500 as old README said) |
-| 80 chunks | Actual count |
+| 82 chunks | Actual count |
 
 
