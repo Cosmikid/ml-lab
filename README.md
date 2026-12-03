@@ -43,6 +43,16 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 | torch | latest (CPU) | `ml-lab/.venv` |
 | chromadb | 1.5.9 | `ml-lab/.venv` |
 
+### Workflow Scripts
+
+| Command | What it does |
+|---------|-------------|
+| `~/projects/ml-lab/start-z3po.sh` | Boot: Ollama + OpenWebUI + FastAPI, system/vault/git health, opens browser |
+| `~/projects/ml-lab/stop-z3po.sh` | Shutdown: kills all three services |
+| `~/projects/ml-lab/learn.sh "wrong" "right"` | Log correction → re-embed → test retrieval |
+| `~/projects/ml-lab/new-note.sh "Name" "Topic" "Links"` | Create note + update index/log + re-embed + commit |
+| `~/projects/ml-lab/vault-status.sh` | Health check: note count, chunk count, orphan check, git status |   
+
 ### Ollama Startup (GPU flags)
 
 ```bash
@@ -96,21 +106,21 @@ flatpak run md.obsidian.Obsidian
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  AMD Ryzen 7 6800U / Radeon 680M (unused) / 18 GB RAM      │
+│  AMD Ryzen 7 6800U / Radeon 680M (unused) / 18 GB RAM       │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  Ollama (qwen3.5:4b, nomic-embed-text)                     │
+│  Ollama (qwen3.5:4b, nomic-embed-text)                      │
 │       │                                                     │
 │       ▼                                                     │
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (20 .md files, flat)                │
-│       │     ├── embed.py (chunk 800 chars, paragraph-aware │
-│       │     │   + nomic-embed-text 768-dim)                │
+│       │     ├── notes/ (20 .md files, flat)                 │
+│       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
+│       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
-│       │     ├── retrieve.py (top-5 chunks)                 │
-│       │     └── generate.py (context → Z3PO → answer)      │
+│       │     ├── retrieve.py (top-5 chunks)                  │
+│       │     └── generate.py (context → Z3PO → answer)       │
 │       │                                                     │
 │       └── Z3PO (agent with Intent)                          │
 │                                                             │

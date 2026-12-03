@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-03] session | workflow scripts
+- Added start-z3po.sh, stop-z3po.sh, learn.sh, new-note.sh, vault-status.sh
+- One-command boot/shutdown, feedback loop, note creation, vault health   
+
 ## [2026-12-03] ingest | Corrections.md
 - Added feedback loop for Z3PO (experience replay)
 - Rebuilt ChromaDB (83 chunks, removed stale Thompson Sampling.md chunks)
