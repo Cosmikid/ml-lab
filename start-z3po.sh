@@ -1,4 +1,3 @@
-cat > ~/projects/ml-lab/start-z3po.sh << 'SCRIPT'
 #!/usr/bin/env bash
 set -e
 
@@ -11,12 +10,10 @@ echo "║       Z3PO BOOT SEQUENCE             ║"
 echo "╚══════════════════════════════════════╝"
 echo ""
 
-# --- 0. Git sync ---
 echo "[0/6] Git sync..."
 cd "$LAB"
 git pull --quiet 2>/dev/null && echo "      ✓ Up to date" || echo "      ⚠  Pull failed (offline?)"
 
-# --- 1. Start Ollama ---
 echo "[1/6] Starting Ollama..."
 if pgrep -x "ollama" > /dev/null 2>&1; then
   echo "      ✓ Already running"
@@ -35,7 +32,6 @@ for i in $(seq 1 15); do
   sleep 1
 done
 
-# --- 2. Start FastAPI RAG server ---
 echo "[2/6] Starting FastAPI RAG (port 8000)..."
 if curl -s http://localhost:8000/docs > /dev/null 2>&1; then
   echo "      ✓ Already running"
@@ -53,7 +49,6 @@ else
   done
 fi
 
-# --- 3. System health ---
 echo "[3/6] System health..."
 LOAD=$(cat /proc/loadavg | awk '{print $1}')
 CPU_TEMP=$(sensors 2>/dev/null | grep "Tctl" | head -1 | awk -F'+' '{print $2}' | awk '{print $1}')
@@ -64,11 +59,9 @@ GPU_TEMP=$(sensors 2>/dev/null | grep -A 5 "amdgpu" | grep "edge" | awk -F'+' '{
 GPU_PPT=$(sensors 2>/dev/null | grep -A 5 "amdgpu" | grep "PPT" | awk '{print $2, $3}')
 echo "      GPU: temp=${GPU_TEMP:-n/a}  power=${GPU_PPT:-n/a}"
 
-# --- 4. Vault health ---
 echo "[4/6] Vault health..."
 "$LAB/vault-status.sh" 2>/dev/null | grep -E "Notes:|chunks:|✓|⚠" | sed 's/^/      /'
 
-# --- 5. Git status ---
 echo "[5/6] Git status..."
 cd "$LAB"
 DIRTY=$(git status --porcelain | wc -l)
@@ -79,7 +72,6 @@ else
   echo "      ⚠  $DIRTY uncommitted, $AHEAD unpushed"
 fi
 
-# --- 6. Open browser ---
 echo "[6/6] Opening browser..."
 $BROWSER http://localhost:8000/docs 2>/dev/null &
 echo "      ✓ http://localhost:8000 (RAG API — Swagger UI)"
@@ -88,6 +80,3 @@ echo ""
 echo "╔══════════════════════════════════════╗"
 echo "║  Z3PO is online. 🤙                 ║"
 echo "╚══════════════════════════════════════╝"
-SCRIPT
-
-chmod +x ~/projects/ml-lab/start-z3po.sh   
