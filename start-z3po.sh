@@ -40,8 +40,15 @@ if curl -s http://localhost:8080 > /dev/null 2>&1; then
   echo "      ✓ Already running"
 else
   nohup "$LAB/start-webui.sh" > /tmp/openwebui.log 2>&1 &
-  echo "      ✓ Started (PID $!)"
-fi
+  echo "      ✓ Started (PID $!) — waiting..."
+  for i in $(seq 1 30); do
+    if curl -s http://localhost:8080 > /dev/null 2>&1; then
+      echo "      ✓ OpenWebUI ready"
+      break
+    fi
+    sleep 1
+  done
+fi   
 
 # --- 3. Start FastAPI RAG server ---
 echo "[3/7] Starting FastAPI RAG (port 8000)..."
