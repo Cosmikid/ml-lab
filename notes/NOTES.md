@@ -121,7 +121,4 @@ Beta(α_i, β_i) per arm
 No hyperparameter. O(log T) regret in practice (theoretical bound is tighter than UCB1 in some settings).
 ```
 
-Paste that into `NOTES.md`, save, and you're set for the next session when you build `thompson_sampling.py`. 🤙
-
-
 
