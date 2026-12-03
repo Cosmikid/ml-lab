@@ -73,8 +73,10 @@ else
 fi
 
 echo "[6/6] Opening browser..."
+$BROWSER http://localhost:8000 2>/dev/null &
 $BROWSER http://localhost:8000/docs 2>/dev/null &
-echo "      ✓ http://localhost:8000 (RAG API — Swagger UI)"
+echo "      ✓ http://localhost:8000 (Chat UI)
+      ✓ http://localhost:8000/docs (Swagger)"
 
 echo ""
 echo "╔══════════════════════════════════════╗"
