@@ -830,3 +830,16 @@ That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, a
 | 82 chunks | Actual count |
 
 
+
+---
+
+## Cheat Sheet
+
+| Command | What it does |
+|---------|-------------|
+| `z3po` | Boot everything |
+| `z3poff` | Shutdown |
+| `book` | Embed + commit + push |
+| `./learn.sh "wrong" "right"` | Log a correction |
+| `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
+| `./vault-status.sh` | Health check |
