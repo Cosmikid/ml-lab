@@ -25,3 +25,4 @@
 | Haskell | Functional language, Plutus/Plutarch, type system | → Cardano, Midnight, Silverfire |
 | Jasmin | Verified compiler → constant-time assembly, Coq proofs | → Silverfire, Cardano, Haskell |
 | Rust | Ownership, memory safety, no GC, Solana/Polkadot | → Haskell, Silverfire, Cardano, Jasmin |
+| EllipticCurveMath | Point addition, scalar mult, ECDLP, ECDSA, secp256k1 | → Silverfire, Jasmin, Cardano, Rust |

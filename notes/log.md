@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-03] ingest | EllipticCurveMath.md
+- Added elliptic curve math (group law, scalar mult, ECDLP, ECDSA, secp256k1 vs P-256)
+- Backlink: → Silverfire, Jasmin, Cardano, Rust
+
 ## [2026-12-03] ingest | Rust.md
 - Added Rust reference (ownership, borrowing, why not Plutus, blockchain ecosystem)
 - Backlink: → Haskell, Silverfire, Cardano, Jasmin
