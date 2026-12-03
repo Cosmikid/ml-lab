@@ -17,3 +17,6 @@
 | z3po-api-session | Session log: API setup + GBrain decision | → z3po-api, z3po-api-startup |   
 | ppo_cartpole | PPO experiment (clipped surrogate + GAE) | → PolicyGradients, a2c_cartpole |   
 | gridworld_value_iteration | Module 2: Value Iteration | → MDP, Thompson Sampling, TD_Learning |
+| Corrections | User corrections (override vault) | → all notes |
+| GPU-Issue | gfx1035 diagnostic log | → (standalone) |
+| TransformerAttention | Multi-head attention explainer | → PolicyGradients, PyTorch |   

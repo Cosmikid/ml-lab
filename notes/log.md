@@ -2,6 +2,12 @@
 
 # Log
 
+## [2026-12-03] ingest | Corrections.md
+- Added feedback loop for Z3PO (experience replay)
+- Rebuilt ChromaDB (83 chunks, removed stale Thompson Sampling.md chunks)
+- Added monte_carlo_gridworld.py (Module 3 complete)
+- Backlink: → all notes (corrections override vault)   
+
 ## [2026-12-02] ingest | EpsilonGreedy.md
 - Added Module 1 epsilon-greedy bandit, params, results (MAE ~0.018), bandit→MDP connection
 - Backlink: → Thompson Sampling, Markov Decision Process   
