@@ -2,6 +2,11 @@
 
 # Log
 
+## [2026-12-03] ingest | Cardano.md + Midnight.md
+- Added Cardano (Plutus, UTxO, van Rossem, formal verification)
+- Added Midnight (programmable privacy, Compact, ZK, dual-state)
+- Backlink: → Silverfire, Cardano ↔ Midnight
+
 ## [2026-12-03] session | workflow scripts
 - Added start-z3po.sh, stop-z3po.sh, learn.sh, new-note.sh, vault-status.sh
 - One-command boot/shutdown, feedback loop, note creation, vault health   

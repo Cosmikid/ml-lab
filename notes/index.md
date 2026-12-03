@@ -20,3 +20,5 @@
 | Corrections | User corrections (override vault) | → all notes |
 | GPU-Issue | gfx1035 diagnostic log | → (standalone) |
 | TransformerAttention | Multi-head attention explainer | → PolicyGradients, PyTorch |   
+| Cardano | Smart contracts, Plutus, UTxO, governance | → Midnight, Silverfire |
+| Midnight | Privacy partner chain, Compact, ZK proofs | → Cardano, Silverfire |
