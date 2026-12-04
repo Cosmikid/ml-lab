@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | Ouroboros.md
+- Added Ouroboros consensus (VRF, KES, provable security, 4-layer architecture)
+- Backlink: → Cardano, Midnight, EllipticCurveMath, Jasmin
+
 ## [2026-12-03] ingest | EllipticCurveMath.md
 - Added elliptic curve math (group law, scalar mult, ECDLP, ECDSA, secp256k1 vs P-256)
 - Backlink: → Silverfire, Jasmin, Cardano, Rust

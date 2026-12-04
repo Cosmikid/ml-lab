@@ -26,3 +26,4 @@
 | Jasmin | Verified compiler → constant-time assembly, Coq proofs | → Silverfire, Cardano, Haskell |
 | Rust | Ownership, memory safety, no GC, Solana/Polkadot | → Haskell, Silverfire, Cardano, Jasmin |
 | EllipticCurveMath | Point addition, scalar mult, ECDLP, ECDSA, secp256k1 | → Silverfire, Jasmin, Cardano, Rust |
+| Ouroboros | Cardano PoS consensus, VRF, KES, provable security | → Cardano, Midnight, EllipticCurveMath |
