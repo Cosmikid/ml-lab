@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | ICP.md
+- Added ICP reference (subnets, canisters, chain-key crypto, NNS, Wasm, comparison to Cardano)
+- Backlink: → Cardano, Ouroboros, Rust, Haskell
+
 ## [2026-12-04] ingest | Ouroboros.md
 - Added Ouroboros consensus (VRF, KES, provable security, 4-layer architecture)
 - Backlink: → Cardano, Midnight, EllipticCurveMath, Jasmin
