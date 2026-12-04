@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | SingularityNET.md
+- Added SingularityNET (Ben Goertzel, decentralized AI, Cardano migration, ASI Alliance)
+- Backlink: → Cardano, Haskell, Midnight, Pyth
+
 ## [2026-12-04] ingest | Pyth.md
 - Added Pyth oracle (US Commerce GDP, Cardano Critical Integration, pull model, Pentad)
 - Backlink: → Cardano, Ouroboros, EllipticCurveMath, Midnight, ICP
