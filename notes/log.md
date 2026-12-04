@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | Physics2026.md
+- Added physics frontier (quantum computing threshold, new states of matter, Shor optimization, condensed matter)
+- Backlink: → PostQuantumCardano, EllipticCurveMath, MathGuide, Silverfire, Jasmin
+
 ## [2026-12-04] ingest | Glossary.md
 - Added domain glossary (RL, crypto, blockchain, ML terms as used in this vault)
 - Backlink: → MathGuide, Thompson_Sampling, EllipticCurveMath, Cardano, PyTorch

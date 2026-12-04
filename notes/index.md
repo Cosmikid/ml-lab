@@ -33,3 +33,4 @@
 | SingularityNET | Decentralized AI marketplace, Ben Goertzel, ASI Alliance, Cardano migration | → Cardano, Haskell, Midnight, Pyth |
 | MathGuide | Full progression: arithmetic to open problems (Riemann, P vs NP, Langlands) | → EllipticCurveMath, Silverfire, Haskell, Thompson_Sampling, PyTorch |
 | Glossary | Domain-specific term definitions (RL, crypto, blockchain, ML) | → MathGuide, Thompson_Sampling, EllipticCurveMath, Cardano, PyTorch |
+| Physics2026 | Quantum computing threshold, new states of matter, Shor optimization, Fermi-Hubbard | → PostQuantumCardano, EllipticCurveMath, MathGuide, Silverfire |
