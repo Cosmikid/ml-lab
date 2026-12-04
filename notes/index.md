@@ -31,3 +31,4 @@
 | PostQuantumCardano | ML-DSA, SLH-DSA, CIP-0206, verify-old-sign-new | → EllipticCurveMath, Silverfire, Cardano, Jasmin |
 | Pyth | Decentralized oracle, US Commerce GDP data, Cardano Critical Integration | → Cardano, Ouroboros, EllipticCurveMath, Midnight |
 | SingularityNET | Decentralized AI marketplace, Ben Goertzel, ASI Alliance, Cardano migration | → Cardano, Haskell, Midnight, Pyth |
+| MathGuide | Full progression: arithmetic to open problems (Riemann, P vs NP, Langlands) | → EllipticCurveMath, Silverfire, Haskell, Thompson_Sampling, PyTorch |

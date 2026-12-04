@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | MathGuide.md
+- Added full math guide (arithmetic, algebra, calculus, linear algebra, probability, number theory, abstract algebra, topology, crypto math, category theory, open problems)
+- Backlink: → EllipticCurveMath, Silverfire, Haskell, Thompson_Sampling, PyTorch, PostQuantumCardano
+
 ## [2026-12-04] ingest | SingularityNET.md
 - Added SingularityNET (Ben Goertzel, decentralized AI, Cardano migration, ASI Alliance)
 - Backlink: → Cardano, Haskell, Midnight, Pyth
