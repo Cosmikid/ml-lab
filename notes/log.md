@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | Glossary.md
+- Added domain glossary (RL, crypto, blockchain, ML terms as used in this vault)
+- Backlink: → MathGuide, Thompson_Sampling, EllipticCurveMath, Cardano, PyTorch
+
 ## [2026-12-04] ingest | MathGuide.md
 - Added full math guide (arithmetic, algebra, calculus, linear algebra, probability, number theory, abstract algebra, topology, crypto math, category theory, open problems)
 - Backlink: → EllipticCurveMath, Silverfire, Haskell, Thompson_Sampling, PyTorch, PostQuantumCardano
