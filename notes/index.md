@@ -35,3 +35,7 @@
 | Glossary | Domain-specific term definitions (RL, crypto, blockchain, ML) | → MathGuide, Thompson_Sampling, EllipticCurveMath, Cardano, PyTorch |
 | Physics2026 | Quantum computing threshold, new states of matter, Shor optimization, Fermi-Hubbard | → PostQuantumCardano, EllipticCurveMath, MathGuide, Silverfire |
 | Chemistry2026 | Battery chemistry (solid-state, sodium-ion, iron-air), AI + materials discovery | → MathGuide, PyTorch, Physics2026, SingularityNET |
+| Mechanics | Newton, Lagrangian, thermodynamics, entropy, quantum, relativity, fluids | → MathGuide, Physics2026, Robotics, Pendulum |
+| Robotics | Kinematics, dynamics, control, perception, SLAM, sim-to-real, RL | → Mechanics, PyTorch, Physics2026, Chemistry2026 |
+| Engineering | Control systems, signal processing, structural, materials, manufacturing | → Mechanics, Robotics, MathGuide, Chemistry2026 |
+| NaturalScience | Biology, genetics, neuroscience, ecology, evolution, earth science | → MathGuide, Physics2026, Chemistry2026, TransformerAttention |

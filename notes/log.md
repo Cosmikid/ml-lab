@@ -2,6 +2,13 @@
 
 # Log
 
+## [2026-12-04] ingest | Mechanics + Robotics + Engineering + NaturalScience
+- Added mechanics (Newton, Lagrangian, thermodynamics, quantum, relativity, fluids)
+- Added robotics (kinematics, control, perception, SLAM, sim-to-real, RL)
+- Added engineering (control systems, signal processing, structural, materials)
+- Added natural science (biology, genetics, neuroscience, ecology, evolution, earth science)
+- Backlink: → all existing notes
+
 ## [2026-12-04] ingest | Chemistry2026.md
 - Added chemistry frontier (solid-state batteries, sodium-ion, iron-air, AI + materials discovery)
 - Backlink: → MathGuide, PyTorch, Physics2026, SingularityNET
