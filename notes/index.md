@@ -28,3 +28,4 @@
 | EllipticCurveMath | Point addition, scalar mult, ECDLP, ECDSA, secp256k1 | → Silverfire, Jasmin, Cardano, Rust |
 | Ouroboros | Cardano PoS consensus, VRF, KES, provable security | → Cardano, Midnight, EllipticCurveMath |
 | ICP | Internet Computer, subnets, canisters, chain-key crypto, NNS | → Cardano, Ouroboros, Rust, Haskell |
+| PostQuantumCardano | ML-DSA, SLH-DSA, CIP-0206, verify-old-sign-new | → EllipticCurveMath, Silverfire, Cardano, Jasmin |

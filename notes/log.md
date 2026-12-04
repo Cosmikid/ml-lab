@@ -2,6 +2,11 @@
 
 # Log
 
+## [2026-12-04] ingest | PostQuantumCardano.md
+- Added post-quantum migration roadmap (Dec 3, 2026, Hoskinson)
+- CIP-0206, ML-DSA, SLH-DSA, verify-old-sign-new
+- Backlink: → EllipticCurveMath, Silverfire, Cardano, Jasmin, Midnight
+
 ## [2026-12-04] ingest | ICP.md
 - Added ICP reference (subnets, canisters, chain-key crypto, NNS, Wasm, comparison to Cardano)
 - Backlink: → Cardano, Ouroboros, Rust, Haskell
