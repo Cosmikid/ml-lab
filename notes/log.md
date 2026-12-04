@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | Chemistry2026.md
+- Added chemistry frontier (solid-state batteries, sodium-ion, iron-air, AI + materials discovery)
+- Backlink: → MathGuide, PyTorch, Physics2026, SingularityNET
+
 ## [2026-12-04] ingest | Physics2026.md
 - Added physics frontier (quantum computing threshold, new states of matter, Shor optimization, condensed matter)
 - Backlink: → PostQuantumCardano, EllipticCurveMath, MathGuide, Silverfire, Jasmin
