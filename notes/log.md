@@ -2,6 +2,10 @@
 
 # Log
 
+## [2026-12-04] ingest | Pyth.md
+- Added Pyth oracle (US Commerce GDP, Cardano Critical Integration, pull model, Pentad)
+- Backlink: → Cardano, Ouroboros, EllipticCurveMath, Midnight, ICP
+
 ## [2026-12-04] ingest | PostQuantumCardano.md
 - Added post-quantum migration roadmap (Dec 3, 2026, Hoskinson)
 - CIP-0206, ML-DSA, SLH-DSA, verify-old-sign-new

@@ -29,3 +29,4 @@
 | Ouroboros | Cardano PoS consensus, VRF, KES, provable security | → Cardano, Midnight, EllipticCurveMath |
 | ICP | Internet Computer, subnets, canisters, chain-key crypto, NNS | → Cardano, Ouroboros, Rust, Haskell |
 | PostQuantumCardano | ML-DSA, SLH-DSA, CIP-0206, verify-old-sign-new | → EllipticCurveMath, Silverfire, Cardano, Jasmin |
+| Pyth | Decentralized oracle, US Commerce GDP data, Cardano Critical Integration | → Cardano, Ouroboros, EllipticCurveMath, Midnight |
