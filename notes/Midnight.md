@@ -71,6 +71,36 @@ Brings Midnight privacy to **Ethereum DeFi without bridging**:
 - Multi-party signing threshold
 - Result relayed back to Midnight
 
+## Ledger 9 Upgrade (Nov 6, 2026)
+
+Mainnet moved from Ledger 8 to Ledger 9. Balances and contracts carried over automatically.
+
+| Feature | What it adds |
+|---------|-------------|
+| **Schnorr signatures** | Native ledger-level support (faster than ECDSA for same security) |
+| **ECDSA signatures** | Ledger-level ECDSA (secp256k1) for compatibility |
+| **BIP-44** | Standard wallet address derivation. Custodians can manage multiple addresses from one seed. |
+| **ZKIR v3** | Updated zero-knowledge proving stack. Supports new crypto. |
+| **Compact v5** | Updated toolchain. Developers must recompile contracts. |
+| **Midnight.js 5** | Updated SDK. Breaking changes from v4. |
+| **Contract-to-contract** | Canisters can call each other directly (more complex dApps). |
+
+Developers must update to Midnight.js 5 + Compact v5 to deploy on Ledger 9.
+
+## Sig Network (Oct 29, 2026)
+
+Brings Midnight privacy to **Ethereum, Solana, and Tron** without bridging.
+
+How it works:
+1. Midnight Compact circuit validates the user request
+2. Burns the shielded claim on Midnight
+3. Threshold group of independent signers authorizes (no single signer can act alone)
+4. Ethereum/Solana/Tron transaction is produced and settled
+5. Result relayed back to Midnight, balance updated
+
+No bridge. No wrapped token. The asset stays on its native chain.
+Midnight provides the privacy layer; the asset chain provides settlement.
+
 ## Maturity
 
 | Factor | Status |
