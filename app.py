@@ -5,9 +5,10 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from generate import generate
+from retrieve import retrieve
 from pydantic import BaseModel
 
 app = FastAPI(title="Z3PO RAG")
@@ -82,3 +83,14 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+@app.post("/retrieve")
+async def retrieve_endpoint(request: Request):
+    """Return raw chunks only (no generation). For agent tool calls."""
+    body = await request.json()
+    query = body.get("query", "")
+    n_results = body.get("n_results", 5)
+    module = body.get("module")
+    results = retrieve(query, n_results=n_results, module=module)
+    return results
