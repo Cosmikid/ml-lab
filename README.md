@@ -132,6 +132,7 @@ python reinforce_cartpole.py
 │       ├── Q_Learning.md                                     │
 │       ├── Pendulum.md                                       │
 │       ├── TransformerAttention.md                           │
+│   ├── LLM_Agents.md
 │       ├── z3po-api.md / z3po-api-startup.md /              │
 │       │   z3po-api-session.md                               │
 │       ├── index.md (catalog)                                │
@@ -158,6 +159,9 @@ python reinforce_cartpole.py
 │       ├── embed.py (RAG ingestion)                          │
 │       ├── retrieve.py (RAG retrieval)                       │
 │       └── generate.py (RAG generation)                      │
+│   ├── tool_call.py          # Module 7.1: single tool call
+│   ├── react_agent.py        # Module 7.2: ReAct loop
+│   └── agent_graph.py        # Module 7.3: PocketFlow graph
 │                                                             │
 │  Root: app.py (FastAPI RAG server, port 8000)             │
 │  data → symlink to notes/                                   │
@@ -663,6 +667,8 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | **5** | **Policy Gradients** | REINFORCE, Baselines, Actor-Critic, PPO | The agent learns *behavior* directly. The policy is what gets optimized. | ✅ Complete |
 | **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
 
+| **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
+
 ### Practical Plan
 
 | Module | What We Build | Script | Status |
@@ -740,6 +746,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── Q_Learning.md
 │   ├── Pendulum.md
 │   ├── TransformerAttention.md
+│   ├── LLM_Agents.md
 │   ├── z3po-api.md
 │   ├── z3po-api-startup.md
 │   ├── z3po-api-session.md
