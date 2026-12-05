@@ -38,3 +38,7 @@ python retrieve.py "$WRONG" 2>&1 | head -5
 
 echo ""
 echo "Done. Z3PO now knows: $RIGHT"
+
+# Self-annotation: propose new concept if correction introduces one
+source .venv/bin/activate
+python bandits/annotate.py "$1" "$2" 2>/dev/null || true
