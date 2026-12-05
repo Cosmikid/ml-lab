@@ -107,7 +107,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (20 .md files, flat)                 │
+│       │     ├── notes/ (42 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -132,6 +132,7 @@ python reinforce_cartpole.py
 │       ├── Q_Learning.md                                     │
 │       ├── Pendulum.md                                       │
 │       ├── TransformerAttention.md                           │
+│       ├── LLM_Agents.md                               │
 │   ├── LLM_Agents.md
 │       ├── z3po-api.md / z3po-api-startup.md /              │
 │       │   z3po-api-session.md                               │
@@ -140,7 +141,7 @@ python reinforce_cartpole.py
 │       ├── NOTES.md / CHANGELOG.md                           │
 │       └── GPU-Issue.md                                      │
 │                                                             │
-│  bandits/ (17 .py experiment scripts)                       │
+│  bandits/ (21 .py experiment scripts)                       │
 │       │                                                     │
 │       ├── epsilon_greedy.py (standalone, CPU)               │
 │       ├── ucb1.py (standalone, CPU)                         │
@@ -159,6 +160,9 @@ python reinforce_cartpole.py
 │       ├── embed.py (RAG ingestion)                          │
 │       ├── retrieve.py (RAG retrieval)                       │
 │       └── generate.py (RAG generation)                      │
+│       ├── tool_call.py (Module 7.1: tool call)      │
+│       ├── react_agent.py (Module 7.2: ReAct loop)    │
+│       └── agent_graph.py (Module 7.3: PocketFlow)    │
 │   ├── tool_call.py          # Module 7.1: single tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow graph
@@ -174,7 +178,7 @@ python reinforce_cartpole.py
 ```
 notes/*.md (20 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 82 chunks)
+    → ChromaDB (persistent, file-based, no server, 237 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 ```
@@ -182,7 +186,7 @@ notes/*.md (20 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 82 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 237 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -680,6 +684,8 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #5 Policy Gradients | REINFORCE + A2C + PPO on CartPole | `reinforce_cartpole.py`, `a2c_cartpole.py`, `ppo_cartpole.py` | ✅ Done |
 | #6 PyTorch | Neural network policy, Actor-Critic, PPO | `a2c_sb3.py`, `dqn_cartpole.py`, `pendulum_a2c.py`, `pendulum_sac.py` | ✅ Done |
 
+| #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
+
 ### Z3PO ↔ RL Mapping
 
 | Z3PO Concept | RL Equivalent |
@@ -729,8 +735,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/            # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/           # ChromaDB persistent store (82 chunks)
-├── notes/                    # Notes vault + RAG source (24 .md files)
+│   └── vector_db/           # ChromaDB persistent store (237 chunks)
+├── notes/                    # Notes vault + RAG source (42 .md files)
 │   ├── index.md             # Catalog
 │   ├── log.md               # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -826,7 +832,7 @@ That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, a
 | `tools/` directory | Documented (duplicate RAG scripts) |
 | ChromaDB location | `checkpoints/vector_db` |
 | Chunk size | 800 chars (not 1500 as old README said) |
-| 82 chunks | Actual count |
+| 237 chunks | Actual count |
 
 
 
