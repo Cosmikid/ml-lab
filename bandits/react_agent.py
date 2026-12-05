@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""
+Experiment 7.2: ReAct Loop (Reasoning + Acting)
+Thought → Action → Observation → Thought → ... → Final Answer
+"""
+
+import json
+import time
+import urllib.request
+
+OLLAMA_URL = "http://localhost:11434"
+MODEL = "qwen3.5:4b"
+RAG_URL = "http://localhost:8000/retrieve"
+MAX_STEPS = 4
+
+TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "rag_search",
+            "description": "Search the knowledge base for relevant context.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Search query"},
+                    "module": {"type": "integer", "description": "Restrict to module (1-6)"}
+                },
+                "required": ["query"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_notes",
+            "description": "List all available notes in the knowledge base.",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": []
+            }
+        }
+    }
+]
+
+
+def rag_search(query: str, module: int = None) -> str:
+    payload = {"query": query, "n_results": 3}
+    if module:
+        payload["module"] = module
+    req = urllib.request.Request(
+        f"{RAG_URL}", data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req) as resp:
+            results = json.loads(resp.read())
+        if isinstance(results, list):
+            return "\n".join(f"[{r.get('source_file','?')}]: {r.get('text','')[:200]}" for r in results[:3])
+        return json.dumps(results)[:500]
+    except Exception as e:
+        return f"Error: {e}"
+
+
+def list_notes() -> str:
+    from pathlib import Path
+    notes_dir = Path(__file__).parent.parent / "notes"
+    files = [f.name for f in sorted(notes_dir.glob("*.md"))]
+    return "\n".join(files)
+
+
+TOOL_MAP = {
+    "rag_search": rag_search,
+    "list_notes": list_notes,
+}
+
+
+def call_ollama(messages, tools=None):
+    payload = {"model": MODEL, "messages": messages, "stream": False}
+    if tools:
+        payload["tools"] = tools
+    req = urllib.request.Request(
+        f"{OLLAMA_URL}/api/chat",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req) as resp:
+        return json.loads(resp.read())
+
+
+def run_react(task: str):
+    messages = [
+        {"role": "system", "content": (
+            "You are Z3PO, a local AI agent with access to tools. "
+            "Think step by step. Use tools to gather information. "
+            "When you have enough information, respond WITHOUT a tool call to give your final answer."
+        )},
+        {"role": "user", "content": task},
+    ]
+
+    print(f"Task: {task}\n")
+    print("=" * 60)
+
+    for step in range(1, MAX_STEPS + 1):
+        t0 = time.time()
+        resp = call_ollama(messages, tools=TOOLS)
+        msg = resp["message"]
+        elapsed = time.time() - t0
+
+        if msg.get("tool_calls"):
+            tc = msg["tool_calls"][0]
+            name = tc["function"]["name"]
+            args = tc["function"]["arguments"]
+            if isinstance(args, str):
+                args = json.loads(args)
+
+            print(f"\n[Step {step}] ({elapsed:.1f}s)")
+            print(f"  THOUGHT: {msg.get('content', '(no text)')[:100]}")
+            print(f"  ACTION:  {name}({json.dumps(args)})")
+
+            result = TOOL_MAP[name](**args)
+            print(f"  OBSERVE: {result[:150]}...")
+
+            messages.append(msg)
+            messages.append({"role": "tool", "content": result, "name": name})
+        else:
+            print(f"\n[Step {step}] ({elapsed:.1f}s)")
+            print(f"  THOUGHT: {msg.get('content', '')[:100]}")
+            print(f"\n{'=' * 60}")
+            print(f"FINAL ANSWER:\n{msg['content']}")
+            return msg["content"]
+
+    print(f"\n[STOP] Max steps ({MAX_STEPS}) reached without final answer.")
+    return None
+
+
+if __name__ == "__main__":
+    task = "Compare PPO and A2C. What makes PPO more stable? Use your notes."
+    run_react(task)
+PYEOF   
