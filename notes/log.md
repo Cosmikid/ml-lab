@@ -133,3 +133,7 @@
 - Added Module 1, Beta-Bernoulli, comparison table
 - Backlink: → Markov Decision Process
 EOF   
+
+## 2026-12-05 — LLM_Agents.md
+
+Module 7: LLM Agents & Tool Use. ReAct loop, PocketFlow graph, tool calling via Ollama. Links: [[PolicyGradients]], [[PyTorch]].

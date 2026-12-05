@@ -39,3 +39,5 @@
 | Robotics | Kinematics, dynamics, control, perception, SLAM, sim-to-real, RL | → Mechanics, PyTorch, Physics2026, Chemistry2026 |
 | Engineering | Control systems, signal processing, structural, materials, manufacturing | → Mechanics, Robotics, MathGuide, Chemistry2026 |
 | NaturalScience | Biology, genetics, neuroscience, ecology, evolution, earth science | → MathGuide, Physics2026, Chemistry2026, TransformerAttention |
+
+| [[LLM_Agents]] | Module 7: LLM Agents & Tool Use — ReAct, PocketFlow, tool calling | [[PolicyGradients]] [[PyTorch]] |
