@@ -137,3 +137,15 @@ EOF
 ## 2026-12-05 — LLM_Agents.md
 
 Module 7: LLM Agents & Tool Use. ReAct loop, PocketFlow graph, tool calling via Ollama. Links: [[PolicyGradients]], [[PyTorch]].
+
+## 2026-12-05 — Ontology layer + Module 7
+
+- Added `ontology.json` (6 modules, 33 concepts, 41 file mappings)
+- `embed.py` now attaches module metadata to all chunks
+- `retrieve.py` supports `--prereqs` (multi-hop prerequisite expansion)
+- `annotate.py` — self-annotation loop (Z3PO proposes new concepts)
+- `learn.sh` now auto-triggers `annotate.py` on corrections
+- `app.py` — added `/retrieve` endpoint for agent tool calls
+- Module 7 scripts: `tool_call.py`, `react_agent.py`, `agent_graph.py`
+- Re-embedded: 237 chunks, 41 files, all modules represented
+EOF   
