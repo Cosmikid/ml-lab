@@ -1,96 +1,105 @@
-"""Ingest wiki/text files into a vector store for Z3PO retrieval."""
+#!/usr/bin/env python3
+"""RAG ingestion: chunk notes → embed → upsert into ChromaDB with metadata."""
 
 import os
-import sys
-
+import re
+import json
 import chromadb
-from ollama import Client
+from pathlib import Path
 
+DATA_DIR = Path(__file__).parent.parent / "data"
+CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"
+ONTOLOGY_PATH = Path(__file__).parent.parent / "ontology.json"
+CHUNK_SIZE = 800
+COLLECTION_NAME = "wiki"
 OLLAMA_URL = "http://localhost:11434"
-DB_DIR = os.path.join(os.path.dirname(__file__), "..", "checkpoints", "vector_db")
 
 
-def get_client():
-    return Client(host=OLLAMA_URL)
+def load_ontology() -> dict:
+    with open(ONTOLOGY_PATH) as f:
+        return json.load(f)
 
 
-def chunk_text(text: str, max_chars: int = 800) -> list[str]:
-    """Split text into chunks by paragraph, respecting max length."""
-    paragraphs = text.split("\n\n")
+def chunk_text(text: str, chunk_size: int = CHUNK_SIZE) -> list[str]:
+    paragraphs = re.split(r'\n\n+', text)
     chunks = []
     current = ""
     for para in paragraphs:
-        if len(current) + len(para) > max_chars and current:
+        if len(current) + len(para) + 2 > chunk_size and current:
             chunks.append(current.strip())
             current = para
         else:
-            current = current + "\n\n" + para if current else para
+            current = f"{current}\n\n{para}" if current else para
     if current.strip():
         chunks.append(current.strip())
     return chunks
 
 
-def embed_file(filepath: str, collection):
-    """Read a file, chunk it, embed, and store."""
-    with open(filepath, "r") as f:
-        text = f.read()
+def get_metadata(source_file: str, ontology: dict) -> dict:
+    file_to_module = ontology["file_to_module"]
+    module = file_to_module.get(source_file, 0)
+    modules = ontology["modules"]
+    prereqs = modules.get(str(module), {}).get("prerequisites", [])
+    return {
+        "module": module,
+        "source_file": source_file,
+        "prerequisites": json.dumps(prereqs),
+    }
 
-    chunks = chunk_text(text)
-    if not chunks:
-        print("  (empty, skipping)")
-        return 0
 
-    # Embed via Ollama
-    client = get_client()
-    embeddings = []
-    for chunk in chunks:
-        resp = client.embeddings(model="nomic-embed-text", prompt=chunk)
-        embeddings.append(resp["embedding"])
+def embed(texts: list[str]) -> list[list[float]]:
+    import urllib.request
+    payload = json.dumps({"model": "nomic-embed-text", "input": texts})
+    req = urllib.request.Request(
+        f"{OLLAMA_URL}/api/embed",
+        data=payload.encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req) as resp:
+        result = json.loads(resp.read())
+    return result["embeddings"]
 
-    # Store in ChromaDB
-    ids = [f"{os.path.basename(filepath)}_{i}" for i in range(len(chunks))]
+
+def main():
+    ontology = load_ontology()
+    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+    collection = client.get_or_create_collection(
+        name=COLLECTION_NAME,
+        metadata={"hnsw:space": "cosine"},
+    )
+
+    all_chunks = []
+    all_metadatas = []
+    all_ids = []
+
+    for md_file in sorted(DATA_DIR.glob("*.md")):
+        source_name = md_file.name
+        text = md_file.read_text()
+        chunks = chunk_text(text)
+        for i, chunk in enumerate(chunks):
+            all_chunks.append(chunk)
+            all_metadatas.append(get_metadata(source_name, ontology))
+            all_ids.append(f"{source_name}::{i}")
+
+    print(f"Chunked {len(all_chunks)} chunks from {len(list(DATA_DIR.glob('*.md')))} files")
+
+    batch_size = 32
+    all_embeddings = []
+    for i in range(0, len(all_chunks), batch_size):
+        batch = all_chunks[i:i+batch_size]
+        print(f"  Embedding batch {i//batch_size + 1}/{(len(all_chunks)-1)//batch_size + 1}")
+        all_embeddings.extend(embed(batch))
+
     collection.upsert(
-        ids=ids,
-        embeddings=embeddings,
-        documents=chunks,
-        metadatas=[{"source": os.path.basename(filepath)} for _ in chunks],
-    )
-    return len(chunks)
-
-
-def ingest(directory: str | None = None):
-    """Ingest all .md, .txt, .rst files from a directory."""
-    if directory is None:
-        directory = os.path.join(os.path.dirname(__file__), "..", "data")
-
-    if not os.path.exists(directory):
-        print(f"No data dir at {directory}. Create it and add wiki files.")
-        return
-
-    os.makedirs(DB_DIR, exist_ok=True)
-    chroma = chromadb.PersistentClient(path=DB_DIR)
-    collection = chroma.get_or_create_collection(
-        "wiki", metadata={"hnsw:space": "cosine"}
+        ids=all_ids,
+        embeddings=all_embeddings,
+        documents=all_chunks,
+        metadatas=all_metadatas,
     )
 
-    files = []
-    for ext in (".md", ".txt", ".rst", ".html"):
-        files.extend(f for f in os.listdir(directory) if f.endswith(ext))
-
-    if not files:
-        print(f"No wiki files found in {directory}")
-        return
-
-    total = 0
-    for fname in sorted(files):
-        path = os.path.join(directory, fname)
-        print(f"  {fname}...", end=" ")
-        n = embed_file(path, collection)
-        print(f"{n} chunks")
-        total += n
-
-    print(f"\nDone. {total} chunks in collection '{collection.name}'.")
+    print(f"✓ Upserted {len(all_chunks)} chunks into '{COLLECTION_NAME}'")
+    print(f"  Modules represented: {sorted(set(m['module'] for m in all_metadatas))}")
 
 
 if __name__ == "__main__":
-    ingest(sys.argv[1] if len(sys.argv) > 1 else None)
+    main()
