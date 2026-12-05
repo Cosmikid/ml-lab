@@ -111,3 +111,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def format_context(results: list[dict]) -> str:
+    """Format retrieved chunks into a context string for the LLM."""
+    if not results:
+        return ""
+    parts = []
+    for i, r in enumerate(results, 1):
+        parts.append(f"[{i}] ({r['source_file']})\n{r['text']}")
+    return "\n\n".join(parts)
