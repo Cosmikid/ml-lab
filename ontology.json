@@ -1,45 +1,302 @@
 {
   "modules": {
-    "1": {"name": "Multi-Armed Bandits", "prerequisites": [], "scripts": ["epsilon_greedy.py", "ucb1.py", "thompson_sampling.py"]},
-    "2": {"name": "Markov Decision Processes", "prerequisites": ["1"], "scripts": ["gridworld_value_iteration.py"]},
-    "3": {"name": "Monte Carlo Learning", "prerequisites": ["2"], "scripts": ["monte_carlo_gridworld.py"]},
-    "4": {"name": "Temporal-Difference Learning", "prerequisites": ["3"], "scripts": ["q_learning_cartpole.py"]},
-    "5": {"name": "Policy Gradients", "prerequisites": ["4"], "scripts": ["reinforce_cartpole.py", "a2c_cartpole.py", "ppo_cartpole.py"]},
-    "6": {"name": "PyTorch & Deep RL", "prerequisites": ["5"], "scripts": ["a2c_sb3.py", "dqn_cartpole.py", "pendulum_a2c.py", "pendulum_sac.py"]}
+    "1": {
+      "name": "Multi-Armed Bandits",
+      "prerequisites": [],
+      "scripts": [
+        "epsilon_greedy.py",
+        "ucb1.py",
+        "thompson_sampling.py"
+      ]
+    },
+    "2": {
+      "name": "Markov Decision Processes",
+      "prerequisites": [
+        "1"
+      ],
+      "scripts": [
+        "gridworld_value_iteration.py"
+      ]
+    },
+    "3": {
+      "name": "Monte Carlo Learning",
+      "prerequisites": [
+        "2"
+      ],
+      "scripts": [
+        "monte_carlo_gridworld.py"
+      ]
+    },
+    "4": {
+      "name": "Temporal-Difference Learning",
+      "prerequisites": [
+        "3"
+      ],
+      "scripts": [
+        "q_learning_cartpole.py"
+      ]
+    },
+    "5": {
+      "name": "Policy Gradients",
+      "prerequisites": [
+        "4"
+      ],
+      "scripts": [
+        "reinforce_cartpole.py",
+        "a2c_cartpole.py",
+        "ppo_cartpole.py"
+      ]
+    },
+    "6": {
+      "name": "PyTorch & Deep RL",
+      "prerequisites": [
+        "5"
+      ],
+      "scripts": [
+        "a2c_sb3.py",
+        "dqn_cartpole.py",
+        "pendulum_a2c.py",
+        "pendulum_sac.py"
+      ]
+    }
   },
   "concepts": {
-    "epsilon_greedy": {"module": 1, "relates_to": ["thompson_sampling", "ucb1"]},
-    "thompson_sampling": {"module": 1, "relates_to": ["epsilon_greedy", "ucb1"]},
-    "ucb1": {"module": 1, "relates_to": ["epsilon_greedy", "thompson_sampling"]},
-    "explore_exploit": {"module": 1, "relates_to": ["epsilon_greedy", "thompson_sampling", "ucb1"]},
-    "bellman_equation": {"module": 2, "relates_to": ["value_iteration", "td_error", "q_value"]},
-    "value_iteration": {"module": 2, "relates_to": ["bellman_equation", "policy_iteration"]},
-    "policy_iteration": {"module": 2, "relates_to": ["value_iteration", "bellman_equation"]},
-    "discount_factor": {"module": 2, "relates_to": ["bellman_equation", "value_iteration"]},
-    "first_visit_mc": {"module": 3, "relates_to": ["every_visit_mc", "policy_evaluation"]},
-    "every_visit_mc": {"module": 3, "relates_to": ["first_visit_mc", "policy_evaluation"]},
-    "policy_evaluation": {"module": 3, "relates_to": ["first_visit_mc", "every_visit_mc", "td_learning"]},
-    "td_error": {"module": 4, "relates_to": ["q_learning", "sarsa", "gae"]},
-    "q_learning": {"module": 4, "relates_to": ["td_error", "sarsa", "dqn"]},
-    "sarsa": {"module": 4, "relates_to": ["q_learning", "td_error"]},
-    "bootstrapping": {"module": 4, "relates_to": ["td_error", "q_learning", "sarsa"]},
-    "reinforce": {"module": 5, "relates_to": ["a2c", "ppo", "policy_gradient"]},
-    "policy_gradient": {"module": 5, "relates_to": ["reinforce", "a2c", "ppo"]},
-    "a2c": {"module": 5, "relates_to": ["reinforce", "ppo", "gae", "advantage_estimation"]},
-    "ppo": {"module": 5, "relates_to": ["a2c", "clipped_surrogate", "gae"]},
-    "gae": {"module": 5, "relates_to": ["a2c", "ppo", "td_error", "advantage_estimation"]},
-    "advantage_estimation": {"module": 5, "relates_to": ["gae", "a2c", "ppo"]},
-    "clipped_surrogate": {"module": 5, "relates_to": ["ppo", "policy_gradient"]},
-    "dqn": {"module": 6, "relates_to": ["q_learning", "experience_replay", "target_network"]},
-    "experience_replay": {"module": 6, "relates_to": ["dqn"]},
-    "target_network": {"module": 6, "relates_to": ["dqn"]},
-    "sac": {"module": 6, "relates_to": ["continuous_control", "entropy_regularization", "twin_critic"]},
-    "continuous_control": {"module": 6, "relates_to": ["sac", "pendulum"]},
-    "entropy_regularization": {"module": 6, "relates_to": ["sac"]},
-    "twin_critic": {"module": 6, "relates_to": ["sac"]},
-    "multi_head_attention": {"module": 6, "relates_to": ["transformer", "self_attention"]},
-    "transformer": {"module": 6, "relates_to": ["multi_head_attention", "self_attention"]},
-    "self_attention": {"module": 6, "relates_to": ["transformer", "multi_head_attention"]}
+    "epsilon_greedy": {
+      "module": 1,
+      "relates_to": [
+        "thompson_sampling",
+        "ucb1"
+      ]
+    },
+    "thompson_sampling": {
+      "module": 1,
+      "relates_to": [
+        "epsilon_greedy",
+        "ucb1"
+      ]
+    },
+    "ucb1": {
+      "module": 1,
+      "relates_to": [
+        "epsilon_greedy",
+        "thompson_sampling"
+      ]
+    },
+    "explore_exploit": {
+      "module": 1,
+      "relates_to": [
+        "epsilon_greedy",
+        "thompson_sampling",
+        "ucb1"
+      ]
+    },
+    "bellman_equation": {
+      "module": 2,
+      "relates_to": [
+        "value_iteration",
+        "td_error",
+        "q_value"
+      ]
+    },
+    "value_iteration": {
+      "module": 2,
+      "relates_to": [
+        "bellman_equation",
+        "policy_iteration"
+      ]
+    },
+    "policy_iteration": {
+      "module": 2,
+      "relates_to": [
+        "value_iteration",
+        "bellman_equation"
+      ]
+    },
+    "discount_factor": {
+      "module": 2,
+      "relates_to": [
+        "bellman_equation",
+        "value_iteration"
+      ]
+    },
+    "first_visit_mc": {
+      "module": 3,
+      "relates_to": [
+        "every_visit_mc",
+        "policy_evaluation"
+      ]
+    },
+    "every_visit_mc": {
+      "module": 3,
+      "relates_to": [
+        "first_visit_mc",
+        "policy_evaluation"
+      ]
+    },
+    "policy_evaluation": {
+      "module": 3,
+      "relates_to": [
+        "first_visit_mc",
+        "every_visit_mc",
+        "td_learning"
+      ]
+    },
+    "td_error": {
+      "module": 4,
+      "relates_to": [
+        "q_learning",
+        "sarsa",
+        "gae"
+      ]
+    },
+    "q_learning": {
+      "module": 4,
+      "relates_to": [
+        "td_error",
+        "sarsa",
+        "dqn"
+      ]
+    },
+    "sarsa": {
+      "module": 4,
+      "relates_to": [
+        "q_learning",
+        "td_error"
+      ]
+    },
+    "bootstrapping": {
+      "module": 4,
+      "relates_to": [
+        "td_error",
+        "q_learning",
+        "sarsa"
+      ]
+    },
+    "reinforce": {
+      "module": 5,
+      "relates_to": [
+        "a2c",
+        "ppo",
+        "policy_gradient"
+      ]
+    },
+    "policy_gradient": {
+      "module": 5,
+      "relates_to": [
+        "reinforce",
+        "a2c",
+        "ppo"
+      ]
+    },
+    "a2c": {
+      "module": 5,
+      "relates_to": [
+        "reinforce",
+        "ppo",
+        "gae",
+        "advantage_estimation"
+      ]
+    },
+    "ppo": {
+      "module": 5,
+      "relates_to": [
+        "a2c",
+        "clipped_surrogate",
+        "gae"
+      ]
+    },
+    "gae": {
+      "module": 5,
+      "relates_to": [
+        "a2c",
+        "ppo",
+        "td_error",
+        "advantage_estimation"
+      ]
+    },
+    "advantage_estimation": {
+      "module": 5,
+      "relates_to": [
+        "gae",
+        "a2c",
+        "ppo"
+      ]
+    },
+    "clipped_surrogate": {
+      "module": 5,
+      "relates_to": [
+        "ppo",
+        "policy_gradient"
+      ]
+    },
+    "dqn": {
+      "module": 6,
+      "relates_to": [
+        "q_learning",
+        "experience_replay",
+        "target_network"
+      ]
+    },
+    "experience_replay": {
+      "module": 6,
+      "relates_to": [
+        "dqn"
+      ]
+    },
+    "target_network": {
+      "module": 6,
+      "relates_to": [
+        "dqn"
+      ]
+    },
+    "sac": {
+      "module": 6,
+      "relates_to": [
+        "continuous_control",
+        "entropy_regularization",
+        "twin_critic"
+      ]
+    },
+    "continuous_control": {
+      "module": 6,
+      "relates_to": [
+        "sac",
+        "pendulum"
+      ]
+    },
+    "entropy_regularization": {
+      "module": 6,
+      "relates_to": [
+        "sac"
+      ]
+    },
+    "twin_critic": {
+      "module": 6,
+      "relates_to": [
+        "sac"
+      ]
+    },
+    "multi_head_attention": {
+      "module": 6,
+      "relates_to": [
+        "transformer",
+        "self_attention"
+      ]
+    },
+    "transformer": {
+      "module": 6,
+      "relates_to": [
+        "multi_head_attention",
+        "self_attention"
+      ]
+    },
+    "self_attention": {
+      "module": 6,
+      "relates_to": [
+        "transformer",
+        "multi_head_attention"
+      ]
+    }
   },
   "file_to_module": {
     "EpsilonGreedy.md": 1,
@@ -62,6 +319,26 @@
     "index.md": 0,
     "log.md": 0,
     "NOTES.md": 0,
-    "CHANGELOG.md": 0
+    "CHANGELOG.md": 0,
+    "Cardano.md": 0,
+    "Chemistry2026.md": 0,
+    "Corrections.md": 0,
+    "EllipticCurveMath.md": 0,
+    "Engineering.md": 0,
+    "Glossary.md": 0,
+    "Haskell.md": 0,
+    "ICP.md": 0,
+    "Jasmin.md": 0,
+    "MathGuide.md": 0,
+    "Mechanics.md": 0,
+    "Midnight.md": 0,
+    "NaturalScience.md": 0,
+    "Ouroboros.md": 0,
+    "Physics2026.md": 0,
+    "PostQuantumCardano.md": 0,
+    "Pyth.md": 0,
+    "Robotics.md": 6,
+    "Rust.md": 0,
+    "SingularityNET.md": 0
   }
 }
