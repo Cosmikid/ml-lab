@@ -17,7 +17,6 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 
 ### Prerequisites
 
-Here's your corrected README. Copy this into `nano ~/projects/ml-lab/README.md`:
 
 ```markdown
 # ml-lab
@@ -169,7 +168,6 @@ python reinforce_cartpole.py
 │       ├── tool_call.py (Module 7.1: tool call)              │
 │       ├── react_agent.py (Module 7.2: ReAct loop)           │
 │       └── agent_graph.py (Module 7.3: PocketFlow)           │ 
-│ 
 │                                                             │
 │  Root: app.py (FastAPI agent server, port 8000)             │
 │  data → symlink to notes/                                   │
@@ -822,7 +820,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 ```
 
-That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, and you're ready to `git add . && git commit -m "README: full rewrite reflecting actual file structure, performance data, GPU status, and RAG verification"`.
 
 
 ## Cheat Sheet
