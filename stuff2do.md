@@ -3,46 +3,47 @@
 ## Done (Dec 7)
 
 - [x] Test react_agent.py and agent_graph.py
-  - Fixed PYEOF bug, removed module filter, forced answer on last step (tools=None at MAX_STEPS)
-  - Result: 5 steps, ~84s, correct headline + minor detail drift. 4B ceiling documented in LLM_Agents.md
+  - Fixed PYEOF bug, removed module filter, forced answer on last step
+  - Result: 5 steps, ~84s, correct headline + minor detail drift
 - [x] Wire tool calling into OpenWebUI
   - app.py /ask now calls run_react() instead of fixed generate()
   - Fixed HTML escape in browser UI (line 70)
-- [x] Add test question #15
-  - "Explain the difference between ReAct and PocketFlow. What is a conditional edge?" - passed
-- [x] Check Ollama for gfx1035 support
-  - Confirmed still CPU-only (Ollama 0.40.16, no ROCm/Vulkan support)
-- [x] Fix book alias (push was skipped when commit had nothing to stage)
-- [x] Add Agents_Schema.md note + README cross-reference (Fivetran parallel)
+- [x] Add test question #15 (ReAct vs PocketFlow)
+- [x] Check Ollama for gfx1035 support (still CPU-only, 0.40.16)
+- [x] Fix book alias
+- [x] Add Agents_Schema.md note + README cross-reference
 - [x] .vscode/settings.json: added bandits to extraPaths
 - [x] Design Module 8: Memory & Context Management
-  - Two-buffer rolling summary (pinned + summary + recent verbatim)
-  - ChromaDB session store for cross-session memory
-  - 3 test questions defined (#16-18)
   - Saved as notes/Memory_Management.md
-  - README updated (curriculum table, practical plan, architecture, test questions, file structure, through-line)
+- [x] Build Module 8: memory.py (MemoryBuffer + save_session + load_sessions)
+  - Wired into app.py /ask
+  - ChromaDB sessions collection (768-dim nomic-embed-text)
+  - Cross-session retrieval round-trip working
+- [x] Upgrade list_notes() to return index.md content (3941 chars, ~1000 tokens)
+- [x] agent_graph.py full validation
+  - plan-retrieve-synthesize-verify (2 retries), ~100s
+  - Result: 4B could not verify, returned I need more information. Same ceiling as ReAct.
+  - PYEOF bug removed
+- [x] README audit: fix stale counts (44 notes, 252 chunks, 21 scripts), Module 8 built, Obsidian->notes vault
+- [x] Fivetran credit note (notes/Fivetran_Credit.md)
+- [x] Remove stray Memory_Management.mdx
 
 ## Next (Dec 8+)
 
-### 1. Upgrade list_notes() to return index.md content (15 min)
-- Currently returns flat filenames (os.listdir)
-- Should return index.md table (topic + links per note)
-- Gives 4B model semantic info before it searches - fewer wasted rag_search calls
-- Inspired by Fivetran Agents Schema AGENTS.ROOT pattern
+### 1. test_memory.py - 30-turn integration test
+- [ ] bandits/test_memory.py: simulate 30-turn conversation
+- [ ] Verify summary preserves key facts after summarization triggers
+- [ ] Verify cross-session retrieval pulls correct past session
 
-### 2. agent_graph.py full validation
-- [x] Re-run Dec 7: plan-retrieve-synthesize-verify (2 retries), ~100s
-- [x] Result: 4B could not verify, returned I need more information. Same ceiling as ReAct.
-- [x] PYEOF bug removed.
-- [ ] Document result in LLM_Agents.md (append alongside ReAct results)
+### 2. Use memory in real OpenWebUI session
+- [ ] Boot z3po, have a 20+ turn conversation
+- [ ] Observe when summarization triggers
+- [ ] Check quality of summary (does it preserve decisions, file paths, constraints?)
+- [ ] Iterate on summarization prompt if needed
 
-### 3. Build Module 8: Memory & Context Management (big build)
-- [ ] Step 1: bandits/memory.py - MemoryBuffer class (tracks turns, token count, summary)
-- [ ] Step 2: Wire into app.py - check buffer before each /ask, summarize if over threshold
-- [ ] Step 3: ChromaDB sessions collection - write summary on session end
-- [ ] Step 4: At session start - retrieve top-3 past sessions, inject as context
-- [ ] Step 5: bandits/test_memory.py - 30-turn conversation, verify summary preserves facts
-- [ ] Run test questions #16-18
+### 3. Document agent_graph.py result in LLM_Agents.md
+- [ ] Append validation results alongside ReAct results
+- [ ] Note: 4B cannot self-verify. Architecture works, model is the bottleneck.
 
 ### 4. Re-check Ollama gfx1035 (weekly)
 - ollama --version + check GitHub releases/changelog
@@ -55,3 +56,4 @@
 - Speed test after any model/GPU change
 - One-line TL;DR at top of each note (optimized for retrieval, not human reading)
 - Pinned facts layer (user identity, hard constraints that never get summarized)
+- Tweet/LinkedIn tagging @Fivetran (optional outreach)
