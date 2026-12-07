@@ -101,6 +101,11 @@ python reinforce_cartpole.py
 │       │     ├── generate.py (context → Z3PO → answer)       │
 │       │     └── Agent loop (ReAct) — /ask → run_react()     │
 │       │                                                     │
+│       ├── Memory (Module 8 — designed, not yet built)       │
+│       │     ├── memory.py (two-buffer rolling summary)      │
+│       │     ├── sessions collection in ChromaDB             │
+│       │     └── Cross-session retrieval at session start    │
+│       │                                                     │
 │       └── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
 │                                                             │
 │  Obsidian vault (~/projects/ml-lab/notes/)                  │
@@ -658,6 +663,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
 
 | **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
+| **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | 📋 Designed |
 
 ### Practical Plan
 
@@ -671,6 +677,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #6 PyTorch | Neural network policy, Actor-Critic, PPO | `a2c_sb3.py`, `dqn_cartpole.py`, `pendulum_a2c.py`, `pendulum_sac.py` | ✅ Done |
 
 | #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
+| #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py`, `test_memory.py` | 📋 Designed |
 
 ### Z3PO ↔ RL Mapping
 
@@ -706,8 +713,11 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **13: Z3PO API** | "What does the POST /ask endpoint do?" | ✅ |
 | **14: EpsilonGreedy** | "What parameters are in the epsilon_greedy function?" | ✅ All 4 params + return |
 | **15: LLM Agents** | "Explain the difference between ReAct and PocketFlow. What is a conditional edge?" | ✅ |
+| **16: Memory** | "How does Z3PO rolling summary differ from sliding window?" | 📋 |
+| **17: Memory** | "What triggers summarization in Module 8?" | 📋 |
+| **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | 📋 |
 
-**All 15 passing as of 2026-12-07.**
+**15/15 passing as of 2026-12-07. 3 more designed (Module 8, pending build).**
 
 ---
 
@@ -743,6 +753,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── z3po-api-startup.md
 │   ├── z3po-api-session.md
 │   ├── GPU-Issue.md
+│   ├── Memory_Management.md
 │   ├── Agents_Schema.md
 │   ├── NOTES.md
 │   └── CHANGELOG.md
@@ -764,6 +775,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── embed.py              # RAG: chunk + embed + upsert
 │   ├── retrieve.py           # RAG: query ChromaDB
 │   ├── generate.py           # RAG: context → Ollama → answer
+│   ├── memory.py               # Module 8: two-buffer rolling summary
+│   ├── test_memory.py          # Module 8: validation
 │   ├── tool_call.py          # Module 7.1: tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow
@@ -797,6 +810,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | A2C debugging (6 attempts) | The critic is a moving target. Clipping, shared trunks, and GAE exist for a reason. |
 | PPO (clipped surrogate) | The clip is the whole point. Bounded updates = no wobble. |
 | GPU issue (gfx1035) | The silicon is there. The software hasn't caught up. |
+| ReAct loop validated (Dec 7) | The agent decides its own steps. 5 steps, ~84s, correct answer. |
+| Module 8 designed (Dec 7) | Memory is not the context window. Compress the past, keep the present sharp. |
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
