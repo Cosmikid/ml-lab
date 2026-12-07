@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
-from generate import generate
+from react_agent import run_react
 from retrieve import retrieve
 from pydantic import BaseModel
 
@@ -20,7 +20,7 @@ class Question(BaseModel):
 
 @app.post("/ask")
 def ask(req: Question):
-    answer = generate(req.query)
+    answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
     return {"answer": answer}
 
 

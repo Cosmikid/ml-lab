@@ -151,3 +151,4 @@ Module 7: LLM Agents & Tool Use. ReAct loop, PocketFlow graph, tool calling via 
 EOF   
 - 2026-12-07: README full rewrite — architecture diagram, performance table, GPU status, all 14 test questions verified
 - 2026-12-07: LLM_Agents.md — ReAct loop validated, 4B ceiling documented
+- 2026-12-07: OpenWebUI /ask now uses ReAct loop (run_react). First UI test: PPO vs A2C — correct headline, 3 supporting-detail hallucinations. 4B ceiling on RL nuance confirmed.
