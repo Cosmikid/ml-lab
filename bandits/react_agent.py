@@ -64,8 +64,8 @@ def rag_search(query: str, module: int = None) -> str:
 
 def list_notes() -> str:
     from pathlib import Path
-    notes_dir = Path(__file__).parent.parent / "notes"
-    files = [f.name for f in sorted(notes_dir.glob("*.md"))]
+    index = Path(__file__).parent.parent / "notes" / "index.md"
+    return index.read_text()
     return "\n".join(files)
 
 
