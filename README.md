@@ -18,24 +18,6 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 ### Prerequisites
 
 
-# ml-lab
-
-_Last updated: 2026-12-07
-
-## Local-first machine learning experiments. No cloud dependencies.
-
-A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDNA 2, 18 GB RAM). Everything runs locally — inference, embeddings, vector search.
-
-## The Story
-
-[From Blockchain to Machine Learning Local Silicon](STORY.md)
-
----
-
-## Quick Start
-
-### Prerequisites
-
 | Component | Version | Location |
 |-----------|---------|----------|
 | Python | 3.14 (ml-lab), 3.12 (OpenWebUI) | system |
