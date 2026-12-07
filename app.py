@@ -8,7 +8,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-from react_agent import run_react
+from memory import MemoryBuffer
+
+buf = MemoryBuffer(max_tokens=3000)
+from react_agent import run_react, call_ollama
 from retrieve import retrieve
 
 app = FastAPI(title="Z3PO RAG")
@@ -20,7 +23,11 @@ class Question(BaseModel):
 
 @app.post("/ask")
 def ask(req: Question):
+    buf.add_turn("user", req.query)
+    if buf.needs_summary():
+        buf.summarize(call_ollama)
     answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
+    buf.add_turn("assistant", answer)
     return {"answer": answer}
 
 
