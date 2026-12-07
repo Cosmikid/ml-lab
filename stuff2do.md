@@ -31,8 +31,10 @@
 - Inspired by Fivetran Agents Schema AGENTS.ROOT pattern
 
 ### 2. agent_graph.py full validation
-- Re-run and document result in LLM_Agents.md alongside ReAct results
-- (Was run Dec 7 but final output not confirmed)
+- [x] Re-run Dec 7: plan-retrieve-synthesize-verify (2 retries), ~100s
+- [x] Result: 4B could not verify, returned I need more information. Same ceiling as ReAct.
+- [x] PYEOF bug removed.
+- [ ] Document result in LLM_Agents.md (append alongside ReAct results)
 
 ### 3. Build Module 8: Memory & Context Management (big build)
 - [ ] Step 1: bandits/memory.py - MemoryBuffer class (tracks turns, token count, summary)

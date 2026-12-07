@@ -1,3 +1,9 @@
+## 2026-12-07 (cont.)
+
+- agent_graph.py validation: plan-retrieve-synthesize-verify (2 retries), ~100s. 4B could not verify, returned I need more information. Same ceiling as ReAct. PYEOF removed.
+- list_notes() upgraded: returns index.md content (3941 chars, ~1000 tokens).
+- Links: [[LLM_Agents]] [[Memory_Management]]
+
 ## 2026-12-07
 
 - ReAct loop validated in UI: 5 steps, ~84s, correct headline + minor detail drift. 4B ceiling documented.
