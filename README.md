@@ -664,6 +664,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 
 | **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
 | **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Built |
+| **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. Wrong answer -> correction -> auto-log -> next retrieval pulls the fix. | ✅ Built |
 
 ### Practical Plan
 
@@ -678,6 +679,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 
 | #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
 | #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py` | ✅ Built (test pending) |
+| #9 Self-Correction | detect_correction() + auto_log_correction() in app.py | `app.py` | ✅ Built |
 
 ### Z3PO ↔ RL Mapping
 
@@ -717,7 +719,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **17: Memory** | "What triggers summarization in Module 8?" | ✅ |
 | **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | ✅ |
 
-**18/18 passing as of 2026-12-07.**
+**18/18 passing as of 2026-12-07. 3 more designed (Module 9, pending build).**
 
 ---
 
@@ -812,6 +814,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | GPU issue (gfx1035) | The silicon is there. The software hasn't caught up. |
 | ReAct loop validated (Dec 7) | The agent decides its own steps. 5 steps, ~84s, correct answer. |
 | Module 8 built (Dec 7) | Memory is not the context window. Rolling summary + ChromaDB session store. Cross-session retrieval working. |
+| Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 

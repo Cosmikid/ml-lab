@@ -26,6 +26,12 @@
   - PYEOF bug removed
 - [x] README audit: fix stale counts (44 notes, 252 chunks, 21 scripts), Module 8 built, Obsidian->notes vault
 - [x] Fivetran credit note (notes/Fivetran_Credit.md)
+- [x] Build Module 9: Self-Correction
+  - detect_correction() + auto_log_correction() in app.py
+  - Regex pattern match (no, wrong, actually, correct me)
+  - Auto-logs to Corrections.md + re-embeds
+  - 5/5 detection tests passing
+  - Design saved as notes/Self_Correction.md
 - [x] Remove stray Memory_Management.mdx
 
 ## Next (Dec 8+)
@@ -45,7 +51,10 @@
 - [ ] Append validation results alongside ReAct results
 - [ ] Note: 4B cannot self-verify. Architecture works, model is the bottleneck.
 
-### 4. Re-check Ollama gfx1035 (weekly)
+### 4. Test questions #19-21 (Module 9)
+- [ ] Run through Z3PO /ask and verify RAG retrieval
+
+### 5. Re-check Ollama gfx1035 (weekly)
 - ollama --version + check GitHub releases/changelog
 - Target: Vulkan backend or native ROCm gfx1035 support
 - If it lands: 0.7 to 5+ tok/s, everything gets 10x more usable

@@ -1,3 +1,8 @@
+## 2026-12-07 (cont. 3)
+
+- Module 9 BUILT: Self-Correction. detect_correction() + auto_log_correction() in app.py. Regex pattern match for correction signals (no, wrong, actually, correct me). Auto-logs to Corrections.md + re-embeds. 5/5 detection tests passing.
+- Links: [[Self_Correction]] [[Memory_Management]] [[Corrections]]
+
 ## 2026-12-07 (cont. 2)
 
 - Module 8 BUILT: memory.py (MemoryBuffer + save_session + load_sessions), wired into app.py /ask, ChromaDB sessions collection (768-dim nomic-embed-text), cross-session retrieval working. Smoke test passed: save -> embed -> query -> correct result.
