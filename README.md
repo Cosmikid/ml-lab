@@ -832,6 +832,9 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | `./learn.sh "wrong" "right"` | Log a correction |
 | `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
 | `./vault-status.sh` | Health check |
+
+> **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
+
 > **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 ---
 
