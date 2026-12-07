@@ -848,3 +848,19 @@ That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, a
 | `./learn.sh "wrong" "right"` | Log a correction |
 | `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
 | `./vault-status.sh` | Health check |
+
+---
+
+## Cross-References
+
+_Documented: 2026-12-07 — independent implementation, external parallel noted for reference._
+
+| Our Work | External Parallel | Note |
+|----------|------------------|------|
+| `index.md` + `list_notes()` | [Fivetran Agents Schema](https://fivetran.com/docs/transformations/context-layer/agents-schema) — `AGENTS.ROOT` | Self-documenting entry point for agent discovery |
+| ChromaDB + nomic-embed-text | Fivetran search indexes | Semantic retrieval over structured context |
+| `[[wikilinks]]` between notes | Fivetran Concepts / Entities / Edges | Knowledge graph via plain markdown |
+| ReAct loop (`list_notes` → `rag_search`) | Agent queries ROOT → drills down | Same pattern, different substrate |
+
+> Local-first equivalent of a warehouse context layer: one Obsidian vault, one vector store, one agent. No cloud, no MCP, no multi-provider unification.
+EOF   
