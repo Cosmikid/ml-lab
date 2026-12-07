@@ -3,6 +3,9 @@
 ## 2026-12-07
 
 ### Built
+- Module 7 validated: ReAct loop in UI (5 steps, ~84s, correct answer)
+- Test question #15 added (ReAct vs PocketFlow, conditional edge)
+- Agents_Schema.md note + README cross-reference (Fivetran parallel)
 - Module 8: Memory & Context Management
   - bandits/memory.py: MemoryBuffer class (two-buffer rolling summary)
   - Wired into app.py /ask (summarize when 70% token threshold hit)
@@ -24,6 +27,8 @@
 - README: 10+ updates (curriculum, architecture, test questions, file structure, through-line, counts)
 
 ### Fixed
+- Ollama gfx1035 re-check: still CPU-only (0.40.16, no ROCm/Vulkan)
+- .vscode/settings.json: added bandits to extraPaths
 - Stray Memory_Management.mdx removed
 - book alias: push skipped when commit had nothing to stage
 - HTML escape in browser UI (line 70)
