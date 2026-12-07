@@ -845,6 +845,8 @@ That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, a
 | `z3po` | Boot everything |
 | `z3poff` | Shutdown |
 | `book` | Embed + commit + push |
+
+> **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 | `./learn.sh "wrong" "right"` | Log a correction |
 | `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
 | `./vault-status.sh` | Health check |
