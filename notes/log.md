@@ -1,3 +1,8 @@
+## 2026-12-07 (cont. 2)
+
+- Module 8 BUILT: memory.py (MemoryBuffer + save_session + load_sessions), wired into app.py /ask, ChromaDB sessions collection (768-dim nomic-embed-text), cross-session retrieval working. Smoke test passed: save -> embed -> query -> correct result.
+- Links: [[Memory_Management]] [[z3po-api]]
+
 ## 2026-12-07 (cont.)
 
 - agent_graph.py validation: plan-retrieve-synthesize-verify (2 retries), ~100s. 4B could not verify, returned I need more information. Same ceiling as ReAct. PYEOF removed.

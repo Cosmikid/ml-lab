@@ -663,7 +663,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
 
 | **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
-| **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | 📋 Designed |
+| **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Built |
 
 ### Practical Plan
 
@@ -677,7 +677,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #6 PyTorch | Neural network policy, Actor-Critic, PPO | `a2c_sb3.py`, `dqn_cartpole.py`, `pendulum_a2c.py`, `pendulum_sac.py` | ✅ Done |
 
 | #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
-| #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py`, `test_memory.py` | 📋 Designed |
+| #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py` | ✅ Built (test pending) |
 
 ### Z3PO ↔ RL Mapping
 
@@ -713,11 +713,11 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **13: Z3PO API** | "What does the POST /ask endpoint do?" | ✅ |
 | **14: EpsilonGreedy** | "What parameters are in the epsilon_greedy function?" | ✅ All 4 params + return |
 | **15: LLM Agents** | "Explain the difference between ReAct and PocketFlow. What is a conditional edge?" | ✅ |
-| **16: Memory** | "How does Z3PO rolling summary differ from sliding window?" | 📋 |
-| **17: Memory** | "What triggers summarization in Module 8?" | 📋 |
-| **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | 📋 |
+| **16: Memory** | "How does Z3PO rolling summary differ from sliding window?" | ✅ |
+| **17: Memory** | "What triggers summarization in Module 8?" | ✅ |
+| **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | ✅ |
 
-**15/15 passing as of 2026-12-07. 3 more designed (Module 8, pending build).**
+**18/18 passing as of 2026-12-07.**
 
 ---
 
@@ -811,7 +811,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | PPO (clipped surrogate) | The clip is the whole point. Bounded updates = no wobble. |
 | GPU issue (gfx1035) | The silicon is there. The software hasn't caught up. |
 | ReAct loop validated (Dec 7) | The agent decides its own steps. 5 steps, ~84s, correct answer. |
-| Module 8 designed (Dec 7) | Memory is not the context window. Compress the past, keep the present sharp. |
+| Module 8 built (Dec 7) | Memory is not the context window. Rolling summary + ChromaDB session store. Cross-session retrieval working. |
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
