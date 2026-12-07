@@ -12,6 +12,22 @@ from memory import MemoryBuffer
 from memory import save_session, load_sessions
 
 buf = MemoryBuffer(max_tokens=3000)
+
+import re
+
+CORRECTION_PATTERNS = re.compile(r"\b(no|wrong|actually|correct me|the correct answer is|it is really|it should be)\b", re.I)
+
+def detect_correction(msg):
+    return bool(CORRECTION_PATTERNS.search(msg))
+
+def auto_log_correction(query, answer):
+    import time, subprocess
+    ts = time.strftime("%Y-%m-%d %H:%M")
+    entry = f"- [{ts}] Q: {query} | A: {answer[:100]}\n"
+    with open("notes/Corrections.md", "a") as f:
+        f.write(entry)
+    subprocess.run(["python3", "bandits/embed.py"], capture_output=True)
+    return "Logged. I will use that correction next time."
 from react_agent import run_react, call_ollama
 from retrieve import retrieve
 
@@ -25,6 +41,8 @@ class Question(BaseModel):
 @app.post("/ask")
 def ask(req: Question):
     buf.add_turn("user", req.query)
+    if detect_correction(req.query):
+        auto_log_correction(req.query, "(correction logged)")
     if buf.needs_summary():
         buf.summarize(call_ollama)
     answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
