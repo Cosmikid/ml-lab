@@ -68,3 +68,28 @@ The agent loop IS an MDP. Each step is (state, action, reward=0, next_state).
 | 7.2 | react_agent.py | ReAct loop (max 4 steps) | 2-5 |
 | 7.3 | agent_graph.py | PocketFlow graph | 2-3 |
 NOTE   
+
+## ReAct Loop Validation (Dec 7, 2026)
+
+**Task:** "Compare PPO and A2C. What makes PPO more stable?"
+
+**Result:** ✅ Final answer produced in 5 steps (~84s total).
+
+**What made it work:**
+1. Hard stop rule in system prompt: "After your 2nd rag_search, you MUST give your final answer."
+2. MAX_STEPS raised from 4 → 6 (room for retrieval + synthesis)
+3. Removed `module` filter from `rag_search` (4B can't reliably know which module a topic belongs to)
+
+**4B ceiling on agentic behavior:**
+- Can sustain a ReAct loop when the stop condition is explicit and hard
+- Without it: loops on retrieval, never synthesizes
+- Minor factual drift: stated clip bounds as "0.2 to 1.0" instead of correct `[0.8, 1.2]`
+- Total wall time: ~84s for 5 steps (0.7 tok/s CPU)
+
+**PocketFlow (agent_graph.py) vs ReAct at 4B:**
+- Explicit graph structure (plan → retrieve → synthesize → verify) is more robust than free-form ReAct
+- Verify → retrieve retry edge catches bad retrievals without the model needing to self-correct
+- ReAct requires the model to track its own progress; PocketFlow externalizes that into the graph
+
+**Lesson:** At 4B, the agent's control flow must be externalized (graph, hard rules) rather than expected from the model. The model follows instructions but doesn't *plan* its own stopping.
+EOF   
