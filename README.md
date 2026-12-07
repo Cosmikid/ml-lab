@@ -118,9 +118,11 @@ python reinforce_cartpole.py
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
 │       │     ├── retrieve.py (top-5 chunks)                  │
-│       │     └── generate.py (context → Z3PO → answer)       │
+│       │     ├── generate.py (context → Z3PO → answer)       │
+│       │     └── Agent loop (ReAct) — /ask → run_react()     │
+│       │     └── Agent loop (ReAct) — /ask → run_react()     │
 │       │                                                     │
-│       └── Z3PO (agent with Intent)                          │
+│       └── Z3PO (ReAct agent loop — /ask → run_react, Dec 7)  │
 │                                                             │
 │  Obsidian vault (~/projects/ml-lab/notes/)                  │
 │       │                                                     │
