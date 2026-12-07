@@ -180,6 +180,38 @@ notes/*.md (44 files, flat)
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
+## Design Logic
+
+Why the system is shaped the way it is. The reasoning behind each architectural decision.
+
+### Why RAG and not fine-tuning
+
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 44 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+
+### Why a confidence guard
+
+Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant ML chunks and the model either hallucinates or refuses. The model already knows what a dog is. The pipeline was blocking it.
+
+The fix: if top-5 chunk similarity is below threshold (0.3), skip context injection. The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
+
+Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 44-note vault on 0.7 tok/s CPU.
+
+### Why rolling summary and not a sliding window
+
+A sliding window drops old turns entirely. A rolling summary compresses them. At 0.7 tok/s, re-reading 20 turns costs ~30s. A 300-token summary costs 0s (already in context). Preserves decisions, constraints, file paths. Drops greetings and failed tool noise.
+
+### Why ChromaDB and not a database
+
+File-based, no server, no daemon, no port. Persists to disk, loads in memory, queries in 77-155ms. For a single-user local agent, a database is overkill.
+
+### Why regex and not an LLM classifier
+
+A correction signal is a pattern. Regex catches it in 0ms. An LLM classifier costs ~5s to do what regex does for free. The LLM is for synthesis, not detection.
+
+### Why local and not cloud
+
+Privacy is architecture, not a feature. One box, one agent, no subscription. The 0.7 tok/s ceiling is a constraint, not a bug. Every design decision is a consequence of that constraint.
+
 ### Notes Vault
 
 Plain .md files, git-versioned. Local-first wiki pattern (index + log + wikilinks, no plugins):
