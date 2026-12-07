@@ -1,0 +1,88 @@
+# Memory & Context Management
+
+## Problem
+
+Z3PO is stateless between chats. Each `/ask` call starts from zero context.
+For long sessions, the message list grows unbounded → context window overflow
+or degraded attention.
+
+## Design: Two-Buffer Rolling Summary
+
+The standard pattern for production agents (used by OpenHands, Cursor, SWE-agent):
+   
+┌─────────────────────────────────────────────────────────────┐
+│ Context Window (what the model sees) │
+├─────────────────────────────────────────────────────────────┤
+│ [System prompt] │
+│ [Rolling summary] ← compressed history of older turns │
+│ [Recent turns] ← last N turns, verbatim │
+│ [Current user message] │
+└─────────────────────────────────────────────────────────────┘
+
+### Layers
+
+| Layer | Contents | Size | Eviction |
+|-------|----------|------|----------|
+| **Pinned** | System prompt, user identity, hard constraints | Fixed, always sent | Never evicted |
+| **Rolling summary** | Narrative of older turns: decisions, open questions, what was tried | ~200-400 tokens | Rewritten (never appended) when buffer overflows |
+| **Recent verbatim** | Last N turns, exact wording, tool calls + results | Token or turn cap | Oldest turns spill into summarizer |
+
+### Trigger
+
+Summarize when the verbatim buffer exceeds **70% of context budget** (not a fixed turn count — one tool-heavy turn can add more text than ten conversational ones).
+
+### Incremental Update
+
+When summarizing a second time, pass the **existing summary + new turns** to the model and ask for a merged summary. Never summarize a summary alone.
+   
+
+## Cross-Session Memory (Phase 2)
+
+| Store | What | When written | When read |
+|-------|------|-------------|-----------|
+| **ChromaDB** (`sessions` collection) | Session summary + key facts | On session end (or every N turns) | At new session start: retrieve top-3 by relevance to first message |
+| **`notes/` vault** | Durable lessons, corrections | Via `learn.sh` | Via RAG (already wired) |
+
+At 0.7 tok/s, cross-session retrieval is **free** (ChromaDB is 77-155ms). The cost is only the one summarization call at session end.
+EOF   
+cat >> ~/projects/ml-lab/notes/Memory_Management.md << 'EOF'
+
+## Cost Model (4B, CPU)
+
+| Operation | Tokens | Time |
+|-----------|--------|------|
+| Summarize 20 turns (~2000 tokens input) | ~300 output | **~43s** |
+| Retrieve session from ChromaDB | 0 (no LLM) | **~100ms** |
+| Inject summary into next prompt | ~300 tokens | 0 (already in context) |
+
+**Key constraint:** summarization is the expensive step. Trigger it infrequently (every 15-20 turns or on token threshold), not every turn.
+
+## Implementation Plan
+
+| Step | What | File |
+|------|------|------|
+| 1 | Add `MemoryBuffer` class: tracks turns, token count, summary string | `bandits/memory.py` |
+| 2 | Wire into `app.py`: before each `/ask`, check buffer → summarize if over threshold | `app.py` |
+| 3 | Add `sessions` collection to ChromaDB; write summary on session end | `bandits/memory.py` |
+| 4 | At session start: retrieve top-3 past sessions, inject as context | `app.py` |
+| 5 | Test: 30-turn conversation, verify summary preserves key facts | `bandits/test_memory.py` |
+
+## Test Questions (for RAG validation)
+
+| # | Question | Expected |
+|---|----------|----------|
+| 16 | "How does Z3PO's rolling summary differ from a sliding window?" | Summary preserves gist of all older turns; window drops them entirely |
+| 17 | "What triggers summarization in Module 8?" | Token threshold at 70% of context budget, not turn count |
+| 18 | "What's stored in ChromaDB for cross-session memory?" | Session summaries + key facts, retrieved by relevance at session start |
+
+## Key Insight
+
+> Memory is not the context window. The context window is what the model *sees now*. Memory is what the model *can recover later*. A rolling summary bridges the two: it compresses the past into a form that fits the present, without requiring the model to re-read everything.
+
+## Links
+
+- [[LLM_Agents]]
+- [[z3po-api]]
+- [[z3po-api-session]]
+EOF   
+wc -l ~/projects/ml-lab/notes/Memory_Management.md   

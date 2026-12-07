@@ -41,3 +41,4 @@
 | NaturalScience | Biology, genetics, neuroscience, ecology, evolution, earth science | → MathGuide, Physics2026, Chemistry2026, TransformerAttention |
 
 | [[LLM_Agents]] | Module 7: LLM Agents & Tool Use — ReAct, PocketFlow, tool calling | [[PolicyGradients]] [[PyTorch]] |
+| Memory_Management.md | Module 8: rolling summary, session store, cross-session memory | [[LLM_Agents]], [[z3po-api]] |

@@ -1,3 +1,16 @@
+## 2026-12-07
+
+- ReAct loop validated in UI: 5 steps, ~84s, correct headline + minor detail drift. 4B ceiling documented.
+- Wired app.py /ask to run_react() (replaces fixed generate() pipeline).
+- Fixed HTML escape in browser UI (line 70).
+- Added test question #15 (ReAct vs PocketFlow, conditional edge). All 15 passing.
+- Re-checked Ollama gfx1035: still CPU-only (0.40.16).
+- Fixed book alias (push was skipped when commit had nothing to stage).
+- Added Agents_Schema.md note + README cross-reference (Fivetran parallel).
+- .vscode/settings.json: added bandits to extraPaths.
+- Module 8 designed: Memory_Management.md - two-buffer rolling summary, ChromaDB session store, cross-session retrieval. 3 test questions defined (#16-18).
+- Links: [[LLM_Agents]] [[Memory_Management]] [[z3po-api]]
+
 
 
 # Log
