@@ -1,4 +1,8 @@
 
+# ml-lab
+
+_Last updated: 2026-12-07 — all 15 test questions passing, ReAct loop validated in UI._
+
 ## Local-first machine learning experiments. No cloud dependencies.
 
 A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDNA 2, 18 GB RAM). Everything runs locally — inference, embeddings, vector search.
@@ -17,6 +21,8 @@ Here's your corrected README. Copy this into `nano ~/projects/ml-lab/README.md`:
 
 ```markdown
 # ml-lab
+
+_Last updated: 2026-12-07
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
