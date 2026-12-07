@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-07 — all 15 test questions passing, ReAct loop validated in UI._
+_Last updated: 2026-12-07 — all 18 test questions passing, ReAct loop validated in UI._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -93,7 +93,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (43 .md files, flat)                 │
+│       │     ├── notes/ (44 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │       │     ├── generate.py (context → Z3PO → answer)       │
 │       │     └── Agent loop (ReAct) — /ask → run_react()     │
 │       │                                                     │
-│       ├── Memory (Module 8 — designed, not yet built)       │
+│       ├── Memory (Module 8 — built)       │
 │       │     ├── memory.py (two-buffer rolling summary)      │
 │       │     ├── sessions collection in ChromaDB             │
 │       │     └── Cross-session retrieval at session start    │
@@ -164,9 +164,9 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (43 files, flat)
+notes/*.md (44 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 248 chunks)
+    → ChromaDB (persistent, file-based, no server, 252 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -176,7 +176,7 @@ notes/*.md (43 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 248 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 252 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -732,8 +732,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (248 chunks)
-├── notes/                    # Notes vault + RAG source (43 .md files)
+│   └── vector_db/            # ChromaDB persistent store (252 chunks)
+├── notes/                    # Notes vault + RAG source (44 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -752,12 +752,13 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── z3po-api.md
 │   ├── z3po-api-startup.md
 │   ├── z3po-api-session.md
+│   ├── Memory_Management.md
 │   ├── GPU-Issue.md
 │   ├── Memory_Management.md
 │   ├── Agents_Schema.md
 │   ├── NOTES.md
 │   └── CHANGELOG.md
-├── bandits/                  # Experiment scripts + RAG pipeline (20 .py)
+├── bandits/                  # Experiment scripts + RAG pipeline (21 .py)
 │   ├── epsilon_greedy.py
 │   ├── ucb1.py
 │   ├── thompson_sampling.py
@@ -776,7 +777,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── retrieve.py           # RAG: query ChromaDB
 │   ├── generate.py           # RAG: context → Ollama → answer
 │   ├── memory.py               # Module 8: two-buffer rolling summary
-│   ├── test_memory.py          # Module 8: validation
 │   ├── tool_call.py          # Module 7.1: tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow
@@ -843,5 +843,5 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | `[[wikilinks]]` between notes | Fivetran Concepts / Entities / Edges | Knowledge graph via plain markdown |
 | ReAct loop (`list_notes` → `rag_search`) | Agent queries ROOT → drills down | Same pattern, different substrate |
 
-> Local-first equivalent of a warehouse context layer: one Obsidian vault, one vector store, one agent. No cloud, no MCP, no multi-provider unification.
+> Local-first equivalent of a warehouse context layer: one notes vault, one vector store, one agent. No cloud, no MCP, no multi-provider unification.
 EOF   
