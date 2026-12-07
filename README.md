@@ -173,7 +173,7 @@ python reinforce_cartpole.py
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow graph
 │                                                             │
-│  Root: app.py (FastAPI RAG server, port 8000)               │
+│  Root: app.py (FastAPI agent server, port 8000)               │
 │  data → symlink to notes/                                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
@@ -187,6 +187,8 @@ notes/*.md (20 files, flat)
     → ChromaDB (persistent, file-based, no server, 237 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
+
+> **Note (Dec 7):** The `/ask` endpoint now routes through the ReAct agent loop (`run_react`) instead of the fixed pipeline. The fixed pipeline still works via `generate.py` directly.
 ```
 
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
@@ -220,6 +222,7 @@ Measured on AMD Ryzen 7 6800U, 8 threads, CPU-only (GPU not supported by Ollama)
 | nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~75s** | Dominated by LLM generation |
+| Total agent /ask (4B) | **~80s** | ReAct loop, 5–6 steps, CPU-only |
 
 ### GPU Status
 
@@ -740,12 +743,12 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── start-webui.sh
 ├── app.py                    # FastAPI RAG server (port 8000)
 ├── .venv/                    # Python 3.14 virtual environment
-├── data → notes/            # Symlink (embed.py reads from here)
+├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/           # ChromaDB persistent store (237 chunks)
+│   └── vector_db/            # ChromaDB persistent store (237 chunks)
 ├── notes/                    # Notes vault + RAG source (42 .md files)
-│   ├── index.md             # Catalog
-│   ├── log.md               # Changelog (newest first)
+│   ├── index.md              # Catalog
+│   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
 │   ├── Thompson_Sampling.md
 │   ├── Markov Decision Process.md
