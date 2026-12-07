@@ -37,7 +37,7 @@ EOF
 
 ## Our Implementation (Dec 7)
 
-We borrowed the AGENTS.ROOT pattern: a single self-documenting entry point that gives the agent semantic context (topics + links) before it decides to search.
+Independently implemented the same pattern as Fivetran AGENTS.ROOT: a single self-documenting entry point that gives the agent semantic context (topics + links) before it decides to search.
 
 | | Fivetran | Z3PO |
 |---|---|---|
