@@ -33,4 +33,18 @@ Upgrade `list_notes()` in `react_agent.py` to return `index.md` content instead 
 
 ---
 [[LLM_Agents]] [[PyTorch]]
-EOF   
+EOF
+
+## Our Implementation (Dec 7)
+
+We borrowed the AGENTS.ROOT pattern: a single self-documenting entry point that gives the agent semantic context (topics + links) before it decides to search.
+
+| | Fivetran | Z3PO |
+|---|---|---|
+| Substrate | Structured schema (JSON/YAML) | Plain markdown table (index.md) |
+| Discovery | Agent queries ROOT endpoint | list_notes() returns index.md content |
+| Context | Entity/Concept/Edge definitions | Topic + outgoing wikilinks per note |
+| Cost | API call to schema service | 0 (local file read, ~1000 tokens) |
+| Hardware constraint | N/A (cloud) | 0.7 tok/s CPU, 18 GB RAM |
+
+> Same pattern, different substrate. The fact that it works on a Ryzen 6800U at 0.7 tok/s is the point.
