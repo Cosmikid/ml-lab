@@ -113,7 +113,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (42 .md files, flat)                 │
+│       │     ├── notes/ (43 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -180,9 +180,9 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (20 files, flat)
+notes/*.md (43 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 237 chunks)
+    → ChromaDB (persistent, file-based, no server, 248 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -192,7 +192,7 @@ notes/*.md (20 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 237 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 248 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -725,8 +725,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **11: Pendulum** | "Why does SAC win on continuous control?" | ✅ |
 | **12: Transformer** | "How does multi-head attention work?" | ✅ |
 | **13: Z3PO API** | "What does the POST /ask endpoint do?" | ✅ |
-| **15: LLM Agents** | "Explain the difference between ReAct and PocketFlow. What is a conditional edge?" | ✅ |
 | **14: EpsilonGreedy** | "What parameters are in the epsilon_greedy function?" | ✅ All 4 params + return |
+| **15: LLM Agents** | "Explain the difference between ReAct and PocketFlow. What is a conditional edge?" | ✅ |
 
 **All 15 passing as of 2026-12-07.**
 
@@ -824,30 +824,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, and you're ready to `git add . && git commit -m "README: full rewrite reflecting actual file structure, performance data, GPU status, and RAG verification"`.
 
-**Key changes from the old README:**
-
-| What changed | Why |
-|---|---|
-| Architecture diagram | Flat `notes/` instead of numbered subdirectories |
-| `Thompson_Sampling.md` | Renamed from `Thompson Sampling.md` |
-| `thompson_sampling.py` | New script added |
-| `speed_test.py` | New script added |
-| `GPU-Issue.md` | New file documenting the gfx1035 gap |
-| Performance section | New — actual measured numbers |
-| Model selection | 4B as default, 9B noted as too slow |
-| Ollama startup | GPU flags documented |
-| File structure tree | Actual `ls` output, not aspirational |
-| Test questions | All 14 listed with ✅ status |
-| Practical plan | Script names added |
-| `data → notes/` symlink | Documented |
-| `tools/` directory | Documented (duplicate RAG scripts) |
-| ChromaDB location | `checkpoints/vector_db` |
-| Chunk size | 800 chars (not 1500 as old README said) |
-| 237 chunks | Actual count |
-
-
-
----
 
 ## Cheat Sheet
 
@@ -856,12 +832,10 @@ That's the full thing. Paste it into `nano ~/projects/ml-lab/README.md`, save, a
 | `z3po` | Boot everything |
 | `z3poff` | Shutdown |
 | `book` | Embed + commit + push |
-
-> **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 | `./learn.sh "wrong" "right"` | Log a correction |
 | `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
 | `./vault-status.sh` | Health check |
-
+> **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 ---
 
 ## Cross-References
