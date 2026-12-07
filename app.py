@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from memory import MemoryBuffer
+from memory import save_session, load_sessions
 
 buf = MemoryBuffer(max_tokens=3000)
 from react_agent import run_react, call_ollama
@@ -91,6 +92,13 @@ if __name__ == "__main__":
 
     uvicorn.run(app, host="0.0.0.0", port=8000)
 
+
+@app.post("/session")
+def save_current_session():
+    record = buf.to_session_record()
+    if record["summary"]:
+        save_session(record["summary"], {"turns": record["turn_count"], "tokens": record["token_count"]})
+    return {"status": "saved"}
 
 @app.post("/retrieve")
 async def retrieve_endpoint(request: Request):

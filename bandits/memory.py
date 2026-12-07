@@ -48,3 +48,24 @@ class MemoryBuffer:
 
     def to_session_record(self):
         return {summary:self.summary,turn_count:len(self.verbs),token_count:self.token_count(),timestamp:time.time()}
+def save_session(summary, metadata=None):
+    import chromadb, requests
+    client = chromadb.PersistentClient(path="checkpoints/vector_db")
+    col = client.get_or_create_collection("sessions", embedding_function=None)
+    r = requests.post("http://localhost:11434/api/embeddings", json={"model":"nomic-embed-text","prompt":summary})
+    emb = r.json()["embedding"]
+    col.add(ids=[str(time.time())], documents=[summary], embeddings=[emb], metadatas=[metadata or {"ts": time.time()}])
+    print(f"Session saved to ChromaDB ({col.count()} total)")
+    print(f"Session saved to ChromaDB ({col.count()} total)")
+def load_sessions(query, top_k=3):
+    import chromadb, requests
+    client = chromadb.PersistentClient(path="checkpoints/vector_db")
+    col = client.get_or_create_collection("sessions", embedding_function=None)
+    if col.count() == 0:
+        return []
+    r = requests.post("http://localhost:11434/api/embeddings", json={"model":"nomic-embed-text","prompt":query})
+    emb = r.json()["embedding"]
+    res = col.query(query_embeddings=[emb], n_results=top_k)
+    return res["documents"][0]
+    res = col.query(query_embeddings=[emb], n_results=top_k)
+    return res["documents"][0]
