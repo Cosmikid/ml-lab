@@ -132,16 +132,16 @@ python reinforce_cartpole.py
 │       ├── Q_Learning.md                                     │
 │       ├── Pendulum.md                                       │
 │       ├── TransformerAttention.md                           │
-│       ├── LLM_Agents.md                               │
+│       ├── LLM_Agents.md                                     │
 │   ├── LLM_Agents.md
-│       ├── z3po-api.md / z3po-api-startup.md /              │
+│       ├── z3po-api.md / z3po-api-startup.md /               │
 │       │   z3po-api-session.md                               │
 │       ├── index.md (catalog)                                │
 │       ├── log.md (changelog, newest first)                  │
 │       ├── NOTES.md / CHANGELOG.md                           │
 │       └── GPU-Issue.md                                      │
 │                                                             │
-│  bandits/ (21 .py experiment scripts)                       │
+││  bandits/ (20 .py experiment scripts)                      │
 │       │                                                     │
 │       ├── epsilon_greedy.py (standalone, CPU)               │
 │       ├── ucb1.py (standalone, CPU)                         │
@@ -153,21 +153,21 @@ python reinforce_cartpole.py
 │       ├── dqn_cartpole.py (SB3 DQN, CPU)                    │
 │       ├── q_learning_cartpole.py (tabular Q, CPU)           │
 │       ├── gridworld_value_iteration.py (CPU)                │
+│       ├── monte_carlo_gridworld.py (MC, CPU)                │
 │       ├── pendulum_a2c.py (SB3 A2C, CPU)                    │
 │       ├── pendulum_sac.py (SB3 SAC, CPU)                    │
-│       ├── monte_carlo_gridworld.py (MC, CPU)
-│       ├── speed_test.py (benchmark, CPU)
+│       ├── speed_test.py (benchmark, CPU)                    │
 │       ├── embed.py (RAG ingestion)                          │
 │       ├── retrieve.py (RAG retrieval)                       │
-│       └── generate.py (RAG generation)                      │
-│       ├── tool_call.py (Module 7.1: tool call)      │
-│       ├── react_agent.py (Module 7.2: ReAct loop)    │
-│       └── agent_graph.py (Module 7.3: PocketFlow)    │
+│       ├── generate.py (RAG generation)                      │
+│       ├── tool_call.py (Module 7.1: tool call)              │
+│       ├── react_agent.py (Module 7.2: ReAct loop)           │
+│       └── agent_graph.py (Module 7.3: PocketFlow)           │ 
 │   ├── tool_call.py          # Module 7.1: single tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow graph
 │                                                             │
-│  Root: app.py (FastAPI RAG server, port 8000)             │
+│  Root: app.py (FastAPI RAG server, port 8000)               │
 │  data → symlink to notes/                                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
@@ -752,7 +752,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── Q_Learning.md
 │   ├── Pendulum.md
 │   ├── TransformerAttention.md
-│   ├── LLM_Agents.md
 │   ├── z3po-api.md
 │   ├── z3po-api-startup.md
 │   ├── z3po-api-session.md
@@ -774,9 +773,9 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── pendulum_a2c.py
 │   ├── pendulum_sac.py
 │   ├── speed_test.py         # Benchmark: tok/s, embed latency, retrieval ms
-│   ├── embed.py             # RAG: chunk + embed + upsert
-│   ├── retrieve.py          # RAG: query ChromaDB
-│   └── generate.py          # RAG: context → Ollama → answer
+│   ├── embed.py              # RAG: chunk + embed + upsert
+│   ├── retrieve.py           # RAG: query ChromaDB
+│   └── generate.py           # RAG: context → Ollama → answer
 └── tools/                    # Legacy RAG + utilities
     ├── __init__.py
     ├── RESEARCH.md           # Future-use doc for research.py

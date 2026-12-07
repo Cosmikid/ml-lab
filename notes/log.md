@@ -149,3 +149,4 @@ Module 7: LLM Agents & Tool Use. ReAct loop, PocketFlow graph, tool calling via 
 - Module 7 scripts: `tool_call.py`, `react_agent.py`, `agent_graph.py`
 - Re-embedded: 237 chunks, 41 files, all modules represented
 EOF   
+- 2026-12-07: README full rewrite — architecture diagram, performance table, GPU status, all 14 test questions verified
