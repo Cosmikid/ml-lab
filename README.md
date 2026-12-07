@@ -120,9 +120,8 @@ python reinforce_cartpole.py
 │       │     ├── retrieve.py (top-5 chunks)                  │
 │       │     ├── generate.py (context → Z3PO → answer)       │
 │       │     └── Agent loop (ReAct) — /ask → run_react()     │
-│       │     └── Agent loop (ReAct) — /ask → run_react()     │
 │       │                                                     │
-│       └── Z3PO (ReAct agent loop — /ask → run_react, Dec 7)  │
+│       └── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
 │                                                             │
 │  Obsidian vault (~/projects/ml-lab/notes/)                  │
 │       │                                                     │
@@ -141,7 +140,6 @@ python reinforce_cartpole.py
 │       ├── Pendulum.md                                       │
 │       ├── TransformerAttention.md                           │
 │       ├── LLM_Agents.md                                     │
-│   ├── LLM_Agents.md
 │       ├── z3po-api.md / z3po-api-startup.md /               │
 │       │   z3po-api-session.md                               │
 │       ├── index.md (catalog)                                │
@@ -171,11 +169,9 @@ python reinforce_cartpole.py
 │       ├── tool_call.py (Module 7.1: tool call)              │
 │       ├── react_agent.py (Module 7.2: ReAct loop)           │
 │       └── agent_graph.py (Module 7.3: PocketFlow)           │ 
-│   ├── tool_call.py          # Module 7.1: single tool call
-│   ├── react_agent.py        # Module 7.2: ReAct loop
-│   └── agent_graph.py        # Module 7.3: PocketFlow graph
+│ 
 │                                                             │
-│  Root: app.py (FastAPI agent server, port 8000)               │
+│  Root: app.py (FastAPI agent server, port 8000)             │
 │  data → symlink to notes/                                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
@@ -743,12 +739,12 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── README.md
 ├── STORY.md
 ├── start-webui.sh
-├── app.py                    # FastAPI RAG server (port 8000)
+├── app.py                    # FastAPI agent server (port 8000)
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (237 chunks)
-├── notes/                    # Notes vault + RAG source (42 .md files)
+│   └── vector_db/            # ChromaDB persistent store (248 chunks)
+├── notes/                    # Notes vault + RAG source (43 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -768,9 +764,10 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── z3po-api-startup.md
 │   ├── z3po-api-session.md
 │   ├── GPU-Issue.md
+│   ├── Agents_Schema.md
 │   ├── NOTES.md
 │   └── CHANGELOG.md
-├── bandits/                  # Experiment scripts + RAG pipeline (17 .py)
+├── bandits/                  # Experiment scripts + RAG pipeline (20 .py)
 │   ├── epsilon_greedy.py
 │   ├── ucb1.py
 │   ├── thompson_sampling.py
@@ -787,7 +784,10 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── speed_test.py         # Benchmark: tok/s, embed latency, retrieval ms
 │   ├── embed.py              # RAG: chunk + embed + upsert
 │   ├── retrieve.py           # RAG: query ChromaDB
-│   └── generate.py           # RAG: context → Ollama → answer
+│   ├── generate.py           # RAG: context → Ollama → answer
+│   ├── tool_call.py          # Module 7.1: tool call
+│   ├── react_agent.py        # Module 7.2: ReAct loop
+│   └── agent_graph.py        # Module 7.3: PocketFlow
 └── tools/                    # Legacy RAG + utilities
     ├── __init__.py
     ├── RESEARCH.md           # Future-use doc for research.py
