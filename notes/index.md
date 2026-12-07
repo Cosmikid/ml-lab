@@ -42,3 +42,5 @@
 
 | [[LLM_Agents]] | Module 7: LLM Agents & Tool Use — ReAct, PocketFlow, tool calling | [[PolicyGradients]] [[PyTorch]] |
 | Memory_Management.md | Module 8: rolling summary, session store, cross-session memory | [[LLM_Agents]], [[z3po-api]] |
+| Self_Correction.md | Module 9: detect, auto-log, confirm, feedback loop | [[Memory_Management]], [[z3po-api]], [[Corrections]] |
+| Fivetran_Credit.md | Independent implementation credit + comparison | [[Agents_Schema]] |

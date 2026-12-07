@@ -1,3 +1,12 @@
+## 2026-12-07 (cont. 4)
+
+- Module 9 BUILT: Self-Correction. detect_correction() + auto_log_correction() in app.py. Regex pattern match. 5/5 tests passing.
+- Design Logic section added to README (6 subsections: why RAG, why guard, why rolling summary, why ChromaDB, why regex, why local)
+- Cross-References: added spark-rag-guardrail parallel
+- Fivetran_Credit.md: independent implementation note + comparison table + outreach options
+- UPDATES.md: dated project changelog created
+- Links: [[Self_Correction]] [[Fivetran_Credit]] [[Memory_Management]]
+
 ## 2026-12-07 (cont. 3)
 
 - Module 9 BUILT: Self-Correction. detect_correction() + auto_log_correction() in app.py. Regex pattern match for correction signals (no, wrong, actually, correct me). Auto-logs to Corrections.md + re-embeds. 5/5 detection tests passing.
