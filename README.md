@@ -718,9 +718,10 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **11: Pendulum** | "Why does SAC win on continuous control?" | ✅ |
 | **12: Transformer** | "How does multi-head attention work?" | ✅ |
 | **13: Z3PO API** | "What does the POST /ask endpoint do?" | ✅ |
+| **15: LLM Agents** | "Explain the difference between ReAct and PocketFlow. What is a conditional edge?" | ✅ |
 | **14: EpsilonGreedy** | "What parameters are in the epsilon_greedy function?" | ✅ All 4 params + return |
 
-**All 14 passing as of 2026-12-02.**
+**All 15 passing as of 2026-12-07.**
 
 ---
 

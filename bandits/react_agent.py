@@ -11,7 +11,7 @@ import urllib.request
 OLLAMA_URL = "http://localhost:11434"
 MODEL = "qwen3.5:4b"
 RAG_URL = "http://localhost:8000/retrieve"
-MAX_STEPS = 4
+MAX_STEPS = 6
 
 TOOLS = [
     {
@@ -93,7 +93,10 @@ def run_react(task: str):
         {"role": "system", "content": (
             "You are Z3PO, a local AI agent with access to tools. "
             "Think step by step. Use tools to gather information. "
-            "When you have enough information, respond WITHOUT a tool call to give your final answer."
+            "Rules: Call rag_search at most 3 times. "
+            "After your 2nd rag_search, you MUST give your final answer. "
+            "Do NOT call any tool after your 2nd or 3rd rag_search. "
+            "Your final answer must be a direct response with no tool call."
         )},
         {"role": "user", "content": task},
     ]
@@ -103,7 +106,7 @@ def run_react(task: str):
 
     for step in range(1, MAX_STEPS + 1):
         t0 = time.time()
-        resp = call_ollama(messages, tools=TOOLS)
+        resp = call_ollama(messages, tools=None if step == MAX_STEPS else TOOLS)
         msg = resp["message"]
         elapsed = time.time() - t0
 
@@ -137,4 +140,3 @@ def run_react(task: str):
 if __name__ == "__main__":
     task = "Compare PPO and A2C. What makes PPO more stable? Use your notes."
     run_react(task)
-PYEOF   

@@ -7,9 +7,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from pydantic import BaseModel
 from react_agent import run_react
 from retrieve import retrieve
-from pydantic import BaseModel
 
 app = FastAPI(title="Z3PO RAG")
 
@@ -67,7 +67,7 @@ def index():
             });
             const data = await r.json();
             document.getElementById('loading').innerHTML =
-            `<b>Z3PO:</b> ${data.answer.replace(/\\n/g, '<br>')}`;   ;
+            `<b>Z3PO:</b> ${data.answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}`;   
           } catch (e) {
             document.getElementById('loading').innerHTML = '<i>Error: ' + e.message + '</i>';
           }
