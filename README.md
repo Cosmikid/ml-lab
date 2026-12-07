@@ -108,7 +108,7 @@ python reinforce_cartpole.py
 │       │                                                     │
 │       └── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
 │                                                             │
-│  Obsidian vault (~/projects/ml-lab/notes/)                  │
+│  Notes vault (~/projects/ml-lab/notes/)                  │
 │       │                                                     │
 │       ├── EpsilonGreedy.md                                  │
 │       ├── Thompson_Sampling.md                              │
@@ -182,7 +182,7 @@ notes/*.md (43 files, flat)
 
 ### Notes Vault
 
-Structure follows a local-first wiki pattern (index + log + wikilinks, no plugins):
+Plain .md files, git-versioned. Local-first wiki pattern (index + log + wikilinks, no plugins):
 
 - **`index.md`** — catalog of all notes, their topics, and outgoing links
 - **`log.md`** — append-only changelog (newest first): what was added, when, and what it links to
