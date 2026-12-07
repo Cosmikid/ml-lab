@@ -18,7 +18,6 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 ### Prerequisites
 
 
-```markdown
 # ml-lab
 
 _Last updated: 2026-12-07
@@ -818,7 +817,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | GPU issue (gfx1035) | The silicon is there. The software hasn't caught up. |
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
-```
 
 
 
@@ -835,7 +833,6 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 > **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 
-> **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 ---
 
 ## Cross-References
