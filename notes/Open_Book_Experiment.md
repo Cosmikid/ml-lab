@@ -42,3 +42,14 @@ This is the RL loop: explore (answer freely) -> reward (user correction) -> upda
 - [[Self_Correction]]
 - [[Memory_Management]]
 - [[z3po-api]]
+
+## Run 2 — Dec 8 (5 questions, /quick)
+
+| # | Question | Answer (truncated) | Time |
+|---|----------|--------------------|----|
+| 1 | Capital of France? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 2 | Derivative of x squared? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 3 | What is a prime number? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 4 | Who wrote Hamlet? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 5 | What is the speed of light? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+
