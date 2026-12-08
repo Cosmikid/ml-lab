@@ -1,4 +1,11 @@
 ## 2026-12-07 (cont. 4)
+## 2026-12-08 — Open Book Experiment Run 2
+- 5 general-knowledge questions via /quick (no RAG, no ReAct)
+- All 5 correct: Paris, 2x, prime def, Shakespeare, 299,792,458 m/s
+- Times: 100.9s, 42.4s, ~40s, ~40s, ~40s (first is cold-start)
+- Logged in notes/Open_Book_Experiment.md
+- Related: [[Self_Correction]]
+
 
 - Module 9 BUILT: Self-Correction. detect_correction() + auto_log_correction() in app.py. Regex pattern match. 5/5 tests passing.
 - Design Logic section added to README (6 subsections: why RAG, why guard, why rolling summary, why ChromaDB, why regex, why local)
