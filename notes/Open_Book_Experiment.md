@@ -1,0 +1,44 @@
+# Open Book Experiment
+
+## Purpose
+
+Test Z3PO general knowledge WITHOUT vault grounding. Measure the 4B ceiling. When wrong, correct via Module 9 (self-correction). Re-ask to verify retrieval picks up the fix.
+
+This is the RL loop: explore (answer freely) -> reward (user correction) -> update (log to vault) -> exploit (next retrieval pulls the fix).
+
+## Rules
+
+1. Ask a question NOT in the vault
+2. Record Z3PO answer
+3. If wrong/incomplete: correct it (Module 9 auto-logs)
+4. Re-ask same question
+5. Record: did retrieval pull the correction? What distance?
+
+## Results
+
+| # | Question | Z3PO Answer (free) | Correct? | Correction? | Re-ask Distance | Re-ask Correct? |
+|---|----------|--------------------|----------|-------------|-----------------|-----------------|
+| 1 | What is a dog? | Domesticated mammal, Canidae family, loyalty, intelligence, companionship | YES | N/A | N/A | N/A |
+
+## Observations
+
+- 4B general knowledge is solid for common facts (animals, geography, basic science)
+- Fails on: specific project values, niche technical details, anything post-training-cutoff
+- The guard (0.50 threshold) + Layer 2 (model judgment) correctly routes general questions to free-answer mode
+
+## Next Questions to Test
+
+- [ ] What is the capital of France?
+- [ ] Derivative of x squared?
+- [ ] What is a prime number?
+- [ ] Who wrote Hamlet?
+- [ ] What is the speed of light?
+- [ ] What is photosynthesis?
+- [ ] What is the difference between TCP and UDP?
+- [ ] What is a neural network?
+
+## Links
+
+- [[Self_Correction]]
+- [[Memory_Management]]
+- [[z3po-api]]

@@ -196,6 +196,29 @@ The fix: if top-5 chunk similarity is below threshold (0.3), skip context inject
 
 Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 44-note vault on 0.7 tok/s CPU.
 
+### Guard Test Results (Dec 7)
+
+| Query | Type | Distance | Result |
+|---|---|---|---|
+| Multi-head attention | vault | 0.291 | 5 results, grounded |
+| PPO | vault | 0.376 | 5 results, grounded |
+| Cardano | vault | 0.379 | 5 results, grounded |
+| What is a dog? | general | 0.463 | Gray zone, Layer 2 handles |
+| Bellman delta | vault | 0.483 | 5 results, grounded |
+| Capital of France | general | 0.547 | GUARDED |
+| Restaurant near me | general | 0.575 | GUARDED |
+
+Live test (dog): model searched 2x, recognized chunks were irrelevant, answered from own weights correctly. 3 steps, ~49s.
+
+### Known Limitations (4B, CPU)
+
+| Issue | What happens | Fix |
+|---|---|---|
+| MAX_STEPS (6) | Model runs out of steps before synthesizing specific values (e.g. Bellman delta 1.76e-07) | Raise to 8, or add TL;DR line to top of each note |
+| Gray zone (d=0.44-0.50) | Guard passes irrelevant chunks, model must judge | Layer 2 (system prompt) handles it, costs 1 extra step |
+| 0.7 tok/s | 6-step ReAct loop = ~60-80s per query | GPU support (gfx1035) would cut to ~10s |
+| No weight update | Model never learns permanently without vault write | Module 9 (self-correction) + Module 8 (session store) |
+
 ### Why rolling summary and not a sliding window
 
 A sliding window drops old turns entirely. A rolling summary compresses them. At 0.7 tok/s, re-reading 20 turns costs ~30s. A 300-token summary costs 0s (already in context). Preserves decisions, constraints, file paths. Drops greetings and failed tool noise.

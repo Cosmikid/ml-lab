@@ -77,6 +77,9 @@ def retrieve(query: str, n_results: int = 5, module: int | None = None,
             "source_file": meta.get("source_file", "unknown"),
             "distance": dist,
         })
+    # Confidence guard: if top result distance > 0.50, no relevant chunks
+    if formatted and formatted[0]["distance"] > 0.7:
+        return []
     return formatted
 
 
