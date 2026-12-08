@@ -111,6 +111,13 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 
 
+@app.post("/quick")
+def quick(req: Question):
+    messages = [{"role":"system","content":"You are Z3PO. Answer factually and concisely. Do not be philosophical or poetic. Give the direct definition or answer."},{"role":"user","content":req.query}]
+    resp = call_ollama(messages)
+    content = resp["message"]["content"] if isinstance(resp, dict) and "message" in resp else str(resp)
+    return {"answer": content}
+
 @app.post("/session")
 def save_current_session():
     record = buf.to_session_record()
