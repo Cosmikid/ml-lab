@@ -82,3 +82,11 @@
 - Pinned facts layer (user identity, hard constraints that never get summarized)
 - Tweet/LinkedIn tagging @Fivetran (optional outreach)
 - /quick + /ask auto-router (keyword match to pick endpoint automatically)
+
+### 7. Verify Tool (Layer 2) — NEW
+- [ ] bandits/verify.py: takes claim string, runs sympy (math) or lookup dict (facts), returns {verified: bool, evidence: str}
+- [ ] Register as 4th tool in react_agent.py (alongside rag_search, list_notes, python_exec)
+- [ ] System prompt: 'After a math/factual answer, call verify to confirm.'
+- [ ] Test: 5 questions, confirm model calls verify
+- [ ] pip install sympy (already done)
+- Goal: Z3PO proposes, Python disposes. Self-verifying local agent.
