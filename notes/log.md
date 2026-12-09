@@ -1,4 +1,13 @@
 ## 2026-12-07 (cont. 4)
+## 2026-12-09 — Thinking Mode Enabled
+- Added "think": True to call_ollama() in bandits/react_agent.py
+- System prompt simplified: removed Z3PO persona, fixed contradictory instructions
+- /quick endpoint now returns {"answer": ..., "thinking": ...}
+- Verified: model reasons through Power Rule before answering (25-line thinking trace)
+- Known issue: 4B hedges on output format (~10-15s overhead, acceptable)
+- Next: Layer 2 verification tool (Python checker as external verifier)
+- Related: [[Self_Correction]], [[LLM_Agents]]
+
 ## 2026-12-08 — Open Book Experiment Run 2
 - 5 general-knowledge questions via /quick (no RAG, no ReAct)
 - All 5 correct: Paris, 2x, prime def, Shakespeare, 299,792,458 m/s

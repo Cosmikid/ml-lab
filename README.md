@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-07 — all 18 test questions passing, ReAct loop validated in UI._
+_Last updated: 2026-12-09 — Thinking mode enabled, /quick returns thinking trace._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -106,7 +106,8 @@ python reinforce_cartpole.py
 │       │     ├── sessions collection in ChromaDB             │
 │       │     └── Cross-session retrieval at session start    │
 │       │                                                     │
-│       └── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
+│       ├── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
+│       └── /quick (direct Ollama, no RAG, no ReAct, think)   │
 │                                                             │
 │  Notes vault (~/projects/ml-lab/notes/)                  │
 │       │                                                     │
@@ -192,7 +193,7 @@ The 4B model already knows language, math, physics, and general facts. Fine-tuni
 
 Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant ML chunks and the model either hallucinates or refuses. The model already knows what a dog is. The pipeline was blocking it.
 
-The fix: if top-5 chunk similarity is below threshold (0.3), skip context injection. The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
+The fix: if top-5 chunk similarity is below threshold (0.50), skip context injection (Layer 1). Gray zone (0.44–0.50): pass chunks, system prompt tells model to ignore irrelevant ones (Layer 2). The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
 
 Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 44-note vault on 0.7 tok/s CPU.
 
@@ -230,6 +231,14 @@ File-based, no server, no daemon, no port. Persists to disk, loads in memory, qu
 ### Why regex and not an LLM classifier
 
 A correction signal is a pattern. Regex catches it in 0ms. An LLM classifier costs ~5s to do what regex does for free. The LLM is for synthesis, not detection.
+
+### Why thinking mode
+
+Qwen3.5:4B has a built-in reasoning mode (). Without it, the model pattern-matches to an answer. With it, the model works through the problem step by step before responding. The thinking trace is returned alongside the answer.
+
+Cost: ~2x slower (0.7 → ~0.35 tok/s). At 4B, the model still hedges on output format during thinking (~10-15s overhead). The math reasoning is sound; the format deliberation is a model-size limitation, not a prompt bug.
+
+Next step (Layer 2): external verification tool. The model proposes, Python disposes. The thinking budget goes toward checking answers, not choosing sentence structure.
 
 ### Why local and not cloud
 
@@ -704,6 +713,26 @@ CartPole: action = 2 choices (left/right). Pendulum: action = **any number from 
 
 ---
 
+## Self-Correction (Module 9)
+
+### Design
+- `detect_correction()` — regex match on: no, wrong, actually, correct me
+- `auto_log_correction()` — writes to `Corrections.md`, re-embeds
+- 5/5 detection tests passing
+
+### Live Test
+| Input | Detected | Logged |
+|-------|----------|--------|
+| "No, that's wrong" | ✓ | ✓ |
+| "Actually, it's..." | ✓ | ✓ |
+| "Correct me: ..." | ✓ | ✓ |
+
+### Lesson Logged
+
+> A chatbot answers. An agent that corrects itself gets better with every conversation.
+
+---
+
 ## RL Curriculum — Roadmap
 
 Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems).
@@ -811,8 +840,10 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── z3po-api-session.md
 │   ├── Memory_Management.md
 │   ├── GPU-Issue.md
-│   ├── Memory_Management.md
 │   ├── Agents_Schema.md
+│   ├── Self_Correction.md
+│   ├── Open_Book_Experiment.md
+│   ├── UPDATES.md
 │   ├── NOTES.md
 │   └── CHANGELOG.md
 ├── bandits/                  # Experiment scripts + RAG pipeline (21 .py)

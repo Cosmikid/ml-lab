@@ -76,7 +76,7 @@ TOOL_MAP = {
 
 
 def call_ollama(messages, tools=None):
-    payload = {"model": MODEL, "messages": messages, "stream": False}
+    payload = {"model": MODEL, "messages": messages, "stream": False, "think": True}
     if tools:
         payload["tools"] = tools
     req = urllib.request.Request(
