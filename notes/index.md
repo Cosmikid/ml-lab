@@ -45,3 +45,5 @@
 | Self_Correction.md | Module 9: detect, auto-log, confirm, feedback loop | [[Memory_Management]], [[z3po-api]], [[Corrections]] |
 | Fivetran_Credit.md | Independent implementation credit + comparison | [[Agents_Schema]] |
 | Open_Book_Experiment.md | 4B general knowledge test + correction loop | [[Self_Correction]], [[Memory_Management]] |
+
+| test_memory.py | Module 8 integration test (31-turn, summarization, cross-session) | [[Memory_Management]] |

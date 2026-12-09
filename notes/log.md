@@ -1,4 +1,16 @@
 ## 2026-12-07 (cont. 4)
+## 2026-12-09 — test_memory.py: Module 8 Validated
+- Wrote bandits/test_memory.py (31-turn integration test)
+- 3/3 tests passing: summarization triggers, 4/4 facts survive, cross-session retrieval works
+- Fixed 6 bugs in memory.py:
+  - self.verbs -> self.turns (typo)
+  - Unquoted dict keys in to_session_record()
+  - Unquoted dict keys + [Summary] list literal in build_context()
+  - summarize() never called ollama_fn (missing 2 lines)
+  - Old /api/embeddings endpoint in save_session() and load_sessions()
+- Module 8 status: BUILT -> VALIDATED
+- Related: [[Memory_Management]]
+
 ## 2026-12-09 — Thinking Mode Enabled
 - Added "think": True to call_ollama() in bandits/react_agent.py
 - System prompt simplified: removed Z3PO persona, fixed contradictory instructions

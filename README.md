@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-09 — Thinking mode enabled, /quick returns thinking trace._
+_Last updated: 2026-12-09 — Thinking mode enabled, Module 8 validated (test_memory.py 3/3)._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -747,7 +747,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, running on CPU. | ✅ Complete |
 
 | **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
-| **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Built |
+| **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Validated |
 | **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. Wrong answer -> correction -> auto-log -> next retrieval pulls the fix. | ✅ Built |
 
 ### Practical Plan
@@ -865,6 +865,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 │   ├── retrieve.py           # RAG: query ChromaDB
 │   ├── generate.py           # RAG: context → Ollama → answer
 │   ├── memory.py               # Module 8: two-buffer rolling summary
+│   ├── test_memory.py          # Module 8: 31-turn integration test
 │   ├── tool_call.py          # Module 7.1: tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow

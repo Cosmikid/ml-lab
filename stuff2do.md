@@ -43,9 +43,9 @@
 ## Next (Dec 9+)
 
 ### 1. test_memory.py - 30-turn integration test
-- [ ] bandits/test_memory.py: simulate 30-turn conversation
-- [ ] Verify summary preserves key facts after summarization triggers
-- [ ] Verify cross-session retrieval pulls correct past session
+- [x] bandits/test_memory.py: simulate 30-turn conversation
+- [x] Verify summary preserves key facts after summarization triggers
+- [x] Verify cross-session retrieval pulls correct past session
 
 ### 2. Use memory in real OpenWebUI session
 - [ ] Boot z3po, have a 20+ turn conversation
