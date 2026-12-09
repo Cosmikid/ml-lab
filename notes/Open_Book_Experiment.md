@@ -53,3 +53,14 @@ This is the RL loop: explore (answer freely) -> reward (user correction) -> upda
 | 4 | Who wrote Hamlet? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
 | 5 | What is the speed of light? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
 
+
+## Run 2 — Dec 8 (5 questions, /quick)
+
+| # | Question | Answer (truncated) | Time |
+|---|----------|--------------------|----|
+| 1 | Capital of France? | Paris is the capital of France. | 100.9s |
+| 2 | Derivative of x squared? | The derivative of $x^2$ is $2x$. | 42.4s |
+| 3 | What is a prime number? | A prime number is a positive integer greater than 1 that has no positive divisor | 80.1s |
+| 4 | Who wrote Hamlet? | William Shakespeare wrote Hamlet. | 50.7s |
+| 5 | What is the speed of light? | 299,792,458 meters per second in a vacuum. | 74.1s |
+
