@@ -64,3 +64,13 @@ This is the RL loop: explore (answer freely) -> reward (user correction) -> upda
 | 4 | Who wrote Hamlet? | William Shakespeare wrote Hamlet. | 50.7s |
 | 5 | What is the speed of light? | 299,792,458 meters per second in a vacuum. | 74.1s |
 
+
+### Dec 10 — Ball and Bat (Thinking Mode)
+
+| Question | Mode | Answer | Correct? | Time |
+|----------|------|--------|----------|------|
+| Ball + bat = $1.10, bat = ball + $1.00 | Thinking | $0.05 | YES | ~2 min |
+
+Model showed full algebra (substitution, solved for B). Thinking mode handles multi-step math correctly at 4B.
+
+Verify tool proof: sympy solve([B+T=1.10, T=B+1.00]) -> {B: 0.05, T: 1.05}
