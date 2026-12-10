@@ -93,7 +93,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (44 .md files, flat)                 │
+│       │     ├── notes/ (47 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -167,7 +167,7 @@ python reinforce_cartpole.py
 ```
 notes/*.md (44 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 252 chunks)
+    → ChromaDB (persistent, file-based, no server, 278 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -177,7 +177,7 @@ notes/*.md (44 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 252 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 278 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -818,7 +818,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (252 chunks)
+│   └── vector_db/            # ChromaDB persistent store (278 chunks)
 ├── notes/                    # Notes vault + RAG source (44 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
@@ -903,6 +903,9 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | Module 8 built (Dec 7) | Memory is not the context window. Rolling summary + ChromaDB session store. Cross-session retrieval working. |
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 
+| Module 8 live test (Dec 10) | 20-turn session: rolling summary did NOT preserve planted decisions. Fix: auto-log decisions to vault (Option C). |
+| Open Book Experiment complete (Dec 10) | 5/5 correct + ball & bat with thinking mode = $0.05. 4B math is sound with thinking budget. |
+| Self AI business plan (Dec 10) | Five defensible "self" claims. Distribution: GitHub \u2192 AMI \u2192 hardware bundle. GPU unlock is the gate. |
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
 
