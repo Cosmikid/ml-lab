@@ -1,5 +1,7 @@
 # PPO on CartPole
 
+> **TL;DR:** First 500 at ep 1100, wall time 2m 30s. Clip=0.2, GAE(λ=0.95), 4 epochs, rollout=512. Final eval: 500 × 5 (clean). The clip bounds the ratio to 1±0.2 — that's what makes it "proximal."
+
 ## Summary
 
 Custom PPO implementation (clipped surrogate + GAE) on CartPole-v1, CPU-only. Discrete action space (Categorical policy).
