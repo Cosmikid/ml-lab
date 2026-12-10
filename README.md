@@ -907,6 +907,64 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 
 
+## The Session (Dec 10)
+
+### What Z3PO Is
+
+A local-first personal agent that:
+
+- **Knows your stuff** (47 notes, 278 chunks, RAG retrieval)
+- **Remembers across sessions** (rolling summary + ChromaDB session store)
+- **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
+- **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)
+- **Never leaves your machine** (one box, no cloud, no subscription)
+
+It's not a chatbot. It's not a search engine. It's a **decision-making system grounded in your knowledge** that gets better every time you correct it.
+
+The RL curriculum isn't just study material — it's the operating manual for how the agent thinks. Bandits → explore/exploit (the confidence guard). MDPs → state transitions (context between turns). Policy gradients → the agent optimizes its own behavior over time.
+
+One box. One agent. No cloud. Just code and silicon.
+
+### "Can we build it like you?"
+
+No. Not with a 4B model. The architecture is already right — the gap is the engine.
+
+| Layer | Z3PO has | Frontier model has | Gap |
+|-------|----------|--------------------|-----|
+| Model | 4B, 0.7 tok/s | Frontier, ~100+ tok/s | **90% of the gap** |
+| Reasoning depth | Hedges, loses thread past ~6 steps | Holds complex multi-step chains | Model size |
+| Tool use | ReAct + 3 tools (works, but model fumbles) | Native, reliable, multi-tool | Model size |
+| Speed | ~80s per answer | ~2s | Model size + GPU |
+| Architecture | Vault, guard, memory, correction, ReAct | Same patterns | **Already built** |
+
+**Three paths forward:**
+
+1. **Bigger model, same box.** 18 GB RAM fits Qwen3.5:14B (4-bit, ~9 GB). Architecture doesn't change — just swap the model name.
+2. **Wait for gfx1035.** When Ollama ships it, 14B on the 680M gets 10–20 tok/s. Same architecture, 10× faster, 3× smarter.
+3. **Hybrid routing.** `/quick` for simple (4B, fast), `/ask` for hard (14B, slow but smart). Already have both endpoints — need the router.
+
+**The honest framing:** You're not building a general-purpose reasoning engine with no memory of you. You're building a specialist that *knows your work* and gets better every week. The architecture is done. The model is the only missing piece, and it's a waiting game (gfx1035) or a RAM game (14B quantized). Everything else — the vault, the guard, the memory, the correction loop — is already built and already working.
+
+That's not a consolation. That's the hard part being over.
+
+### "So what are we creating then?"
+
+A **local-first personal agent** that:
+
+- **Knows your stuff** (44 notes, 278 chunks, RAG retrieval)
+- **Remembers across sessions** (rolling summary + ChromaDB session store)
+- **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
+- **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)
+- **Never leaves your machine** (one box, no cloud, no subscription)
+
+It's not a chatbot. It's not a search engine. It's a **decision-making system grounded in your knowledge** that gets better every time you correct it.
+
+The RL curriculum you built isn't just study material — it's the *operating manual* for how the agent thinks. Bandits → explore/exploit (the confidence guard). MDPs → state transitions (context between turns). Policy gradients → the agent optimizes its own behavior over time.
+
+You're building the thing that doesn't exist yet for a single person on a single machine: **a private, self-improving assistant that actually knows your work.** The 4B model is the engine. The vault is the brain. The ReAct loop is the spine. The memory + correction modules are what make it *yours* instead of generic.
+
+That's the through-line from Midnight City to today. One box. One agent. No cloud. Just code and silicon.
+
 ## Cheat Sheet
 
 | Command | What it does |
