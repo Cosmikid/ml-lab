@@ -1,3 +1,5 @@
+> **TL;DR:** First 500 at ep 1500, ~3 min. Shared trunk (2×128 ReLU), lr=3e-4, clip_norm=0.5. 6 debugging attempts. Still wobbly (500→60→500) — single update per episode is inherently noisy. SB3 A2C: 500 × 5 in 48 sec.
+
 
 
 ```
