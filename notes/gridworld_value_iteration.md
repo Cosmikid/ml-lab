@@ -2,6 +2,8 @@
 
 > **TL;DR:** 4×4 grid, γ=0.9, stochastic 80/10/10. Converged Δ = 1.76e-07. Optimal policy heads to (3,3). A bandit is a degenerate MDP (one state, no transitions).
 
+> **TL;DR:** 4×4 grid, γ=0.9, stochastic 80/10/10. Converged Δ = 1.76e-07. Optimal policy heads to (3,3). A bandit is a degenerate MDP (one state, no transitions).
+
 ## Summary
 
 4×4 gridworld with stochastic transitions (80% intended, 10% each perpendicular). Value iteration to convergence. Terminal states: (0,0) = -1 (pit), (3,3) = +1 (goal). Per-step penalty: -0.04.
