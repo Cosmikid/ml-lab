@@ -70,15 +70,30 @@
 - [ ] Fixes Bellman delta extraction problem (4B cannot pull specific values from long chunks)
 - [ ] Start with: gridworld_value_iteration.md, ppo_cartpole.md, a2c_cartpole.md
 
-### 6. Re-check Ollama gfx1035 (weekly)
-- ollama --version + check GitHub releases/changelog
-- Target: Vulkan backend or native ROCm gfx1035 support
-- If it lands: 0.7 to 5+ tok/s, everything gets 10x more usable
+### 6. Re-check Ollama gfx1035 (weekly) - DONE (Dec 13)
+- [x] Upgraded 0.40.16 to 0.40.22
+- [x] Vulkan 100% GPU confirmed on gfx1035
+- [x] ~8.5 tok/s measured (was 0.7 CPU)
+- [x] start-z3po.sh updated (systemd, no manual flags)
+- [x] README + log.md + GPU-Issue.md updated
+
+## Next (Dec 13+)
+
+### 8. Benchmark 14B on Vulkan
+- [ ] ollama pull qwen3.5:14b (4-bit, ~9 GB)
+- [ ] Run same MDP prompt, measure tok/s
+- [ ] If >=3 tok/s: build hybrid router (/quick 4B, /ask 14B)
+- [ ] Update README performance table with measured numbers
+
+### 9. Re-tune for GPU speed
+- [ ] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
+- [ ] Test 20-turn OpenWebUI session (now ~10s/turn, practical)
+- [ ] Consider longer context window (4096 to 8192) for RAG
 
 ## Parking Lot (later)
 - Reranking: cross-encoder or Z3PO-scored relevance on top-5 chunks
 - Research.py in tools/ (Brave Search to raw/*.md) - parked, not urgent
-- Speed test after any model/GPU change
+- [x] Speed test after Vulkan upgrade (Dec 13): ~8.5 tok/s on 4B
 - Pinned facts layer (user identity, hard constraints that never get summarized)
 - Tweet/LinkedIn tagging @Fivetran (optional outreach)
 - /quick + /ask auto-router (keyword match to pick endpoint automatically)

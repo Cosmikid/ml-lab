@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-09 — Thinking mode enabled, Module 8 validated (test_memory.py 3/3)._
+_Last updated: 2026-12-13 - Vulkan GPU unlocked (gfx1035), 100% GPU, ~8.5 tok/s. — Thinking mode enabled, Module 8 validated (test_memory.py 3/3)._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -38,10 +38,16 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 | `~/projects/ml-lab/new-note.sh "Name" "Topic" "Links"` | Create note + update index/log + re-embed + commit |
 | `~/projects/ml-lab/vault-status.sh` | Health check: note count, chunk count, orphan check, git status |   
 
-### Ollama Startup (GPU flags)
+### Ollama Startup (Vulkan - Dec 13)
 
 ```bash
-HSA_OVERRIDE_GFX_VERSION=10.3.0 OLLAMA_IGPU_ENABLE=1 OLLAMA_NUM_THREADS=8 ollama serve &
+# Managed by systemd (sudo systemctl edit ollama):
+#   Environment="OLLAMA_VULKAN=1"
+#   Environment="OLLAMA_IGPU_ENABLE=1"
+#   Environment="OLLAMA_KEEP_ALIVE=5m"
+#   Environment="OLLAMA_HOST=127.0.0.1"
+
+sudo systemctl start ollama
 ```
 
 > **Note:** The Radeon 680M (gfx1035) is not yet supported for inference by Ollama's ROCm runtime. These flags are set for future compatibility. Currently running CPU-only (8 threads). See [GPU-Issue.md](notes/GPU-Issue.md).
@@ -84,7 +90,7 @@ python reinforce_cartpole.py
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  AMD Ryzen 7 6800U / Radeon 680M (unused) / 18 GB RAM       │
+│  AMD Ryzen 7 6800U / Radeon 680M (Vulkan) / 18 GB RAM       │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  Ollama (qwen3.5:4b, nomic-embed-text)                      │
@@ -217,7 +223,7 @@ Live test (dog): model searched 2x, recognized chunks were irrelevant, answered 
 |---|---|---|
 | MAX_STEPS (6) | Model runs out of steps before synthesizing specific values (e.g. Bellman delta 1.76e-07) | Raise to 8, or add TL;DR line to top of each note |
 | Gray zone (d=0.44-0.50) | Guard passes irrelevant chunks, model must judge | Layer 2 (system prompt) handles it, costs 1 extra step |
-| 0.7 tok/s | 6-step ReAct loop = ~60-80s per query | GPU support (gfx1035) would cut to ~10s |
+| ~8.5 tok/s | 6-step ReAct loop = ~10-15s per query | 14B or larger model for deeper reasoning |
 | No weight update | Model never learns permanently without vault write | Module 9 (self-correction) + Module 8 (session store) |
 
 ### Why rolling summary and not a sliding window
@@ -236,7 +242,7 @@ A correction signal is a pattern. Regex catches it in 0ms. An LLM classifier cos
 
 Qwen3.5:4B has a built-in reasoning mode (). Without it, the model pattern-matches to an answer. With it, the model works through the problem step by step before responding. The thinking trace is returned alongside the answer.
 
-Cost: ~2x slower (0.7 → ~0.35 tok/s). At 4B, the model still hedges on output format during thinking (~10-15s overhead). The math reasoning is sound; the format deliberation is a model-size limitation, not a prompt bug.
+Cost: ~2x slower (~8.5 → ~4 tok/s). At 4B, the model still hedges on output format during thinking (~5-10s overhead on GPU). The math reasoning is sound; the format deliberation is a model-size limitation, not a prompt bug.
 
 Next step (Layer 2): external verification tool. The model proposes, Python disposes. The thinking budget goes toward checking answers, not choosing sentence structure.
 
@@ -263,22 +269,22 @@ Measured on AMD Ryzen 7 6800U, 8 threads, CPU-only (GPU not supported by Ollama)
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| qwen3.5:4b inference | **0.7 tok/s** | ~75s per 50-token answer |
-| qwen3.5:9b inference | **0.4 tok/s** | Chokes on long RAG context |
+| qwen3.5:4b inference | **~8.5 tok/s** | Vulkan, 100% GPU (Dec 13) |
+| qwen3.5:9b inference | **~3-4 tok/s (est.)** | Not yet benchmarked on Vulkan |
 | nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
 | ChromaDB retrieve | **77–155ms** | Instant |
-| Total RAG (4B) | **~75s** | Dominated by LLM generation |
-| Total agent /ask (4B) | **~80s** | ReAct loop, 5–6 steps, CPU-only |
+| Total RAG (4B) | **~10s** | Was ~75s CPU |
+| Total agent /ask (4B) | **~10–15s** | ReAct loop, 5–6 steps, GPU |
 
 ### GPU Status
 
 | Component | Status |
 |-----------|--------|
-| Radeon 680M (gfx1035, RDNA 2) | **Not supported** by Ollama 0.40.16 |
-| ROCm path | `no rocblas support for gfx target` |
-| Vulkan path | `compute=0.0` (RADV driver) |
-| Workaround | CPU-only, 8 threads |
-| Fix | Wait for Ollama gfx1035 support → est. 5+ tok/s |
+| Radeon 680M (gfx1035, RDNA 2) | **100% GPU via Vulkan** (Dec 13) |
+| Backend | Vulkan (llamacpp runner) |
+| Ollama version | 0.40.22 (systemd) |
+| Required env | `OLLAMA_IGPU_ENABLE=1` |
+| Measured speed | ~8.5 tok/s (4B, thinking mode) |
 
 See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 
@@ -286,8 +292,9 @@ See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 
 | Model | Speed | Use Case |
 |-------|-------|----------|
-| **qwen3.5:4b** | 0.7 tok/s | **Default for Z3PO** (interactive) |
-| qwen3.5:9b | 0.4 tok/s | Quality answers, batch/async only |
+| **qwen3.5:4b** | ~8.5 tok/s | **Default for Z3PO** (interactive) |
+| qwen3.5:9b | ~3-4 tok/s (est.) | Quality answers, still interactive |
+| qwen3.5:14b (4-bit) | ~2-3 tok/s (est.) | Fits in 18 GB, not yet tested |
 
 ---
 
@@ -902,6 +909,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | ReAct loop validated (Dec 7) | The agent decides its own steps. 5 steps, ~84s, correct answer. |
 | Module 8 built (Dec 7) | Memory is not the context window. Rolling summary + ChromaDB session store. Cross-session retrieval working. |
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
+| Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadnt caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 
 | Module 8 live test (Dec 10) | 20-turn session: rolling summary did NOT preserve planted decisions. Fix: auto-log decisions to vault (Option C). |
 | Open Book Experiment complete (Dec 10) | 5/5 correct + ball & bat with thinking mode = $0.05. 4B math is sound with thinking budget. |
@@ -934,7 +942,7 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 
 | Layer | Z3PO has | Frontier model has | Gap |
 |-------|----------|--------------------|-----|
-| Model | 4B, 0.7 tok/s | Frontier, ~100+ tok/s | **90% of the gap** |
+| Model | 4B, ~8.5 tok/s (Vulkan) | Frontier, ~100+ tok/s | **~90% of the gap** (speed closed, reasoning remains) |
 | Reasoning depth | Hedges, loses thread past ~6 steps | Holds complex multi-step chains | Model size |
 | Tool use | ReAct + 3 tools (works, but model fumbles) | Native, reliable, multi-tool | Model size |
 | Speed | ~80s per answer | ~2s | Model size + GPU |
@@ -943,8 +951,8 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 **Three paths forward:**
 
 1. **Bigger model, same box.** 18 GB RAM fits Qwen3.5:14B (4-bit, ~9 GB). Architecture doesn't change — just swap the model name.
-2. **Wait for gfx1035.** When Ollama ships it, 14B on the 680M gets 10–20 tok/s. Same architecture, 10× faster, 3× smarter.
-3. **Hybrid routing.** `/quick` for simple (4B, fast), `/ask` for hard (14B, slow but smart). Already have both endpoints — need the router.
+2. **Hybrid routing.** `/quick` for simple (4B, ~8.5 tok/s), `/ask` for hard (14B, ~3–4 tok/s but smarter). Already have both endpoints — need the router.
+3. **Wait for Ollama 14B Vulkan tuning.** Current llamacpp runner may not be fully optimized for 14B on iGPU yet.
 
 **The honest framing:** You're not building a general-purpose reasoning engine with no memory of you. You're building a specialist that *knows your work* and gets better every week. The architecture is done. The model is the only missing piece, and it's a waiting game (gfx1035) or a RAM game (14B quantized). Everything else — the vault, the guard, the memory, the correction loop — is already built and already working.
 

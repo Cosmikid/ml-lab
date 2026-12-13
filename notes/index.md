@@ -47,3 +47,4 @@
 | Open_Book_Experiment.md | 4B general knowledge test + correction loop | [[Self_Correction]], [[Memory_Management]] |
 
 | test_memory.py | Module 8 integration test (31-turn, summarization, cross-session) | [[Memory_Management]] |
+| GPU-Issue.md | Vulkan GPU path resolved (Dec 13). 100% GPU confirmed. | [[z3po-api-startup]] |

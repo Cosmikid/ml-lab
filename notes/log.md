@@ -1,3 +1,13 @@
+## 2026-12-13 — Vulkan GPU unlocked (gfx1035)
+
+- Upgraded Ollama 0.40.16 → 0.40.22 (systemd-managed)
+- Replaced dead ROCm path (HSA_OVERRIDE_GFX_VERSION=10.3.0) with Vulkan (OLLAMA_IGPU_ENABLE=1)
+- ollama ps confirms **100% GPU** on Radeon 680M (gfx1035, RDNA 2)
+- Benchmarked: **~8.5 tok/s** (was 0.7 CPU-only) — 10–12x speedup
+- Root cause: Ollama 0.40.17+ fixed Vulkan iGPU pinned-memory allocation for shared-VRAM GPUs; 0.40.22 ships Vulkan as default backend
+- start-z3po.sh updated: Ollama now via systemctl, no manual env flags
+- Links: [[GPU-Issue]], [[z3po-api-startup]]
+
 ## 2026-12-07 (cont. 4)
 ## 2026-12-09 — test_memory.py: Module 8 Validated
 - Wrote bandits/test_memory.py (31-turn integration test)
