@@ -9,7 +9,30 @@ import time
 import urllib.request
 
 OLLAMA_URL = "http://localhost:11434"
-MODEL = "qwen3.5:4b"
+VAULT_KEYWORDS = {
+    "ppo", "a2c", "sac", "dqn", "reinforce", "bellman", "mdp",
+    "react", "rag", "chroma", "ollama", "z3po", "bandit",
+    "thompson", "epsilon", "ucb", "q-learning", "td learning",
+    "value iteration", "monte carlo", "policy gradient",
+    "gridworld", "cartpole", "pendulum", "attention",
+    "transformer", "token", "embedding", "retrieval",
+    "vulkan", "gfx1035", "memory", "session"
+}
+
+def route_model(messages: list, override: str = None) -> str:
+    if override in ("4b", "14b"):
+        return "qwen3.5:4b" if override == "4b" else "qwen3:14b"
+    # Extract last user message for routing
+    last_user = ""
+    for m in reversed(messages):
+        if m.get("role") == "user":
+            last_user = m.get("content", "").lower()
+            break
+    has_vault = any(kw in last_user for kw in VAULT_KEYWORDS)
+    word_count = len(last_user.split())
+    if has_vault or word_count > 15:
+        return "qwen3:14b"
+    return "qwen3.5:4b"
 RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 6
 
@@ -75,8 +98,8 @@ TOOL_MAP = {
 }
 
 
-def call_ollama(messages, tools=None):
-    payload = {"model": MODEL, "messages": messages, "stream": False, "think": True}
+def call_ollama(messages, tools=None, think: bool = True):
+    payload = {"model": route_model(messages), "messages": messages, "stream": False, "think": think}
     if tools:
         payload["tools"] = tools
     req = urllib.request.Request(

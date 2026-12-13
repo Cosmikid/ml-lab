@@ -114,7 +114,7 @@ if __name__ == "__main__":
 @app.post("/quick")
 def quick(req: Question):
     messages = [{"role":"system","content":"You are a local AI agent. Answer factually and concisely. Give the direct answer."},{"role":"user","content":req.query}]
-    resp = call_ollama(messages)
+    resp = call_ollama(messages, think=False)
     content = resp["message"]["content"] if isinstance(resp, dict) and "message" in resp else str(resp)
     thinking = resp["message"].get("thinking", "") if isinstance(resp, dict) and "message" in resp else ""
     return {"answer": content, "thinking": thinking}

@@ -79,11 +79,12 @@
 
 ## Next (Dec 13+)
 
-### 8. Benchmark 14B on Vulkan
-- [ ] ollama pull qwen3.5:14b (4-bit, ~9 GB)
-- [ ] Run same MDP prompt, measure tok/s
-- [ ] If >=3 tok/s: build hybrid router (/quick 4B, /ask 14B)
-- [ ] Update README performance table with measured numbers
+### 8. Benchmark 14B on Vulkan - DONE (Dec 13)
+- [x] ollama pull qwen3:14b (9.3 GB, Q4_K_M)
+- [x] ~3 tok/s measured (100% GPU, 9.7 GB RAM)
+- [x] Hybrid routing viable: /quick 4B + /ask 14b
+- [ ] Build router in app.py (keyword/complexity heuristic)
+- [ ] Update README performance table with 14B numbers
 
 ### 9. Re-tune for GPU speed
 - [ ] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
