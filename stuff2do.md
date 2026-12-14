@@ -92,6 +92,8 @@
 - [ ] Consider longer context window (4096 to 8192) for RAG
 
 ## Parking Lot (later)
+
+> **Recurring:** Check parked notes weekly. If any item is now unblocked (GPU, model, time), promote it to Next.
 - Reranking: cross-encoder or Z3PO-scored relevance on top-5 chunks
 - Research.py in tools/ (Brave Search to raw/*.md) - parked, not urgent
 - [x] Speed test after Vulkan upgrade (Dec 13): ~8.5 tok/s on 4B

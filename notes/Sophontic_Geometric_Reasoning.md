@@ -70,6 +70,11 @@ Same principle: geometry as a verifiable structure, not a black-box pattern matc
 - [[TransformerAttention]] — residual stream, internal representations
 - [[z3po-api]] — where perturbation eval would plug in
 
+## Watchlist
+
+- [ ] Email subscription active (Dec 14) — check inbox for new paper/checkpoint announcements
+- [ ] When 14B is default on /ask: test Perturbation Paradigm (FLIP/HOLD/TRANSFER) on Z3PO vault questions
+
 ## Sources
 
 - PhilArchive: MICSGR (14-paper series, Dec 11-12 2026)
