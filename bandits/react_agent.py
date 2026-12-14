@@ -36,6 +36,7 @@ def route_model(messages: list, override: str = None) -> str:
 RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 6
 
+from verify import verify
 TOOLS = [
     {
         "type": "function",
@@ -61,6 +62,23 @@ TOOLS = [
                 "type": "object",
                 "properties": {},
                 "required": []
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "verify",
+            "description": "Verify a mathematical or factual claim against sympy or vault facts. Call after answering math or vault-specific questions.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "claim": {
+                        "type": "string",
+                        "description": "The claim to verify"
+                    }
+                },
+                "required": ["claim"]
             }
         }
     }
@@ -95,6 +113,7 @@ def list_notes() -> str:
 TOOL_MAP = {
     "rag_search": rag_search,
     "list_notes": list_notes,
+    "verify": verify,
 }
 
 
