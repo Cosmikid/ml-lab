@@ -1,3 +1,10 @@
+## 2026-12-14 - Why_This_Matters.md
+
+- New note: the thesis statement for the project
+- One person, one machine, zero cloud, zero subscription
+- The agent actually knows your work
+- Links: [[STORY]], [[Self_AI_Business]], [[LLM_Agents]], [[Self_Correction]]
+
 ## 2026-12-14 - Sophontic Geometric Reasoning note
 
 - New note: Sophontic_Geometric_Reasoning.md
