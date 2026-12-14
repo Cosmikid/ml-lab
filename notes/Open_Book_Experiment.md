@@ -74,3 +74,15 @@ This is the RL loop: explore (answer freely) -> reward (user correction) -> upda
 Model showed full algebra (substitution, solved for B). Thinking mode handles multi-step math correctly at 4B.
 
 Verify tool proof: sympy solve([B+T=1.10, T=B+1.00]) -> {B: 0.05, T: 1.05}
+
+## Dec 14 Batch (4B, /quick, no thinking)
+
+| # | Question | Answer | Result |
+|---|----------|--------|--------|
+| 1 | Capital of France? | Paris | OK |
+| 2 | Derivative of x squared? | 2x | OK |
+| 3 | What is a prime number? | Natural number >1, divisors only 1 and itself | OK |
+| 4 | Who wrote Hamlet? | William Shakespeare | OK |
+| 5 | Speed of light in vacuum? | 299,792,458 m/s | OK |
+
+**Score: 5/5.** 4B general knowledge is solid on factual recall. No thinking mode needed. ~16s per answer on Vulkan GPU.

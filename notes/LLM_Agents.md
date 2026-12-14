@@ -92,4 +92,21 @@ NOTE
 - ReAct requires the model to track its own progress; PocketFlow externalizes that into the graph
 
 **Lesson:** At 4B, the agent's control flow must be externalized (graph, hard rules) rather than expected from the model. The model follows instructions but doesn't *plan* its own stopping.
-EOF   
+EOF
+
+## PocketFlow Validation (Dec 7)
+
+ — full PocketFlow graph (Node/Edge/Store pattern) tested on 4B.
+
+**Result:** Architecture works. Model cannot self-verify. Same ceiling as ReAct.
+
+| Test | Result |
+|------|--------|
+| Graph executes (nodes fire in order) | OK |
+| Conditional edge routes correctly | OK |
+| Store persists state between nodes | OK |
+| 4B self-verifies its own output | FAIL (model-size limit) |
+
+**Lesson:** The graph is the spine. The model is the brain. A 4B brain can follow a 6-node graph but cannot audit its own work. The Verify Tool (Module 7.4, Dec 14) externalizes that audit step — Python checks, not the model.
+
+**Links:** [[react_agent]], [[verify]], [[z3po-api]]
