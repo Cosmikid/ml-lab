@@ -99,10 +99,11 @@
 - Tweet/LinkedIn tagging @Fivetran (optional outreach)
 - /quick + /ask auto-router (keyword match to pick endpoint automatically)
 
-### 7. Verify Tool (Layer 2) — NEW
-- [ ] bandits/verify.py: takes claim string, runs sympy (math) or lookup dict (facts), returns {verified: bool, evidence: str}
-- [ ] Register as 4th tool in react_agent.py (alongside rag_search, list_notes, python_exec)
-- [ ] System prompt: 'After a math/factual answer, call verify to confirm.'
-- [ ] Test: 5 questions, confirm model calls verify
-- [ ] pip install sympy (already done)
-- Goal: Z3PO proposes, Python disposes. Self-verifying local agent.
+### 7. Verify Tool (Layer 2) - DONE (Dec 14)
+- [x] bandits/verify.py: sympy (math) + FACTS dict (vault), returns str
+- [x] Registered as 4th tool in react_agent.py
+- [x] System prompt nudge: call verify after math answers
+- [x] 14B calls verify() reliably (6.6s + 28s = 34.7s total)
+- [x] 4B does NOT call verify (model-size limitation)
+- [x] Unit tests: 4/5 pass (France intentionally unverified)
+- Goal: Z3PO proposes, Python disposes. Self-verifying local agent. LIVE.
