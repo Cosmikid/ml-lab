@@ -129,7 +129,7 @@ def run_react(task: str):
 
     for step in range(1, MAX_STEPS + 1):
         t0 = time.time()
-        resp = call_ollama(messages, tools=None if step == MAX_STEPS else TOOLS)
+        resp = call_ollama(messages, tools=None if step == MAX_STEPS else TOOLS, think=(step == MAX_STEPS))
         msg = resp["message"]
         elapsed = time.time() - t0
 

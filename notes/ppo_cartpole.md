@@ -1,5 +1,11 @@
 # PPO on CartPole
 
+## TL;DR
+
+PPO hit 500 at episode 1100 (vs A2C at 1500). Final eval: 500 x 5 clean (A2C wobbled 500->60->500). Wall time: 2m 30s. Key mechanism: clipped surrogate (clip=0.2, 4 epochs) bounds policy shift to 1+/-0.2. GAE(lambda=0.95) reduces advantage variance. Shared trunk 2x128 Tanh, lr=3e-4, rollout=512.
+
+
+
 > **TL;DR:** First 500 at ep 1100, wall time 2m 30s. Clip=0.2, GAE(λ=0.95), 4 epochs, rollout=512. Final eval: 500 × 5 (clean). The clip bounds the ratio to 1±0.2 — that's what makes it "proximal."
 
 > **TL;DR:** First 500 at ep 1100, wall time 2m 30s. Clip=0.2, GAE(λ=0.95), 4 epochs, rollout=512. Final eval: 500 × 5 (clean). The clip bounds the ratio to 1±0.2 — that's what makes it "proximal."
