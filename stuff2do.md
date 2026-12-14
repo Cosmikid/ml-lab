@@ -97,6 +97,7 @@
 - [x] Speed test after Vulkan upgrade (Dec 13): ~8.5 tok/s on 4B
 - Pinned facts layer (user identity, hard constraints that never get summarized)
 - Tweet/LinkedIn tagging @Fivetran (optional outreach)
+- Perturbation eval (FLIP/HOLD/TRANSFER) for Z3PO test questions — wait for 14B to be the default on /ask
 - /quick + /ask auto-router (keyword match to pick endpoint automatically)
 
 ### 7. Verify Tool (Layer 2) - DONE (Dec 14)

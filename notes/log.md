@@ -1,3 +1,12 @@
+## 2026-12-14 - Sophontic Geometric Reasoning note
+
+- New note: Sophontic_Geometric_Reasoning.md
+- Core claim: reasoning is a property of internal geometry, not size
+- Perturbation Paradigm (FLIP/HOLD/TRANSFER) noted for future eval
+- Connection to Verify Tool: external vs internal verification
+- Parked: perturbation eval for Z3PO (wait for 14B default)
+- Links: [[LLM_Agents]], [[Self_Correction]], [[TransformerAttention]]
+
 ## 2026-12-13 — Vulkan GPU unlocked (gfx1035)
 
 - Upgraded Ollama 0.40.16 → 0.40.22 (systemd-managed)
