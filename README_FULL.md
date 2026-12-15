@@ -272,7 +272,7 @@ Measured on AMD Ryzen 7 6800U, 8 threads, CPU-only (GPU not supported by Ollama)
 | Metric | Value | Notes |
 |--------|-------|-------|
 | qwen3.5:4b inference | **~8.5 tok/s** | Vulkan, 100% GPU (Dec 13) |
-| qwen3.5:9b inference | **~3-4 tok/s (est.)** | Not yet benchmarked on Vulkan |
+| qwen3.5:9b inference | **~39s** | 100% GPU. iGPU compute ceiling. Parked. |
 | nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~10s** | Was ~75s CPU |
@@ -296,7 +296,7 @@ See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 |-------|-------|----------|
 | **qwen3.5:4b** | ~8.5 tok/s | **Default for Z3PO** (interactive) |
 | qwen3.5:9b | ~39s (CPU) | 100% GPU. iGPU compute ceiling. Parked. |
-| qwen3:14b (4-bit) | ~60s (CPU) | 100% GPU. iGPU compute ceiling. Parked. |
+| qwen3:14b (4-bit) | **~60s** | 100% GPU. iGPU compute ceiling. Parked. |
 
 ---
 
@@ -972,7 +972,7 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 **Three paths forward:**
 
 1. **Bigger model, same box.** 18 GB RAM fits Qwen3.5:14B (4-bit, ~9 GB). Architecture doesn't change — just swap the model name.
-2. **Hybrid routing.** `/quick` for simple (4B, ~8.5 tok/s), `/ask` for hard (14B, ~3–4 tok/s but smarter). Already have both endpoints — need the router.
+2. **Hybrid routing.** `/quick` for simple (4B, ~8.5 tok/s), `/ask` for hard (14B, ~60s but smarter). Already have both endpoints — need the router.
 3. **Wait for Ollama 14B Vulkan tuning.** Current llamacpp runner may not be fully optimized for 14B on iGPU yet.
 
 **The honest framing:** You're not building a general-purpose reasoning engine with no memory of you. You're building a specialist that *knows your work* and gets better every week. The architecture is done. The model is the only missing piece, and it's a waiting game (gfx1035) or a RAM game (14B quantized). Everything else — the vault, the guard, the memory, the correction loop — is already built and already working.
