@@ -86,3 +86,42 @@ Verify tool proof: sympy solve([B+T=1.10, T=B+1.00]) -> {B: 0.05, T: 1.05}
 | 5 | Speed of light in vacuum? | 299,792,458 m/s | OK |
 
 **Score: 5/5.** 4B general knowledge is solid on factual recall. No thinking mode needed. ~16s per answer on Vulkan GPU.
+
+## Dec 15 — 5 more questions (4B, Vulkan, no RAG)
+
+### Q1: What is the capital of France?
+- Route: quick (8.1s)
+- Answer: The capital of France is Paris.
+
+### Q2: What is the derivative of x squared?
+- Route: quick (12.7s)
+- Answer: The derivative of $x^2$ with respect to $x$ is calculated using the power rule, which states that for any term $ax^n$, the derivative is $n \cdot ax^{n-1}$.
+
+Applying this to $x^2$:
+1.  The coefficient $a = 1$.
+2.  The exponent $n = 2$.
+3.  Multiply the exponent by the coefficient: $2 \cdot 1 = 2$.
+
+
+### Q3: What is a prime number?
+- Route: quick (12.3s)
+- Answer: A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. In other words, a prime number cannot be formed by multiplying two smaller natural numbers. 
+
+For example:
+- **2** is the only even prime number because its only divisors are 1 and 2.
+- **3** is 
+
+### Q4: Who wrote Hamlet?
+- Route: quick (14.7s)
+- Answer: Despite the verification attempt returning an unverified status, this is a well-established fact. I am confident that *Hamlet* was written by William Shakespeare. The claim cannot be verified through the current tools because it's a general knowledge fact about literature, not a mathematical or vaul
+
+### Q5: What is the speed of light?
+- Route: quick (9.0s)
+- Answer: The speed of light in a vacuum is approximately **299,792,458 meters per second**. 
+
+It is commonly rounded to:
+- **3.00 × 10⁸ m/s** (scientific notation)
+- **300,000 km/s**
+
+This value is a fundamental physical constant and has been precisely measured since the definition of the meter was standardi
+

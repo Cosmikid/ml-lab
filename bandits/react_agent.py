@@ -69,7 +69,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "verify",
-            "description": "Verify a mathematical or factual claim against sympy or vault facts. You MUST call this tool before giving a final answer that contains any number in scientific notation (e.g. 1.76e-07) or any vault-specific value.",
+            "description": "Verify a mathematical or factual claim against sympy or vault facts. You MUST call this tool before giving a final answer that contains a number in scientific notation (e.g. 1.76e-07) OR a specific value retrieved from the vault. Do NOT call this for general knowledge (history, geography, literature).",
             "parameters": {
                 "type": "object",
                 "properties": {
