@@ -77,3 +77,88 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | ReAct, not fixed graph | 4B does better with free-form loops. |
 | 4B for all paths | 9B/14B = CPU on gfx1035. Not interactive. |
 | Local, not cloud | Privacy is architecture, not a feature. |
+
+---
+
+## Test Results
+
+| Test | Result |
+|------|--------|
+| Vault retrieval (18 questions) | 18/18 |
+| Open Book (5 questions) | 5/5 |
+| 20-turn memory (with Module 10) | Pass |
+| 20-turn memory (without Module 10) | Fail |
+| Confidence guard (7 queries) | 7/7 |
+| Verify tool (unit tests) | 4/5 |
+| Self-correction detection | 5/5 |
+| Memory integration (31 turns) | 3/3 |
+
+---
+
+## Original Contributions
+
+| Contribution | Type |
+|---|---|
+| "The vault is the only persistent memory; the buffer is ephemeral" | Design principle |
+| Module 10: auto-log decisions, re-embed, survives summarization | Mechanism |
+| "Write the vault for the model output vocabulary" | Design rule |
+| llamacpp vs ggml = Vulkan vs CPU on gfx1035 | Empirical discovery |
+| "A pipeline + one conditional edge = an agent" | Articulation |
+
+Interview framing: "I identified three failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint."
+
+---
+
+## Cross-References
+
+| Our Work | External Work |
+|----------|---------------|
+| Agent loop | ReAct (Yao et al., 2022) |
+| Graph alternative | PocketFlow |
+| RL curriculum | Zachary Huang (MSR AI Frontiers) |
+| Vault pattern | Karpathy |
+| Confidence guard | spark-rag-guardrail |
+| Query routing | semantic-router |
+| PPO + GAE | Schulman et al. |
+| Embeddings | nomic-embed-text |
+| Model | Qwen3.5:4B (Alibaba) |
+| Inference | Ollama (Vulkan, llamacpp) |
+| RL baselines | stable-baselines3 |
+| Analysis | DuckDB |
+| Verification | sympy |
+| Decision logging | Independent |
+
+---
+
+## Skills Demonstrated
+
+- RAG pipeline design (chunking, embedding, retrieval, confidence guarding)
+- Agent architecture (ReAct, tool calling, routing, self-correction, decision logging)
+- Reinforcement learning (PPO, A2C, REINFORCE, DQN, Q-learning, SAC)
+- Local LLM inference (Ollama, Vulkan, model selection, benchmarking)
+- Memory systems (rolling summary, session store, cross-session retrieval)
+- System design under hardware constraints
+- Testing (integration, unit, regression, 20-turn memory test)
+- DuckDB for experiment analysis
+- Documentation (dissertation, design logic, changelog)
+
+---
+
+## Quick Start
+
+    sudo systemctl start ollama
+    source .venv/bin/activate
+    uvicorn app:app --host 0.0.0.0 --port 8000
+
+---
+
+## Full Record
+
+- [README.md](README.md) - every experiment, every debugging log
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 15
+
+---
+
+_One box. One agent. No cloud. No subscription. Just code and silicon._
+END   
+EOF
