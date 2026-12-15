@@ -818,6 +818,21 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 ---
 
+
+## Original Contributions
+
+_What's novel vs. what's implemented from published work._
+
+| Contribution | Type | Why it matters |
+|---|---|---|
+| "The vault is the only persistent memory; the buffer is ephemeral" | Design principle | Articulates *why* rolling summaries fail and what the fix actually is. Not stated this way in any published RAG/agent paper. |
+| Module 10: auto-log decisions → re-embed → survives summarization | Mechanism | Closed loop: regex detect → append to vault → re-embed → retrieval finds it. No published parallel found. |
+| "Write the vault for the model's output vocabulary" | Design rule | 4B garbles `1.76e-07` → `0.00000`. Write "converged" instead. The exact value stays in the README for humans. New constraint for small-model RAG source material. |
+| llamacpp vs ggml = Vulkan vs CPU on gfx1035 | Empirical discovery | Not in Ollama release notes. Found by benchmarking. Same hardware, same flags, 12× difference based on runner. |
+| "A pipeline + one conditional edge = an agent" | Articulation | Clearer than the PocketFlow docs. The verify→retry edge is what separates a workflow from an agent. |
+
+**Interview framing:** "I didn't invent a new algorithm. I identified three failure modes not documented anywhere — rolling summaries dropping decisions, 4B models garbling scientific notation, and Ollama runner selection silently disabling GPU acceleration — and engineered specific fixes for each under a hardware constraint. The contribution is the failure-mode identification and the mitigation design, not the underlying patterns."
+
 ## File Structure
 
 ```

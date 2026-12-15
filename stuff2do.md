@@ -115,6 +115,7 @@
 - [ ] Document agent_graph.py result in LLM_Agents.md
 - [ ] DuckDB: add CSV output to A2C, REINFORCE, Q-learning, DQN scripts
 - [ ] DuckDB: cross-algorithm comparison query (all 5 in one table)
+- [x] Original Contributions section in README (5 novel findings)
 - [ ] Pinned facts layer (user identity, hard constraints that never get summarized)
 
 ## Parking Lot (later)

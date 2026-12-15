@@ -52,3 +52,4 @@
 | Why_This_Matters.md | The thesis. One box, one agent, no cloud. Proof of concept. | [[STORY]], [[Self_AI_Business]] |
 - **Decisions.md** — Auto-logged constraints and decisions (Module 10). Newest first.
 - **UPDATES.md** — Dated project changelog (newest first).
+- **README.md** — Original Contributions section: 5 novel findings (vault-as-memory, Module 10, output-vocabulary rule, runner discovery, conditional-edge principle)
