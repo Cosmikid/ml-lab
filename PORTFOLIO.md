@@ -26,7 +26,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Original Contributions
 
 | Contribution | Type |
-|---|---|
+|--------------|------|
 | "The vault is the only persistent memory; the buffer is ephemeral" | Design principle |
 | Module 10: auto-log decisions, re-embed, survives summarization | Mechanism |
 | "Write the vault for the model output vocabulary" | Design rule |
@@ -159,6 +159,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
 - [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 15
+- [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
 
