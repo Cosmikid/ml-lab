@@ -72,11 +72,11 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Algorithm | First 500 | Final Eval | Wall Time |
 |-----------|-----------|------------|-----------|
 | PPO (custom) | Ep 1100 | 500 x 5 | 2m 30s |
-| A2C (SB3) | - | 500 x 5 | 48 s |
+| A2C (SB3) |  | 500 x 5 | 48 s |
 | A2C (custom) | Ep 1500 | Wobbly | ~3 min |
-| REINFORCE | Ep 1000 | Wobbly | ~4 min |
-| DQN (SB3) | - | ~160 steps | 200k timesteps |
-| Tabular Q | - | Does not scale (10k states) | 5000 episodes |
+| REINFORCE    | Ep 1000 | Wobbly | ~4 min |
+| DQN (SB3) |  | ~160 steps | 200k timesteps |
+| Tabular Q |  | Does not scale (10k states) | 5000 episodes |
 
 ---
 

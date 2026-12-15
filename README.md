@@ -25,4 +25,8 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 
 ---
 
+[**Project Tracker**](stuff2do.md) — every task, every date, every commit.
+
+---
+
 _One box. One agent. No cloud. No subscription. Just code and silicon._
