@@ -1,4 +1,20 @@
 ## 2026-12-14 - Why_This_Matters.md
+## [2026-12-15] ingest | Decisions.md
+- Module 10: Decision logging (detect_decision + auto_log_decision)
+- Decisions.md created (auto-appended on constraint detection)
+- Router live: route() threshold 1, quick/ask branch in /ask
+- call_ollama dict fix (message.content extraction)
+- react_agent.py: all model refs → qwen3.5:4b (ggml = CPU on gfx1035)
+- MAX_STEPS 6→8
+- verify tool: MUST call for scientific notation / vault values
+- gridworld TL;DR: "converged" (4B can't output 1.76e-07)
+- Auto-verify post-processing in app.py
+- Open Book: 5/5 correct (Paris, 2x, prime, Shakespeare, 299792458 m/s)
+- 20-turn test: summary drops decisions → Module 10 fixes it
+- 9B: 39s CPU. 14B: 60s CPU. Parked (ggml no Vulkan on gfx1035)
+- Context window: already 256K (no bump needed)
+- Backlink: → Decisions.md, UPDATES.md
+
 
 - New note: the thesis statement for the project
 - One person, one machine, zero cloud, zero subscription
