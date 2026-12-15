@@ -1,3 +1,4 @@
+from pathlib import Path
 """Z3PO RAG Web UI."""
 
 import os
@@ -87,10 +88,11 @@ def ask(req: Question):
         auto_log_correction(req.query, "(correction logged)")
     pin = detect_pin(req.query)
     if pin:
-        auto_log_pin(pin)   
+        auto_log_pin(pin)
+        return {"answer": f"Pinned: {pin}"}   
 
     # Pinned Facts
-    pin = detect_pin(user_message)
+    pin = detect_pin(req.query)
     if pin:
         auto_log_pin(pin)
     if buf.needs_summary():
@@ -203,7 +205,6 @@ def auto_log_pin(fact: str):
     existing = path.read_text() if path.exists() else "# Pinned Facts\n\n"
     if fact not in existing:
         path.write_text(existing + f"- {fact}\n")
-EOF   
 
 def get_pinned() -> str:
     p = Path("notes/Pinned.md")

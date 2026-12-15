@@ -2,4 +2,4 @@
 
 - Never use cloud APIs
 - Unit system: imperial
-EOF   
+- Remember that my name is Daily
