@@ -8,6 +8,8 @@ _A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
 
 **Full project record (experiments, debugging logs, all numbers): [README_FULL.md](README_FULL.md).**
 
+[**Project Tracker**](stuff2do.md) — every task, every date, every commit.
+
 ---
 
 ## Quick Start
@@ -22,10 +24,6 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 ## Tests
 
 18/18 retrieval, 5/5 open-book, 20-turn memory (pass), 7/7 guard, 5/5 correction
-
----
-
-[**Project Tracker**](stuff2do.md) — every task, every date, every commit.
 
 ---
 

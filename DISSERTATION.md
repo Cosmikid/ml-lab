@@ -14,7 +14,8 @@ A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, 
 
 | Design Constraint | Architectural Response |
 |-------------------|----------------------|
-| AMD Ryzen 7 6800U, Radeon 680M (gfx1035, 16 CUs, no dedicated VRAM) | 4B model (3.1 GB) is the only interactive size. 9B/14B run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 8.5 tok/s). |
+| AMD Ryzen 7 6800U, Radeon 680M (gfx1035, 16 CUs, no dedicated VRAM) | 4B model (3.1 GB) is the only interactive size. 9B/14B
+run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 8.5 tok/s). |
 | 18 GB system RAM (shared with iGPU) | Fits 4B comfortably. 9B (5.6 GB) and 14B (9.7 GB) fit in memory but cannot run fast enough for interactive use. |
 | No cloud, no subscription, no API keys | Every component is local: Ollama, ChromaDB, FastAPI, PyTorch. One box. One process. No external dependency. |
 | 4B model (limited reasoning depth) | The architecture compensates: confidence guard (so the model answers from its own weights when the vault is irrelevant), verify tool (Python checks the model math), decision logging (the vault is the persistent memory, not the context window), router (picks the right path per query). |

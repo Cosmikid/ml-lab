@@ -91,7 +91,7 @@ This led to building the **WebUI** — a local interface where:
 The technical foundation:
 
 ```
-Wiki files → chunk (1500 chars, paragraph-aware) → nomic-embed-text (GPU) → ChromaDB → retrieve.py → Z3PO context
+Wiki files → chunk (800 chars, paragraph-aware) → nomic-embed-text (GPU) → ChromaDB → retrieve.py → Z3PO context
 ```
 
 - **nomic-embed-text** (274 MB) — converts text to 768-dim meaning vectors, near-instant on GPU
@@ -116,11 +116,11 @@ With the infrastructure in place, we went back to first principles. Following Ka
 - It's *wrong* most of the time (short-sighted), but it's the baseline you must understand before you can improve on it
 - Every advanced algorithm (Q-learning, policy gradients, transformers) is a way to fix the greedy agent's short-sightedness
 
-This is where we are now — building up from the ground, one concept at a time, on our own hardware, with our own agent, using our own pipeline.
+This was the seed. From here, the RL curriculum was built and validated (Modules 1-6), then extended into agent architecture (Modules 7-10).
 
 ---
 
-### Future Goals — Reinforcement Learning Curriculum
+### The Reinforcement Learning Curriculum (Completed)
 
 **Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems)**
 
