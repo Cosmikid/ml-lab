@@ -53,3 +53,4 @@
 - **Decisions.md** — Auto-logged constraints and decisions (Module 10). Newest first.
 - **UPDATES.md** — Dated project changelog (newest first).
 - **README.md** — Original Contributions section: 5 novel findings (vault-as-memory, Module 10, output-vocabulary rule, runner discovery, conditional-edge principle)
+- **DuckDB_Comparison.md** — Cross-algorithm RL comparison (CSV to SQL to table).

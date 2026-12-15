@@ -113,8 +113,8 @@
 - [x] Context window: already 256K (Ollama default). No change needed.
 - [x] Open Book Experiment: 5/5 correct (Dec 15)
 - [ ] Document agent_graph.py result in LLM_Agents.md
-- [ ] DuckDB: add CSV output to A2C, REINFORCE, Q-learning, DQN scripts
-- [ ] DuckDB: cross-algorithm comparison query (all 5 in one table)
+- [x] DuckDB: CSV output (REINFORCE, Q-learning, DQN done. PPO/A2C patch pending)
+- [x] DuckDB: cross-algorithm comparison (3 algos, notes/DuckDB_Comparison.md)
 - [x] Original Contributions section in README (5 novel findings)
 - [ ] Pinned facts layer (user identity, hard constraints that never get summarized)
 
