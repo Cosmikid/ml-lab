@@ -12,14 +12,14 @@ A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, 
 
 ## The Constraints
 
-| Constraint | Consequence |
-|-----------|-------------|
-| AMD Ryzen 7 6800U, Radeon 680M (gfx1035, Rembrandt mini PC) | Ollama had no Vulkan support for 2 weeks. CPU-only at 0.7 tok/s. |
-| 18 GB RAM | 4B model fits comfortably. 9B/14B fit and run 100% GPU, but hit iGPU compute ceiling (not interactive). |
-| No cloud, no subscription | Everything local. Ollama + ChromaDB + FastAPI. One box. |
-| 4B model | Cannot self-verify, cannot output scientific notation, cannot call tools reliably. The architecture must compensate. |
+| Design Constraint | Architectural Response |
+|-------------------|----------------------|
+| AMD Ryzen 7 6800U, Radeon 680M (gfx1035, 16 CUs, no dedicated VRAM) | 4B model (3.1 GB) is the only interactive size. 9B/14B run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 8.5 tok/s). |
+| 18 GB system RAM (shared with iGPU) | Fits 4B comfortably. 9B (5.6 GB) and 14B (9.7 GB) fit in memory but cannot run fast enough for interactive use. |
+| No cloud, no subscription, no API keys | Every component is local: Ollama, ChromaDB, FastAPI, PyTorch. One box. One process. No external dependency. |
+| 4B model (limited reasoning depth) | The architecture compensates: confidence guard (so the model answers from its own weights when the vault is irrelevant), verify tool (Python checks the model math), decision logging (the vault is the persistent memory, not the context window), router (picks the right path per query). |
 
-The constraints are not bugs. Every design decision is a consequence of them.
+These are not limitations to apologize for. They are the design parameters. Every module exists because of one of these four constraints.
 
 ---
 
