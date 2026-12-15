@@ -25,8 +25,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Metric | Value |
 |--------|-------|
 | 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
-| 9B (qwen3.5:9b) | ~39s (CPU — 6.5 GB exceeds iGPU GTT allocation) |
-| 14B (qwen3:14b) | ~60s (CPU — 9.3 GB exceeds iGPU GTT allocation) |
+| 9B (qwen3.5:9b) | ~39s (100% GPU, iGPU compute ceiling) |
+| 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
@@ -75,7 +75,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | ChromaDB, not a database | File-based, no server. 77-155 ms queries. |
 | Regex, not LLM classifier | 0 ms vs ~5 s. The LLM is for synthesis, not detection. |
 | ReAct, not fixed graph | 4B does better with free-form loops. |
-| 4B for all paths | 9B/14B = CPU on gfx1035. Not interactive. |
+| 4B for all paths | All 3 models 100% GPU. 9B/14B hit iGPU compute ceiling. |
 | Local, not cloud | Privacy is architecture, not a feature. |
 
 ---
@@ -102,7 +102,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "The vault is the only persistent memory; the buffer is ephemeral" | Design principle |
 | Module 10: auto-log decisions, re-embed, survives summarization | Mechanism |
 | "Write the vault for the model output vocabulary" | Design rule |
-| llamacpp vs ggml = Vulkan vs CPU on gfx1035 | Empirical discovery |
+| iGPU compute ceiling determines model usability (not runner, not memory) | Empirical discovery |
 | "A pipeline + one conditional edge = an agent" | Articulation |
 
 Interview framing: "I identified three failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint."
