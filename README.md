@@ -92,7 +92,7 @@ python reinforce_cartpole.py
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  AMD Ryzen 7 6800U / Radeon 680M (Rembrandt mini PC, Vulkan) / 18 GB RAM       │
+│  AMD Ryzen 7 6800    │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  Ollama (qwen3.5:4b, nomic-embed-text)                      │
@@ -117,7 +117,7 @@ python reinforce_cartpole.py
 │       ├── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
 │       └── /quick (direct Ollama, no RAG, no ReAct, think)   │
 │                                                             │
-│  Notes vault (~/projects/ml-lab/notes/)                  │
+│  Notes vault (~/projects/ml-lab/notes/)                     │
 │       │                                                     │
 │       ├── EpsilonGreedy.md                                  │
 │       ├── Thompson_Sampling.md                              │
@@ -225,7 +225,7 @@ Live test (dog): model searched 2x, recognized chunks were irrelevant, answered 
 |---|---|---|
 | MAX_STEPS (6) | Model runs out of steps before synthesizing specific values (e.g. Bellman delta 1.76e-07) | Raise to 8, or add TL;DR line to top of each note |
 | Gray zone (d=0.44-0.50) | Guard passes irrelevant chunks, model must judge | Layer 2 (system prompt) handles it, costs 1 extra step |
-| ~8.5 tok/s (4B) | 6-step ReAct loop = ~10-15s per query | Parked: 9B/14B = CPU on gfx1035 (ggml runner, no Vulkan) |
+| ~8.5 tok/s (4B) | 6-step ReAct loop = ~10-15s per query | Parked: 9B (llamacpp) = 39s CPU, 14B (ggml) = 60s CPU. Neither Vulkan on gfx1035. |
 | No weight update | Model never learns permanently without vault write | Module 9 (self-correction) + Module 8 (session store) |
 
 ### Why rolling summary and not a sliding window
@@ -1001,11 +1001,22 @@ That's the through-line from Midnight City to today. One box. One agent. No clou
 
 _Documented: 2026-12-07 — independent implementation, external parallel noted for reference._
 
-| Our Work | External Parallel | Note |
-|----------|-------------------|------|
-| Confidence guard (cosine threshold 0.50) | spark-rag-guardrail | Same pattern, different threshold (0.40) |
-| Semantic routing (/quick vs /ask) | semantic-router | Keyword heuristic, no LLM classifier |
-| Decision logging (Module 10) | — | Independent implementation |
+| Our Work | External Work | How it shaped Z3PO |
+|----------|---------------|-------------------|
+| Agent loop | **ReAct** (Yao et al., 2022) | Think→act→observe pattern. Chose free-form over fixed graph. |
+| Graph alternative | **PocketFlow** | Validated, chose ReAct for 4B. Would flip at 14B+. |
+| RL curriculum | **Zachary Huang** (MSR AI Frontiers) | Module structure: bandits → MDP → MC → TD → policy gradients. |
+| Vault pattern | **Karpathy** (wiki/note approach) | Index + log + wikilinks. One source of truth, two consumers. |
+| Confidence guard | **spark-rag-guardrail** | Same pattern (cosine threshold), different calibration (0.50 vs 0.40). |
+| Query routing | **semantic-router** | Keyword/complexity heuristic, no LLM classifier. |
+| PPO + GAE | **Schulman et al.** (2015, 2017) | Clipped surrogate + GAE(0.95). The clip insight → agent design. |
+| Embeddings | **nomic-embed-text** (Nomic AI) | 768-dim, 274 MB, local. Chosen for size/speed on 18 GB. |
+| Model | **Qwen3.5:4B** (Alibaba) | Thinking mode, tool calling, 256K context. Vulkan-confirmed. |
+| Inference | **Ollama** (Vulkan, llamacpp runner) | Local, no cloud. Runner choice = 12× speed difference. |
+| RL baselines | **stable-baselines3** | A2C, DQN, SAC comparisons. Custom vs library. |
+| Analysis | **DuckDB** | Cross-algorithm comparison. CSV → SQL → DataFrame. |
+| Verification | **sympy** | Math claims checked symbolically. Vault facts checked against dict. |
+| Decision logging (Module 10) | — | Independent implementation. No external parallel found. |
 |----------|------------------|------|
 | `index.md` + `list_notes()` | [Fivetran Agents Schema](https://fivetran.com/docs/transformations/context-layer/agents-schema) — `AGENTS.ROOT` | Self-documenting entry point for agent discovery |
 | ChromaDB + nomic-embed-text | Fivetran search indexes | Semantic retrieval over structured context |
