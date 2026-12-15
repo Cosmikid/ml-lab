@@ -38,8 +38,50 @@ class Question(BaseModel):
     query: str
 
 
+def route(query: str) -> str:
+    hard_signals = [
+        len(query.split()) > 12,
+        any(w in query.lower() for w in ['why', 'compare', 'explain', 'derive', 'prove']),
+        any(w in query.lower() for w in ['ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient']),
+    ]
+    return 'ask' if sum(hard_signals) >= 1 else 'quick'
+
+import re as _re
+
+DECISION_PATTERNS = [
+    r'for the (pi|raspberry)',
+    r'(constraint|requirement)[:\s]',
+    r'I (want|decided|decide) to (use|change|set|keep|format)',
+    r'(top-\d|no thinking|think (false|true)|\d+ GB|ext4|FAT32)',
+    r'(keep the name|do not rename|add a comment)',
+    r'(we need|under \d+ seconds|responses under)',
+]
+
+def detect_decision(query: str) -> bool:
+    q = query.lower()
+    return any(_re.search(p, q) for p in DECISION_PATTERNS)
+
+def auto_log_decision(query: str):
+    path = 'notes/Decisions.md'
+    import os
+    if not os.path.exists(path):
+        with open(path, 'w') as f:
+            f.write('# Decisions\n\nAuto-logged constraints. Newest first.\n\n')
+    with open(path, 'a') as f:
+        f.write(f'- {query}\n')
+    try:
+        import sys
+        sys.path.insert(0, 'bandits')
+        from embed import main
+        main()
+    except Exception as e:
+        print(f'[auto_log_decision] re-embed failed: {e}')
+
 @app.post("/ask")
 def ask(req: Question):
+    target = route(req.query)
+    if detect_decision(req.query):
+        auto_log_decision(req.query)
     buf.add_turn("user", req.query)
     if detect_correction(req.query):
         auto_log_correction(req.query, "(correction logged)")

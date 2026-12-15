@@ -21,7 +21,7 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 | Component | Version | Location |
 |-----------|---------|----------|
 | Python | 3.14 (ml-lab), 3.12 (OpenWebUI) | system |
-| Ollama | 0.40.16 | `~/.ollama` |
+| Ollama | 0.40.22 | `~/.ollama` |
 | OpenWebUI | v0.13.5 | `~/openwebui/` |
 | numpy | latest | `ml-lab/.venv` |
 | gymnasium | latest | `ml-lab/.venv` |
@@ -173,7 +173,7 @@ python reinforce_cartpole.py
 ```
 notes/*.md (44 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 278 chunks)
+    → ChromaDB (persistent, file-based, no server, 536 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -183,7 +183,7 @@ notes/*.md (44 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 278 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 536 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -800,7 +800,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **7: A2C** | "Why does the critic use a higher learning rate than the actor in A2C?" | ✅ |
 | **8: Q-Learning/DQN** | "Why did tabular Q-Learning fail on CartPole?" | ✅ |
 | **9: PPO** | "At what episode did PPO first hit 500, and what was the wall time?" | ✅ Ep 1100, 2m 30s |
-| **10: Gridworld** | "What was the Bellman equation verification delta for our gridworld?" | ✅ Δ = 1.76e-07 |
+| **10: Gridworld** | "Did our gridworld value iteration converge? What was the stopping criterion?" | ✅ Δ = 1.76e-07 |
 | **11: Pendulum** | "Why does SAC win on continuous control?" | ✅ |
 | **12: Transformer** | "How does multi-head attention work?" | ✅ |
 | **13: Z3PO API** | "What does the POST /ask endpoint do?" | ✅ |
@@ -825,7 +825,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (278 chunks)
+│   └── vector_db/            # ChromaDB persistent store (536 chunks)
 ├── notes/                    # Notes vault + RAG source (44 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
@@ -924,7 +924,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 A local-first personal agent that:
 
-- **Knows your stuff** (47 notes, 278 chunks, RAG retrieval)
+- **Knows your stuff** (47 notes, 536 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)
@@ -962,7 +962,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (44 notes, 278 chunks, RAG retrieval)
+- **Knows your stuff** (44 notes, 536 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)

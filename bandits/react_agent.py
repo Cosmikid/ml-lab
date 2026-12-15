@@ -21,7 +21,7 @@ VAULT_KEYWORDS = {
 
 def route_model(messages: list, override: str = None) -> str:
     if override in ("4b", "14b"):
-        return "qwen3.5:4b" if override == "4b" else "qwen3:14b"
+        return "qwen3.5:4b" if override == "4b" else "qwen3.5:4b"
     # Extract last user message for routing
     last_user = ""
     for m in reversed(messages):
@@ -31,10 +31,10 @@ def route_model(messages: list, override: str = None) -> str:
     has_vault = any(kw in last_user for kw in VAULT_KEYWORDS)
     word_count = len(last_user.split())
     if has_vault or word_count > 15:
-        return "qwen3:14b"
+        return "qwen3.5:4b"
     return "qwen3.5:4b"
 RAG_URL = "http://localhost:8000/retrieve"
-MAX_STEPS = 6
+MAX_STEPS = 8
 
 from verify import verify
 TOOLS = [
@@ -69,7 +69,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "verify",
-            "description": "Verify a mathematical or factual claim against sympy or vault facts. Call after answering math or vault-specific questions.",
+            "description": "Verify a mathematical or factual claim against sympy or vault facts. You MUST call this tool before giving a final answer that contains any number in scientific notation (e.g. 1.76e-07) or any vault-specific value.",
             "parameters": {
                 "type": "object",
                 "properties": {
