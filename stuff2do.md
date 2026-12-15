@@ -89,7 +89,7 @@
 ### 9. Re-tune for GPU speed
 - [x] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
 - [x] Test 20-turn session (Dec 15): summary drops decisions → fixed with Module 10 (Decisions.md)
-- [ ] Consider longer context window (4096 to 8192) for RAG
+- [x] Context window: already 256K (Ollama default for qwen3.5:4b). No change needed.
 
 
 ## Done (Dec 15)
