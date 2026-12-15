@@ -113,6 +113,8 @@
 - [ ] Consider longer context window (4096 → 8192) for RAG
 - [ ] Open Book Experiment: 5 more questions
 - [ ] Document agent_graph.py result in LLM_Agents.md
+- [ ] DuckDB: add CSV output to A2C, REINFORCE, Q-learning, DQN scripts
+- [ ] DuckDB: cross-algorithm comparison query (all 5 in one table)
 - [ ] Pinned facts layer (user identity, hard constraints that never get summarized)
 
 ## Parking Lot (later)

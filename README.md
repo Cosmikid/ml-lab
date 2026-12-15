@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-13 - Vulkan GPU unlocked (gfx1035), 100% GPU, ~8.5 tok/s. — Thinking mode enabled, Module 8 validated (test_memory.py 3/3)._
+_Last updated: 2026-12-15 — Module 10 (Decision Logging) live. Router active. 4B on Vulkan. 5/5 Open Book. 18/18 test questions._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -758,6 +758,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
 | **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Validated |
 | **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. Wrong answer -> correction -> auto-log -> next retrieval pulls the fix. | ✅ Built |
+| **10** | **Decision Logging** | detect_decision(), auto_log_decision(), Decisions.md | Decisions survive summarization. User states constraint → auto-logged to vault → retrieval finds it. | ✅ Live |
 
 ### Practical Plan
 
@@ -773,6 +774,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
 | #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py` | ✅ Built (test pending) |
 | #9 Self-Correction | detect_correction() + auto_log_correction() in app.py | `app.py` | ✅ Built |
+| #10 Decision Logging | detect_decision() + auto_log_decision() + Decisions.md | `app.py` | ✅ Live |
 
 ### Z3PO ↔ RL Mapping
 
@@ -929,6 +931,7 @@ A local-first personal agent that:
 - **Knows your stuff** (47 notes, 536 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
+- **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
 - **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)
 - **Never leaves your machine** (one box, no cloud, no subscription)
 
@@ -967,6 +970,7 @@ A **local-first personal agent** that:
 - **Knows your stuff** (44 notes, 536 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
+- **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
 - **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)
 - **Never leaves your machine** (one box, no cloud, no subscription)
 

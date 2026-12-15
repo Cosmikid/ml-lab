@@ -51,3 +51,4 @@
 | Sophontic_Geometric_Reasoning.md | Geometry > size. Perturbation eval. 124M matches frontier. | [[LLM_Agents]], [[Self_Correction]] |
 | Why_This_Matters.md | The thesis. One box, one agent, no cloud. Proof of concept. | [[STORY]], [[Self_AI_Business]] |
 - **Decisions.md** — Auto-logged constraints and decisions (Module 10). Newest first.
+- **UPDATES.md** — Dated project changelog (newest first).
