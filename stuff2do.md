@@ -81,10 +81,10 @@
 
 ### 8. Benchmark 14B on Vulkan - DONE (Dec 13)
 - [x] ollama pull qwen3:14b (9.3 GB, Q4_K_M)
-- [x] ~3 tok/s measured (100% GPU, 9.7 GB RAM)
+- [x] 14B benchmark: 60s (CPU, ggml runner, no Vulkan on gfx1035)
 - [x] Hybrid routing viable: /quick 4B + /ask 14b
 - [x] Build router in app.py (keyword/complexity heuristic)
-- [ ] Update README performance table with 14B numbers
+- [x] Update README performance table: 14B = 60s CPU (not 3 tok/s GPU)
 
 ### 9. Re-tune for GPU speed
 - [x] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
@@ -110,8 +110,8 @@
 ### Open (Dec 15+)
 
 - [ ] Update README performance table: 14B = 60s CPU (not 3 tok/s GPU)
-- [ ] Consider longer context window (4096 → 8192) for RAG
-- [ ] Open Book Experiment: 5 more questions
+- [x] Context window: already 256K (Ollama default). No change needed.
+- [x] Open Book Experiment: 5/5 correct (Dec 15)
 - [ ] Document agent_graph.py result in LLM_Agents.md
 - [ ] DuckDB: add CSV output to A2C, REINFORCE, Q-learning, DQN scripts
 - [ ] DuckDB: cross-algorithm comparison query (all 5 in one table)
@@ -124,7 +124,6 @@
 - Reranking: cross-encoder or Z3PO-scored relevance on top-5 chunks
 - Research.py in tools/ (Brave Search to raw/*.md) - parked, not urgent
 - [x] Speed test after Vulkan upgrade (Dec 13): ~8.5 tok/s on 4B
-- Pinned facts layer (user identity, hard constraints that never get summarized)
 - Tweet/LinkedIn tagging @Fivetran (optional outreach)
 - Perturbation eval (FLIP/HOLD/TRANSFER) for Z3PO test questions — wait for 14B to be the default on /ask
 - /quick + /ask auto-router (keyword match to pick endpoint automatically)
