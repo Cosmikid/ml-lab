@@ -160,5 +160,3 @@ Interview framing: "I identified three failure modes not documented anywhere and
 ---
 
 _One box. One agent. No cloud. No subscription. Just code and silicon._
-END   
-EOF
