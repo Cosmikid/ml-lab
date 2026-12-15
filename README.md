@@ -50,7 +50,7 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 sudo systemctl start ollama
 ```
 
-> **Note:** The Radeon 680M (gfx1035) is not yet supported for inference by Ollama's ROCm runtime. These flags are set for future compatibility. Currently running CPU-only (8 threads). See [GPU-Issue.md](notes/GPU-Issue.md).
+> **Note:** The Radeon 680M (gfx1035) runs 100% GPU via Vulkan (Dec 13). ~8.5 tok/s on 4B. See [GPU-Issue.md](notes/GPU-Issue.md).
 
 ### Launch OpenWebUI (Z3PO + RAG)
 
@@ -99,7 +99,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (47 .md files, flat)                 │
+│       │     ├── notes/ (49 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -223,7 +223,7 @@ Live test (dog): model searched 2x, recognized chunks were irrelevant, answered 
 |---|---|---|
 | MAX_STEPS (6) | Model runs out of steps before synthesizing specific values (e.g. Bellman delta 1.76e-07) | Raise to 8, or add TL;DR line to top of each note |
 | Gray zone (d=0.44-0.50) | Guard passes irrelevant chunks, model must judge | Layer 2 (system prompt) handles it, costs 1 extra step |
-| ~8.5 tok/s | 6-step ReAct loop = ~10-15s per query | 14B or larger model for deeper reasoning |
+| ~8.5 tok/s (4B) | 6-step ReAct loop = ~10-15s per query | Parked: 9B/14B = CPU on gfx1035 (ggml runner, no Vulkan) |
 | No weight update | Model never learns permanently without vault write | Module 9 (self-correction) + Module 8 (session store) |
 
 ### Why rolling summary and not a sliding window
@@ -996,6 +996,10 @@ That's the through-line from Midnight City to today. One box. One agent. No clou
 _Documented: 2026-12-07 — independent implementation, external parallel noted for reference._
 
 | Our Work | External Parallel | Note |
+|----------|-------------------|------|
+| Confidence guard (cosine threshold 0.50) | spark-rag-guardrail | Same pattern, different threshold (0.40) |
+| Semantic routing (/quick vs /ask) | semantic-router | Keyword heuristic, no LLM classifier |
+| Decision logging (Module 10) | — | Independent implementation |
 |----------|------------------|------|
 | `index.md` + `list_notes()` | [Fivetran Agents Schema](https://fivetran.com/docs/transformations/context-layer/agents-schema) — `AGENTS.ROOT` | Self-documenting entry point for agent discovery |
 | ChromaDB + nomic-embed-text | Fivetran search indexes | Semantic retrieval over structured context |
