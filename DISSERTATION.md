@@ -15,7 +15,7 @@ A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, 
 | Constraint | Consequence |
 |-----------|-------------|
 | AMD Ryzen 7 6800U, Radeon 680M (gfx1035, Rembrandt mini PC) | Ollama had no Vulkan support for 2 weeks. CPU-only at 0.7 tok/s. |
-| 18 GB RAM | 4B model fits comfortably. 9B/14B fit but run on CPU (ggml runner, no Vulkan). |
+| 18 GB RAM | 4B model fits comfortably. 9B/14B fit and run 100% GPU, but hit iGPU compute ceiling (not interactive). |
 | No cloud, no subscription | Everything local. Ollama + ChromaDB + FastAPI. One box. |
 | 4B model | Cannot self-verify, cannot output scientific notation, cannot call tools reliably. The architecture must compensate. |
 
@@ -81,14 +81,14 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Metric | Value |
 |--------|-------|
 | Notes in vault | 49 |
-| ChromaDB chunks | 323 |
+| ChromaDB chunks | 330 |
 | RL experiment scripts | 21 |
 | Test questions passing | 18/18 |
 | Open Book (general knowledge) | 5/5 correct |
 | 20-turn memory test | Pass (with Module 10) |
 | 4B inference speed | ~8.5 tok/s (Vulkan, 100% GPU) |
-| 9B inference speed | ~39s (CPU, ggml, unusable) |
-| 14B inference speed | ~60s (CPU, ggml, unusable) |
+| 9B inference speed | ~39s (100% GPU, iGPU compute ceiling) |
+| 14B inference speed | ~60s (100% GPU, iGPU compute ceiling) |
 | ChromaDB retrieval | 77–155ms |
 | Total RAG (4B) | ~10s |
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
@@ -124,7 +124,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 
 | Item | Why it's parked |
 |------|----------------|
-| 9B/14B as "ask" model | ggml runner has no Vulkan on gfx1035. Waiting on Ollama. |
+| 9B/14B as "ask" model | iGPU compute ceiling. 4B is the only interactive model. Waiting for discrete GPU or Ollama optimization. |
 | Reranking (cross-encoder) | Nice-to-have. Top-5 retrieval is good enough at 49 notes. |
 | Pinned facts layer | User identity, hard constraints that never get summarized. Needs design. |
 | Perturbation eval (FLIP/HOLD/TRANSFER) | Wait for 14B to be the default on /ask. |
