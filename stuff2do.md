@@ -94,6 +94,8 @@
 
 ## Done (Dec 15)
 
+- [x] Module 10b: Pinned Facts Layer (detect_pin, auto_log_pin, short-circuit, system prompt injection)
+
 - [x] Router live in app.py: route() picks quick vs ask per query (threshold 1)
 - [x] call_ollama dict fix (message.content extraction)
 - [x] react_agent.py: all model refs → qwen3.5:4b (only interactive model on iGPU)
@@ -116,7 +118,7 @@
 - [x] DuckDB: CSV output (REINFORCE, Q-learning, DQN done. PPO/A2C patch pending)
 - [x] DuckDB: cross-algorithm comparison (3 algos, notes/DuckDB_Comparison.md)
 - [x] Original Contributions section in README (5 novel findings)
-- [ ] Pinned facts layer (user identity, hard constraints that never get summarized)
+- [x] Pinned facts layer (user identity, hard constraints that never get summarized)
 
 ## Parking Lot (later)
 

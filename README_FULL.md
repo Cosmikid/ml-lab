@@ -759,6 +759,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Validated |
 | **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. Wrong answer -> correction -> auto-log -> next retrieval pulls the fix. | ✅ Built |
 | **10** | **Decision Logging** | detect_decision(), auto_log_decision(), Decisions.md | Decisions survive summarization. User states constraint → auto-logged to vault → retrieval finds it. | ✅ Live |
+| **10b** | **Pinned Facts** | detect_pin(), auto_log_pin(), Pinned.md | Always-injected constraints. Identity, hard rules. Structurally immune to summarization. | ✅ Live |
 
 ### Practical Plan
 

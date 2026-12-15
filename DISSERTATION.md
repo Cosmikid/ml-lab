@@ -142,3 +142,32 @@ That is not a consolation. That is the hard part being over.
 ---
 
 _One box. One agent. No cloud. No subscription. Just code and silicon._
+
+
+## Module 10b: Pinned Facts (Dec 15)
+
+### Problem
+Module 10 (Decision Logging) solves the problem of decisions being lost to summarization
+by writing them to the vault and relying on retrieval. But some facts are not
+retrieval-dependent — they are permanent constraints on behavior: identity, unit
+preferences, "never do X" rules. These should be present in every prompt, not just
+when retrieval happens to surface them.
+
+### Design
+
+| | Module 10 (Decisions) | Module 10b (Pinned) |
+|---|---|---|
+| Storage | Decisions.md → re-embed → ChromaDB | Pinned.md → read directly |
+| Injection | Retrieved when relevant (RAG) | Always in system prompt |
+| Survival | Survives summarization via retrieval | Structurally immune (never enters buffer) |
+| Cost | 0 (retrieval is on-demand) | ~50–100 tokens per prompt |
+
+### Implementation
+- `detect_pin()` — regex match on: remember that, always, never, my name is, i prefer, i use, constraint:
+- `auto_log_pin()` — appends to notes/Pinned.md (no re-embed needed)
+- Short-circuit: pin statements return `{"answer": "Pinned: ..."}` immediately, no ReAct
+- `react_agent.py` line 136: system prompt f-string reads Pinned.md and prepends it
+
+### Key Insight
+The system prompt is the only part of the context that never gets summarized,
+compressed, or evicted. Pinned facts exploit that structural guarantee.

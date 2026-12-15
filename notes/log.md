@@ -1,3 +1,10 @@
+## Dec 15 — Module 10b: Pinned Facts Layer
+- `detect_pin()` + `auto_log_pin()` in app.py
+- Pinned.md read into system prompt every /ask call (react_agent.py)
+- Short-circuit: pin statements return instantly, no ReAct loop
+- Distinction from Module 10: decisions are retrieved (RAG), pins are always-injected
+- Test: "Remember that my name is Daily" → Pinned.md updated, instant response
+
 ## 2026-12-14 - Why_This_Matters.md
 ## [2026-12-15] ingest | Decisions.md
 - Module 10: Decision logging (detect_decision + auto_log_decision)
