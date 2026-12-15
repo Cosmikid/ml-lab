@@ -9,6 +9,8 @@ A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDN
 
 ## The Story
 
+[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 15.
+
 [From Blockchain to Machine Learning Local Silicon](STORY.md)
 
 ---

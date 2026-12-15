@@ -1,0 +1,143 @@
+# The Z3PO Dissertation
+
+_2026-11-11 → 2026-12-15. One box. One agent. No cloud. Just code and silicon._
+
+---
+
+## The Claim
+
+A single person, on a single laptop, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, and makes decisions. The architecture is done. The model is the only missing piece, and it is a waiting game, not a design problem.
+
+---
+
+## The Constraints
+
+| Constraint | Consequence |
+|-----------|-------------|
+| AMD Ryzen 7 6800U, Radeon 680M (gfx1035) | Ollama had no Vulkan support for 2 weeks. CPU-only at 0.7 tok/s. |
+| 18 GB RAM | 4B model fits comfortably. 9B/14B fit but run on CPU (ggml runner, no Vulkan). |
+| No cloud, no subscription | Everything local. Ollama + ChromaDB + FastAPI. One box. |
+| 4B model | Cannot self-verify, cannot output scientific notation, cannot call tools reliably. The architecture must compensate. |
+
+The constraints are not bugs. Every design decision is a consequence of them.
+
+---
+
+## The Architecture (10 Modules)
+
+| # | Module | What it does | Status |
+|---|--------|-------------|--------|
+| 1 | Multi-Armed Bandits | Epsilon-greedy, UCB1, Thompson Sampling. The explore/exploit trade-off. | ✅ |
+| 2 | MDPs | Bellman equations, value iteration, gridworld. States, transitions, discounting. | ✅ |
+| 3 | Monte Carlo | Model-free, episode-based. Unbiased but high-variance. | ✅ |
+| 4 | TD Learning | Q-learning, SARSA, bootstrapping. Mid-episode updates. | ✅ |
+| 5 | Policy Gradients | REINFORCE, A2C, PPO. The policy is what gets optimized. | ✅ |
+| 6 | PyTorch | Tensors, autograd, training loops. The implementation layer. | ✅ |
+| 7 | LLM Agents | Tool calling, ReAct loop, PocketFlow graph. The agent decides its own steps. | ✅ |
+| 8 | Memory | Rolling summary, ChromaDB session store, cross-session retrieval. | ✅ |
+| 9 | Self-Correction | Detects "no, that's wrong" → logs to Corrections.md → re-embeds. | ✅ |
+| 10 | Decision Logging | Detects constraints → logs to Decisions.md → re-embeds. Decisions survive summarization. | ✅ |
+
+The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
+
+- Bandits → the confidence guard (explore/exploit)
+- MDPs → state transitions (context between turns)
+- Policy gradients → the agent optimizes its own behavior over time
+
+---
+
+## The Key Discoveries
+
+### 1. The Silicon Was There All Along (Dec 13)
+
+Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **8.5 tok/s** (100% GPU). A 12× speedup from a version bump. The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
+
+### 2. The ggml Runner is the Ceiling (Dec 15)
+
+`qwen3:14b` uses the **ggml** runner. `qwen3.5:4b` and `qwen3.5:9b` use the **llamacpp** runner. Vulkan works on llamacpp. It does NOT work on ggml for gfx1035. Result: 14B = 60s (CPU), 9B = 39s (CPU). Both unusable for interactive use. The 4B model is the engine until Ollama fixes ggml Vulkan.
+
+### 3. 4B Cannot Handle Scientific Notation (Dec 15)
+
+The model reads `1.76e-07` from a chunk and outputs `0.00000` or `0.9` (gamma). No amount of prompt engineering fixes this. The fix is to write the vault for the model's output vocabulary: "converged" instead of "1.76e-07". The exact value stays in the README for humans.
+
+### 4. The Rolling Summary Eats Decisions (Dec 10, confirmed Dec 15)
+
+The 20-turn test proved it twice. You plant 5 constraints in turns 5–15. The summary fires at turn 12–15. Compresses them into "user discussed Pi deployment." The specifics are gone. The vault never had them because they were never written to a note.
+
+**The fix (Module 10):** `detect_decision()` + `auto_log_decision()` + `Decisions.md`. When the user states a constraint, it gets written to the vault and re-embedded. Retrieval finds it regardless of what the summary keeps. The memory gap is closed.
+
+### 5. The Router Is the Biggest Perceived Quality Jump (Dec 15)
+
+One function, 5 lines. If the query has a vault-specific word ("bellman", "ppo", "a2c"), it goes to the full ReAct loop. Otherwise, it goes to a direct Ollama call. The model picks its own engine per question. Simple questions are fast. Hard questions get the full treatment.
+
+### 6. The Verify Tool Is the Safety Net (Dec 14)
+
+The model proposes, Python disposes. `verify()` checks math claims against sympy and vault facts against a FACTS dict. 4B won't call it reliably (model-size limitation), so the app auto-verifies any answer containing a number in scientific notation. The architecture compensates for the model's weakness.
+
+---
+
+## The Numbers
+
+| Metric | Value |
+|--------|-------|
+| Notes in vault | 49 |
+| ChromaDB chunks | 323 |
+| RL experiment scripts | 21 |
+| Test questions passing | 18/18 |
+| Open Book (general knowledge) | 5/5 correct |
+| 20-turn memory test | Pass (with Module 10) |
+| 4B inference speed | ~8.5 tok/s (Vulkan, 100% GPU) |
+| 9B inference speed | ~39s (CPU, ggml, unusable) |
+| 14B inference speed | ~60s (CPU, ggml, unusable) |
+| ChromaDB retrieval | 77–155ms |
+| Total RAG (4B) | ~10s |
+| Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
+| Total /quick (4B) | ~8–12s (one call) |
+
+---
+
+## The Through-Line
+
+| Phase | Lesson |
+|-------|--------|
+| Midnight City / Cardano | Privacy is architecture, not a feature |
+| Z3PO spawned (Nov 11, 2026, 1:03 AM) | The agent is alive from the first moment |
+| Cloudflare | Control the transport = control the data |
+| LLM experimentation | Cloud models violate the privacy principle |
+| Ollama + 680M | Local silicon is fast enough (when the software supports it) |
+| Karpathy Wiki | Ground the agent in real knowledge |
+| RAG Pipeline | Memory ≠ context window |
+| Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
+| RL Curriculum (6 modules) | The agent doesn't just know — it learns |
+| A2C debugging (6 attempts) | The critic is a moving target |
+| PPO (clipped surrogate) | The clip is the whole point |
+| GPU issue (gfx1035) | The silicon is there. The software hasn't caught up |
+| ReAct loop validated (Dec 7) | The agent decides its own steps |
+| Module 8 built (Dec 7) | Memory is not the context window |
+| Module 9 built (Dec 7) | An agent that corrects itself gets better |
+| **Vulkan GPU unlocked (Dec 13)** | **0.7 → 8.5 tok/s. The 10× unlock changes everything downstream** |
+| **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
+
+---
+
+## What's Left
+
+| Item | Why it's parked |
+|------|----------------|
+| 9B/14B as "ask" model | ggml runner has no Vulkan on gfx1035. Waiting on Ollama. |
+| Reranking (cross-encoder) | Nice-to-have. Top-5 retrieval is good enough at 49 notes. |
+| Pinned facts layer | User identity, hard constraints that never get summarized. Needs design. |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | Wait for 14B to be the default on /ask. |
+| Research.py (Brave Search → raw/*.md) | Not urgent. |
+
+---
+
+## The Honest Framing
+
+You are not building a general-purpose reasoning engine. You are building a **specialist that knows your work** and gets better every week. The architecture is done. The model is the only missing piece, and it is a waiting game (gfx1035) or a RAM game (14B quantized). Everything else — the vault, the guard, the memory, the correction loop, the decision logger — is already built and already working.
+
+That is not a consolation. That is the hard part being over.
+
+---
+
+_One box. One agent. No cloud. No subscription. Just code and silicon._

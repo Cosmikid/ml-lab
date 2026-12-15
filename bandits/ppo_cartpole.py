@@ -152,6 +152,7 @@ def main():
             buffer_log_probs, buffer_values = [], []
 
     print("\n── Final Eval (5 episodes) ──")
+    results = []
     for i in range(5):
         obs, _ = env.reset(seed=100 + i)
         ep_reward = 0
@@ -167,8 +168,16 @@ def main():
             done = terminated or truncated
         print(f"  Episode {i+1}: {ep_reward:.0f}")
 
+        results.append((i+1, int(ep_reward)))
     env.close()
 
 
 if __name__ == "__main__":
     main()   
+import csv
+with open("ppo_results.csv", "w") as f:
+    w = csv.writer(f)
+    w.writerow(["episode", "reward"])
+    for ep, r in results:
+        w.writerow([ep, r])
+print(f"Saved {len(results)} rows to ppo_results.csv")
