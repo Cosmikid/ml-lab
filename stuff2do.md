@@ -96,9 +96,9 @@
 
 - [x] Router live in app.py: route() picks quick vs ask per query (threshold 1)
 - [x] call_ollama dict fix (message.content extraction)
-- [x] react_agent.py: all model refs → qwen3.5:4b (ggml runner = CPU on gfx1035)
-- [x] 9B benchmark: 39s (too slow, not Vulkan)
-- [x] 14B benchmark: 60s (CPU, unusable)
+- [x] react_agent.py: all model refs → qwen3.5:4b (only interactive model on iGPU)
+- [x] 9B benchmark: 39s (100% GPU, iGPU compute ceiling)
+- [x] 14B benchmark: 60s (100% GPU, iGPU compute ceiling)
 - [x] verify tool description: MUST call for scientific notation
 - [x] gridworld TL;DR: "converged" (4B can't output 1.76e-07)
 - [x] Auto-verify post-processing in app.py

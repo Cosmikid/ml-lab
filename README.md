@@ -295,8 +295,8 @@ See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 | Model | Speed | Use Case |
 |-------|-------|----------|
 | **qwen3.5:4b** | ~8.5 tok/s | **Default for Z3PO** (interactive) |
-| qwen3.5:9b | ~39s (CPU) | llamacpp runner, not Vulkan-accelerated. Parked. |
-| qwen3:14b (4-bit) | ~60s (CPU) | ggml runner = no Vulkan on gfx1035. Parked. |
+| qwen3.5:9b | ~39s (CPU) | 100% GPU. iGPU compute ceiling. Parked. |
+| qwen3:14b (4-bit) | ~60s (CPU) | 100% GPU. iGPU compute ceiling. Parked. |
 
 ---
 

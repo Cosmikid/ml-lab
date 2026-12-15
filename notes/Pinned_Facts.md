@@ -29,5 +29,5 @@ _These facts are NEVER summarized, NEVER dropped, NEVER compressed._
 - 4B cannot output scientific notation (1.76e-07 → "0.00000")
 - 4B cannot call verify() reliably
 - 4B cannot do file operations
-- ggml runner = CPU on gfx1035 (no Vulkan)
-- llamacpp runner = Vulkan on gfx1035 (confirmed for 4B only)
+- All models (4B/9B/14B) run 100% GPU on gfx1035
+- iGPU compute ceiling: 4B = 8.5 tok/s, 9B = 0.2 tok/s, 14B = 0.1 tok/s

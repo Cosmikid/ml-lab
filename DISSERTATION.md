@@ -52,9 +52,9 @@ The RL curriculum is not just study material. It is the **operating manual** for
 
 Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **8.5 tok/s** (100% GPU). A 12× speedup from a version bump. The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
 
-### 2. The ggml Runner is the Ceiling (Dec 15)
+### 2. The iGPU Compute Ceiling is the Real Constraint (Dec 15)
 
-`qwen3:14b` uses the **ggml** runner. `qwen3.5:4b` and `qwen3.5:9b` use the **llamacpp** runner. Vulkan works on llamacpp. It does NOT work on ggml for gfx1035. Result: 14B = 60s (CPU), 9B = 39s (CPU). Both unusable for interactive use. The 4B model is the engine until Ollama fixes ggml Vulkan.
+All three models (4B, 9B, 14B) run **100% GPU** via Vulkan on gfx1035. Confirmed via `ollama ps`. The constraint is not memory, not runner, not Vulkan support. It is the 16-CU iGPU compute ceiling. 4B (3.1 GB) = 8.5 tok/s (interactive). 9B (5.6 GB) = 0.2 tok/s (39s). 14B (9.7 GB) = 0.1 tok/s (60s). The model size, not the software, determines usability.
 
 ### 3. 4B Cannot Handle Scientific Notation (Dec 15)
 
