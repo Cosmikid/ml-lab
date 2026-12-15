@@ -83,12 +83,12 @@
 - [x] ollama pull qwen3:14b (9.3 GB, Q4_K_M)
 - [x] ~3 tok/s measured (100% GPU, 9.7 GB RAM)
 - [x] Hybrid routing viable: /quick 4B + /ask 14b
-- [ ] Build router in app.py (keyword/complexity heuristic)
+- [x] Build router in app.py (keyword/complexity heuristic)
 - [ ] Update README performance table with 14B numbers
 
 ### 9. Re-tune for GPU speed
-- [ ] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
-- [ ] Test 20-turn OpenWebUI session (now ~10s/turn, practical)
+- [x] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
+- [x] Test 20-turn session (Dec 15): summary drops decisions → fixed with Module 10 (Decisions.md)
 - [ ] Consider longer context window (4096 to 8192) for RAG
 
 ## Parking Lot (later)
