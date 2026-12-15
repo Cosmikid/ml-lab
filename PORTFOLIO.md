@@ -76,7 +76,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | A2C (custom) | Ep 1500 | Wobbly | ~3 min |
 | REINFORCE | Ep 1000 | Wobbly | ~4 min |
 | DQN (SB3) | - | ~160 steps | 200k timesteps |
-| Tabular Q | - | Broken | 5000 episodes |
+| Tabular Q | - | Does not scale (10k states) | 5000 episodes |
 
 ---
 
