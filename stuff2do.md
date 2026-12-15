@@ -48,10 +48,10 @@
 - [x] Verify cross-session retrieval pulls correct past session
 
 ### 2. Use memory in real OpenWebUI session
-- [ ] Boot z3po, have a 20+ turn conversation
-- [ ] Observe when summarization triggers
-- [ ] Check quality of summary (does it preserve decisions, file paths, constraints?)
-- [ ] Iterate on summarization prompt if needed
+- [x] Boot z3po, have a 20+ turn conversation
+- [x] Observe when summarization triggers
+- [x] Check quality of summary: decisions NOT preserved → fixed with Module 10
+- [x] Fixed via Module 10 (Decisions.md) instead of prompt tuning
 
 ### 3. Document agent_graph.py result in LLM_Agents.md
 - [ ] Append validation results alongside ReAct results
@@ -66,9 +66,9 @@
 - [ ] Log results in notes/Open_Book_Experiment.md
 
 ### 5. TL;DR lines at top of each note
-- [ ] Add one-line summary with key numbers to top of each .md note
-- [ ] Fixes Bellman delta extraction problem (4B cannot pull specific values from long chunks)
-- [ ] Start with: gridworld_value_iteration.md, ppo_cartpole.md, a2c_cartpole.md
+- [x] Add one-line summary with key numbers to top of each .md note (already present)
+- [x] Fixes Bellman delta extraction problem (4B cannot pull specific values from long chunks)
+- [x] Start with: gridworld_value_iteration.md, ppo_cartpole.md, a2c_cartpole.md
 
 ### 6. Re-check Ollama gfx1035 (weekly) - DONE (Dec 13)
 - [x] Upgraded 0.40.16 to 0.40.22
@@ -90,6 +90,30 @@
 - [x] Raise MAX_STEPS from 6 to 8 (no longer time-constrained)
 - [x] Test 20-turn session (Dec 15): summary drops decisions → fixed with Module 10 (Decisions.md)
 - [ ] Consider longer context window (4096 to 8192) for RAG
+
+
+## Done (Dec 15)
+
+- [x] Router live in app.py: route() picks quick vs ask per query (threshold 1)
+- [x] call_ollama dict fix (message.content extraction)
+- [x] react_agent.py: all model refs → qwen3.5:4b (ggml runner = CPU on gfx1035)
+- [x] 9B benchmark: 39s (too slow, not Vulkan)
+- [x] 14B benchmark: 60s (CPU, unusable)
+- [x] verify tool description: MUST call for scientific notation
+- [x] gridworld TL;DR: "converged" (4B can't output 1.76e-07)
+- [x] Auto-verify post-processing in app.py
+- [x] Module 10: Decision logging (detect_decision + auto_log_decision + Decisions.md)
+- [x] 20-turn test: confirmed summary drops decisions → Module 10 fixes it
+- [x] README: 536 chunks, 0.40.22, Vulkan note, cross-refs, limitations
+- [x] UPDATES.md: Dec 15 entry
+
+### Open (Dec 15+)
+
+- [ ] Update README performance table: 14B = 60s CPU (not 3 tok/s GPU)
+- [ ] Consider longer context window (4096 → 8192) for RAG
+- [ ] Open Book Experiment: 5 more questions
+- [ ] Document agent_graph.py result in LLM_Agents.md
+- [ ] Pinned facts layer (user identity, hard constraints that never get summarized)
 
 ## Parking Lot (later)
 
