@@ -146,9 +146,8 @@ Interview framing: "I identified three failure modes not documented anywhere and
 
 ## Quick Start
 
-    sudo systemctl start ollama
-    source .venv/bin/activate
-    uvicorn app:app --host 0.0.0.0 --port 8000
+    z3po      # Boot: Ollama + FastAPI + health checks, opens browser
+    z3poff    # Shutdown
 
 ---
 
