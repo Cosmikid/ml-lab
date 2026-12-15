@@ -1,6 +1,6 @@
 # Z3PO — Local-First AI Agent
 
-_A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No cloud. 10 modules. The default model is 4B. 9B/14B run on the same GPU but hit the iGPU compute ceiling. The architecture compensates._
+_A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No cloud. 10 modules. The default model is 4B. 9B/14B run on the same GPU but hit the iGPU compute ceiling. The architecture compensates. I identified three failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint._
 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
@@ -17,6 +17,21 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
 | Logs decisions | Regex detect, auto-log to Decisions.md, re-embed |
 | Verifies math | Sympy + FACTS dict. Auto-verifies numeric answers. |
+
+---
+
+
+---
+
+## Original Contributions
+
+| Contribution | Type |
+|---|---|
+| "The vault is the only persistent memory; the buffer is ephemeral" | Design principle |
+| Module 10: auto-log decisions, re-embed, survives summarization | Mechanism |
+| "Write the vault for the model output vocabulary" | Design rule |
+| iGPU compute ceiling determines model usability (not runner, not memory) | Empirical discovery |
+| "A pipeline + one conditional edge = an agent" | Articulation |
 
 ---
 
@@ -93,19 +108,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
 
----
 
-## Original Contributions
-
-| Contribution | Type |
-|---|---|
-| "The vault is the only persistent memory; the buffer is ephemeral" | Design principle |
-| Module 10: auto-log decisions, re-embed, survives summarization | Mechanism |
-| "Write the vault for the model output vocabulary" | Design rule |
-| iGPU compute ceiling determines model usability (not runner, not memory) | Empirical discovery |
-| "A pipeline + one conditional edge = an agent" | Articulation |
-
-Interview framing: "I identified three failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint."
 
 ---
 
