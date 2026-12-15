@@ -201,11 +201,11 @@ def detect_pin(text: str) -> str | None:
     return None
 
 def auto_log_pin(fact: str):
-    path = Path("notes/Pinned.md")
+    path = Path("Pinned.md")
     existing = path.read_text() if path.exists() else "# Pinned Facts\n\n"
     if fact not in existing:
         path.write_text(existing + f"- {fact}\n")
 
 def get_pinned() -> str:
-    p = Path("notes/Pinned.md")
+    p = Path("Pinned.md")
     return p.read_text() if p.exists() else ""

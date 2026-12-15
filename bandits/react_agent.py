@@ -133,7 +133,7 @@ def call_ollama(messages, tools=None, think: bool = True):
 def run_react(task: str):
     messages = [
         {"role": "system", "content": (
-            f"{Path('notes/Pinned.md').read_text() if Path('notes/Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
+            f"{Path('Pinned.md').read_text() if Path('Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
             "Think step by step. Use tools to gather information. "
             "Rules: Call rag_search at most 3 times. "
             "After your 2nd rag_search, you MUST give your final answer. "
