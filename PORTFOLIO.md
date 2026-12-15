@@ -25,8 +25,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Metric | Value |
 |--------|-------|
 | 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
-| 9B (qwen3.5:9b) | ~39s (CPU, llamacpp, no Vulkan) |
-| 14B (qwen3:14b) | ~60s (CPU, ggml, no Vulkan) |
+| 9B (qwen3.5:9b) | ~39s (CPU — 6.5 GB exceeds iGPU GTT allocation) |
+| 14B (qwen3:14b) | ~60s (CPU — 9.3 GB exceeds iGPU GTT allocation) |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
