@@ -225,7 +225,7 @@ Live test (dog): model searched 2x, recognized chunks were irrelevant, answered 
 |---|---|---|
 | MAX_STEPS (6) | Model runs out of steps before synthesizing specific values (e.g. Bellman delta 1.76e-07) | Raise to 8, or add TL;DR line to top of each note |
 | Gray zone (d=0.44-0.50) | Guard passes irrelevant chunks, model must judge | Layer 2 (system prompt) handles it, costs 1 extra step |
-| ~8.5 tok/s (4B) | 6-step ReAct loop = ~10-15s per query | Parked: 9B (llamacpp) = 39s CPU, 14B (ggml) = 60s CPU. Neither Vulkan on gfx1035. |
+| ~8.5 tok/s (4B) | 6-step ReAct loop = ~10-15s per query | Parked: 9B = 39s, 14B = 60s. All 100% GPU. iGPU compute ceiling, not a runner issue. |
 | No weight update | Model never learns permanently without vault write | Module 9 (self-correction) + Module 8 (session store) |
 
 ### Why rolling summary and not a sliding window
