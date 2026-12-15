@@ -85,6 +85,14 @@ def ask(req: Question):
     buf.add_turn("user", req.query)
     if detect_correction(req.query):
         auto_log_correction(req.query, "(correction logged)")
+    pin = detect_pin(req.query)
+    if pin:
+        auto_log_pin(pin)   
+
+    # Pinned Facts
+    pin = detect_pin(user_message)
+    if pin:
+        auto_log_pin(pin)
     if buf.needs_summary():
         buf.summarize(call_ollama)
     answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
@@ -177,3 +185,26 @@ async def retrieve_endpoint(request: Request):
     module = body.get("module")
     results = retrieve(query, n_results=n_results, module=module)
     return results
+
+# ── Pinned Facts Layer ──────────────────────────────────────
+
+PIN_PATTERNS = [
+    r"(?i)\b(remember that|always|never|my name is|i prefer|i use|constraint:)\b"
+]
+
+def detect_pin(text: str) -> str | None:
+    for p in PIN_PATTERNS:
+        if re.search(p, text):
+            return text.strip()
+    return None
+
+def auto_log_pin(fact: str):
+    path = Path("notes/Pinned.md")
+    existing = path.read_text() if path.exists() else "# Pinned Facts\n\n"
+    if fact not in existing:
+        path.write_text(existing + f"- {fact}\n")
+EOF   
+
+def get_pinned() -> str:
+    p = Path("notes/Pinned.md")
+    return p.read_text() if p.exists() else ""
