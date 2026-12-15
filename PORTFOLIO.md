@@ -127,6 +127,7 @@ Interview framing: "I identified three failure modes not documented anywhere and
 | Analysis | DuckDB |
 | Verification | sympy |
 | Decision logging | Independent |
+| Self-documenting entry point (index.md + list_notes) | Fivetran Agents Schema (AGENTS.ROOT) |
 
 ---
 
