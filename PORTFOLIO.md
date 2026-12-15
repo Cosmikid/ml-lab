@@ -157,7 +157,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 ## Full Record
 
-- [README.md](README.md) - every experiment, every debugging log
+- [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
 - [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 15
 
 ---
