@@ -29,6 +29,8 @@ n_actions = 2
 Q = np.zeros((n_states, n_actions))
 epsilon = epsilon_start
 
+results = []
+
 for episode in range(5000):
     state, _ = env.reset()
     done = False
@@ -64,6 +66,7 @@ for episode in range(5000):
             steps += 1
             d = t or tr
         print(f"Episode {episode:5d}: eval={steps:3d}  eps={epsilon:.3f}")
+        results.append((episode, int(steps)))
 
 print("\n--- Test (greedy) ---")
 for i in range(5):
@@ -79,3 +82,11 @@ for i in range(5):
     print(f"Episode {i + 1}: {steps} steps")
 
 print("\nDone!")
+
+import csv
+with open("q_learning_results.csv", "w") as f:
+    w = csv.writer(f)
+    w.writerow(['episode', 'eval_steps'])
+    for ep, r in results:
+        w.writerow([ep, r])
+print(f"Saved {len(results)} rows to q_learning_results.csv")

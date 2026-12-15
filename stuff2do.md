@@ -58,12 +58,12 @@
 - [ ] Note: 4B cannot self-verify. Architecture works, model is the bottleneck.
 
 ### 4. Open Book Experiment - run 5 more questions
-- [ ] Capital of France?
-- [ ] Derivative of x squared?
-- [ ] What is a prime number?
-- [ ] Who wrote Hamlet?
-- [ ] What is the speed of light?
-- [ ] Log results in notes/Open_Book_Experiment.md
+- [x] Capital of France?
+- [x] Derivative of x squared?
+- [x] What is a prime number?
+- [x] Who wrote Hamlet?
+- [x] What is the speed of light?
+- [x] Log results in notes/Open_Book_Experiment.md (5/5 correct, Dec 15)
 
 ### 5. TL;DR lines at top of each note
 - [x] Add one-line summary with key numbers to top of each .md note (already present)

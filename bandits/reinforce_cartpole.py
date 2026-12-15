@@ -21,6 +21,8 @@ optimizer = torch.optim.Adam(policy.parameters(), lr=1e-3)
 gamma = 0.99
 device = torch.device("cpu")
 
+results = []
+
 for episode in range(5000):
     state, _ = env.reset()
     log_probs, rewards = [], []
@@ -58,5 +60,14 @@ for episode in range(5000):
 
     if episode % 100 == 0:
         print(f"Episode {episode}: {sum(rewards):.0f}")
+        results.append((episode, int(sum(rewards))))
 
 print("Done!")
+
+import csv
+with open("reinforce_results.csv", "w") as f:
+    w = csv.writer(f)
+    w.writerow(['episode', 'reward'])
+    for ep, r in results:
+        w.writerow([ep, r])
+print(f"Saved {len(results)} rows to reinforce_results.csv")

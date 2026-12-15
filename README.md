@@ -5,7 +5,7 @@ _Last updated: 2026-12-15 — Module 10 (Decision Logging) live. Router active. 
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
-A sandbox for testing ML pipelines on an AMD Ryzen 7 6800U with Radeon 680M (RDNA 2, 18 GB RAM). Everything runs locally — inference, embeddings, vector search.
+A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, Radeon 680M, RDNA 2, 18 GB RAM). Everything runs locally — inference, embeddings, vector search.
 
 ## The Story
 
@@ -92,7 +92,7 @@ python reinforce_cartpole.py
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  AMD Ryzen 7 6800U / Radeon 680M (Vulkan) / 18 GB RAM       │
+│  AMD Ryzen 7 6800U / Radeon 680M (Rembrandt mini PC, Vulkan) / 18 GB RAM       │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  Ollama (qwen3.5:4b, nomic-embed-text)                      │

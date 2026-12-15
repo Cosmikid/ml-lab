@@ -6,7 +6,7 @@ _2026-11-11 → 2026-12-15. One box. One agent. No cloud. Just code and silicon.
 
 ## The Claim
 
-A single person, on a single laptop, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, and makes decisions. The architecture is done. The model is the only missing piece, and it is a waiting game, not a design problem.
+A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, and makes decisions. The architecture is done. The model is the only missing piece, and it is a waiting game, not a design problem.
 
 ---
 
@@ -14,7 +14,7 @@ A single person, on a single laptop, with no cloud dependencies, can build a **p
 
 | Constraint | Consequence |
 |-----------|-------------|
-| AMD Ryzen 7 6800U, Radeon 680M (gfx1035) | Ollama had no Vulkan support for 2 weeks. CPU-only at 0.7 tok/s. |
+| AMD Ryzen 7 6800U, Radeon 680M (gfx1035, Rembrandt mini PC) | Ollama had no Vulkan support for 2 weeks. CPU-only at 0.7 tok/s. |
 | 18 GB RAM | 4B model fits comfortably. 9B/14B fit but run on CPU (ggml runner, no Vulkan). |
 | No cloud, no subscription | Everything local. Ollama + ChromaDB + FastAPI. One box. |
 | 4B model | Cannot self-verify, cannot output scientific notation, cannot call tools reliably. The architecture must compensate. |
