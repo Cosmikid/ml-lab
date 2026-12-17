@@ -175,17 +175,17 @@ python reinforce_cartpole.py
 ```
 notes/*.md (44 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 565 chunks)
+    → ChromaDB (persistent, file-based, no server, 334 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
-> **Note (Dec 7):** The `/ask` endpoint now routes through the ReAct agent loop (`run_react`) instead of the fixed pipeline. The fixed pipeline still works via `generate.py` directly.
+> **Note (Dec 7):** The `/ask` endpoint uses `route()` to pick: general questions → direct Ollama (~8s), vault questions → ReAct loop (~12-15s). The fixed pipeline still works via `generate.py` directly.
 ```
 
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 565 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 334 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
