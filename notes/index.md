@@ -50,6 +50,9 @@
 | GPU-Issue.md | Vulkan GPU path resolved (Dec 13). 100% GPU confirmed. | [[z3po-api-startup]] |
 | Sophontic_Geometric_Reasoning.md | Geometry > size. Perturbation eval. 124M matches frontier. | [[LLM_Agents]], [[Self_Correction]] |
 | Why_This_Matters.md | The thesis. One box, one agent, no cloud. Proof of concept. | [[STORY]], [[Self_AI_Business]] |
+| 20turn_recall.md | 20-turn memory test results |
+| 20turn_test.md | 20-turn memory test (planted decisions) |
+
 - **Decisions.md** — Auto-logged constraints and decisions (Module 10). Newest first.
 - **UPDATES.md** — Dated project changelog (newest first).
 - **README.md** — Original Contributions section: 5 novel findings (vault-as-memory, Module 10, output-vocabulary rule, runner discovery, conditional-edge principle)
