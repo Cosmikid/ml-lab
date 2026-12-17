@@ -92,7 +92,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Metric | Value |
 |--------|-------|
 | Notes in vault | 53 |
-| ChromaDB chunks | 565 |
+| ChromaDB chunks | 332 |
 | RL experiment scripts | 21 |
 | Test questions passing | 18/18 |
 | Open Book (general knowledge) | 5/5 correct |

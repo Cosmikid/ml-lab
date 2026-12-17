@@ -1,5 +1,8 @@
 ## Dec 16 — Doc Sync + Path Import Fix
-- Synced docs to current state (53 notes, 565 chunks)
+- Synced docs to current state (53 notes, 332 chunks)
+- Clean re-embed: removed 237 stale chunks (569→332)
+- PPO CSV output added + verified (ppo_results.csv)
+- A2C CSV output added + verified (a2c_results.csv, 3000 rows)
 - Fixed Path import in react_agent.py (was indented, NameError on /ask)
 - All 3 endpoints healthy
 

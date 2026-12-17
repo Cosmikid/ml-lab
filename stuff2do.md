@@ -151,3 +151,7 @@
 - [x] Doc sync (dissertation, README, LLM_Agents)
 - [x] Fix Path import in react_agent.py
 - [x] /ask restored, all endpoints healthy
+- [x] Clean re-embed: 569→332 chunks (removed stale data)
+- [x] PPO CSV output (ppo_results.csv) — verified
+- [x] A2C CSV output (a2c_results.csv, 3000 rows) — verified
+- [x] All 5 algorithms now have CSV output for DuckDB
