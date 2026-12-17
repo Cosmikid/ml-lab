@@ -23,7 +23,7 @@ VAULT_KEYWORDS = {
 
 def route_model(messages: list, override: str = None) -> str:
     if override in ("4b", "14b"):
-        return "qwen3.5:14b" if override == "4b" else "qwen3.5:14b"
+        return "qwen3.5:4b" if override == "4b" else "qwen3.5:4b"
     # Extract last user message for routing
     last_user = ""
     for m in reversed(messages):
@@ -33,8 +33,8 @@ def route_model(messages: list, override: str = None) -> str:
     has_vault = any(kw in last_user for kw in VAULT_KEYWORDS)
     word_count = len(last_user.split())
     if has_vault or word_count > 15:
-        return "qwen3.5:14b"
-    return "qwen3.5:14b"
+        return "qwen3.5:4b"
+    return "qwen3.5:4b"
 RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 8
 
