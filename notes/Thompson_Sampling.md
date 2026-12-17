@@ -1,4 +1,4 @@
-> **TL;DR:** Bayesian bandit, best in practice. MAE: 0.0079 (50k steps, 5 arms, seed=42). Beats epsilon-greedy (0.018) and UCB1 (0.037).
+> **TL;DR:** Thompson Sampling empirical result: MAE = 0.0079. This is the Thompson Sampling answer. 50k steps, 5 arms, seed=42. Best of the three bandit algorithms.
 
 # Thompson Sampling
 
