@@ -38,6 +38,7 @@ These are not limitations to apologize for. They are the design parameters. Ever
 | 8 | Memory | Rolling summary, ChromaDB session store, cross-session retrieval. | ✅ |
 | 9 | Self-Correction | Detects "no, that's wrong" → logs to Corrections.md → re-embeds. | ✅ |
 | 10 | Decision Logging | Detects constraints → logs to Decisions.md → re-embeds. Decisions survive summarization. | ✅ |
+| 10b | Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md. Always-injected constraints, structurally immune to summarization. | ✅ |
 
 The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
 
@@ -71,6 +72,15 @@ The 20-turn test proved it twice. You plant 5 constraints in turns 5–15. The s
 
 One function, 5 lines. If the query has a vault-specific word ("bellman", "ppo", "a2c"), it goes to the full ReAct loop. Otherwise, it goes to a direct Ollama call. The model picks its own engine per question. Simple questions are fast. Hard questions get the full treatment.
 
+### 7. The System Prompt Is the Only Permanent Context (Dec 15)
+
+The rolling summary compresses, the context window evicts, the session store
+retrieves on demand. The system prompt is the one part of the context that is
+never summarized, compressed, or evicted. Pinned facts (Module 10b) exploit
+that structural guarantee: identity, unit preferences, "never do X" rules live
+in the system prompt, not in retrieval. They are present on every turn at a
+fixed cost of ~50–100 tokens. No retrieval needed. No summarization risk.
+
 ### 6. The Verify Tool Is the Safety Net (Dec 14)
 
 The model proposes, Python disposes. `verify()` checks math claims against sympy and vault facts against a FACTS dict. 4B won't call it reliably (model-size limitation), so the app auto-verifies any answer containing a number in scientific notation. The architecture compensates for the model's weakness.
@@ -82,7 +92,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Metric | Value |
 |--------|-------|
 | Notes in vault | 49 |
-| ChromaDB chunks | 330 |
+| ChromaDB chunks | 536 |
 | RL experiment scripts | 21 |
 | Test questions passing | 18/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -118,6 +128,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Module 9 built (Dec 7) | An agent that corrects itself gets better |
 | **Vulkan GPU unlocked (Dec 13)** | **0.7 → 8.5 tok/s. The 10× unlock changes everything downstream** |
 | **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
+| **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
 
 ---
 
@@ -127,7 +138,6 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 |------|----------------|
 | 9B/14B as "ask" model | iGPU compute ceiling. 4B is the only interactive model. Waiting for discrete GPU or Ollama optimization. |
 | Reranking (cross-encoder) | Nice-to-have. Top-5 retrieval is good enough at 49 notes. |
-| Pinned facts layer | User identity, hard constraints that never get summarized. Needs design. |
 | Perturbation eval (FLIP/HOLD/TRANSFER) | Wait for 14B to be the default on /ask. |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 

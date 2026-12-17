@@ -111,10 +111,10 @@
 
 ### Open (Dec 15+)
 
-- [ ] Update README performance table: 14B = 60s CPU (not 3 tok/s GPU)
+- [x] Update README performance table: 14B = 60s CPU (not 3 tok/s GPU) — DONE Dec 16
 - [x] Context window: already 256K (Ollama default). No change needed.
 - [x] Open Book Experiment: 5/5 correct (Dec 15)
-- [ ] Document agent_graph.py result in LLM_Agents.md
+- [x] Document agent_graph.py result in LLM_Agents.md — DONE Dec 16
 - [x] DuckDB: CSV output (REINFORCE, Q-learning, DQN done. PPO/A2C patch pending)
 - [x] DuckDB: cross-algorithm comparison (3 algos, notes/DuckDB_Comparison.md)
 - [x] Original Contributions section in README (5 novel findings)

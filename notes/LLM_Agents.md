@@ -110,3 +110,22 @@ EOF
 **Lesson:** The graph is the spine. The model is the brain. A 4B brain can follow a 6-node graph but cannot audit its own work. The Verify Tool (Module 7.4, Dec 14) externalizes that audit step — Python checks, not the model.
 
 **Links:** [[react_agent]], [[verify]], [[z3po-api]]
+
+## Validation (Dec 7)
+
+### ReAct (react_agent.py)
+- 4B, 5 steps, ~84s (CPU) → ~15s (GPU)
+- Correct answer on test question #15
+- Model fumbles tool calls ~30% of the time (model-size limitation)
+
+### PocketFlow (agent_graph.py)
+- 4B, graph with 4 nodes + 1 conditional edge (verify → retry)
+- Architecture works correctly (edges fire, store persists)
+- **4B cannot self-verify.** The conditional edge fires but the model's
+  "verification" is a restatement, not a check. Same ceiling as ReAct.
+- **Conclusion:** Architecture is sound. Model is the bottleneck.
+  Would flip to PocketFlow at 14B+ where self-verification is reliable.
+
+### Design Decision
+Chose ReAct for 4B (simpler, fewer failure modes). PocketFlow validated
+as the path forward when the model supports multi-step self-checking.
