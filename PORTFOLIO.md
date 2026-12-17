@@ -10,7 +10,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 49 notes, 323 chunks, nomic-embed-text |
+| Knows your work | RAG over 55 notes, 335 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 4 tools (rag_search, read_file, verify, list_notes) |
 | Routes queries | Keyword heuristic: fast path or full agent loop |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -32,6 +32,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "Write the vault for the model output vocabulary" | Design rule |
 | iGPU compute ceiling determines model usability (not runner, not memory) | Empirical discovery |
 | "A pipeline + one conditional edge = an agent" | Articulation |
+| 9B = 10/18, same as 4B, 2.3x slower. Model size is not the fix. | Empirical discovery |
 
 ---
 
@@ -42,6 +43,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
 | 9B (qwen3.5:9b) | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
+| 9B quality vs 4B | 10/18 vs 10-13/18. Model size is not the fix. |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
@@ -64,6 +66,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 8 | Memory (rolling summary, session store) | Done |
 | 9 | Self-Correction (detect, log, re-embed) | Done |
 | 10 | Decision Logging (detect, log, re-embed) | Live |
+| 10b | Pinned Facts (always-injected, immune to summarization) | Live |
 
 ---
 
@@ -99,7 +102,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Test | Result |
 |------|--------|
-| Vault retrieval (18 questions) | 18/18 |
+| Vault retrieval (18 questions, quality test) | 10-13/18 (4B), 10/18 (9B) |
 | Open Book (5 questions) | 5/5 |
 | 20-turn memory (with Module 10) | Pass |
 | 20-turn memory (without Module 10) | Fail |
@@ -142,7 +145,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 - Local LLM inference (Ollama, Vulkan, model selection, benchmarking)
 - Memory systems (rolling summary, session store, cross-session retrieval)
 - System design under hardware constraints
-- Testing (integration, unit, regression, 20-turn memory test)
+- Testing (integration, unit, regression, 20-turn memory test, quality gate with specific value checks)
 - DuckDB for experiment analysis
 - Documentation (dissertation, design logic, changelog)
 
@@ -158,7 +161,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Full Record
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
-- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 15
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 17
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
