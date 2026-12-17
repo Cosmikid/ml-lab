@@ -163,3 +163,11 @@
 - [x] Thompson_Sampling.md TL;DR added
 - [x] ChromaDB rebuilt (334 chunks)
 - [x] Known limitation documented: 4B can't extract values from table chunks
+
+## Job Prep (Dec 17+)
+
+- [ ] Write blog post: 'I Built a Local AI Agent on a $300 Mini PC'
+- [ ] Add Dockerfile + GitHub Actions CI
+- [ ] Update PORTFOLIO.md with 14B benchmark result
+- [ ] Apply to 10 remote AI/ML roles (Wellfound, HN Who's Hiring, Remote OK)
+- [ ] 14B benchmark result → add to DISSERTATION.md Key Discoveries
