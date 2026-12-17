@@ -1,3 +1,14 @@
+## Dec 17 — Router, Ontology, 9B Benchmark
+
+- Router active in /ask (general→quick, vault→ReAct)
+- Module map: modules 1-10 in system prompt
+- Ontology: LLM_Agents=7, Memory=8, Self_Correction=9, Decisions=10, z3po-api=7
+- Thompson TL;DR rewording: 4B now extracts 0.0079 (was guessing)
+- ChromaDB rebuilt: 335 chunks, modules 0-10
+- test_quality.py: checks specific values in answers (not just non-empty)
+- 9B benchmark: 10/18 (same as 4B), 2.3x slower. Model size is not the fix.
+- 4B quality: 10-13/18 (variance). Bottleneck: retrieval ranking + table parsing.
+
 ## Dec 17 — Router + Module Map + TL;DR
 
 - Router now active in /ask (general→quick 7.5s, vault→ReAct 12-15s)

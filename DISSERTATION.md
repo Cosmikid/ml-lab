@@ -72,6 +72,10 @@ The 20-turn test proved it twice. You plant 5 constraints in turns 5–15. The s
 
 One function, 5 lines. If the query has a vault-specific word ("bellman", "ppo", "a2c"), it goes to the full ReAct loop. Otherwise, it goes to a direct Ollama call. The model picks its own engine per question. Simple questions are fast. Hard questions get the full treatment.
 
+### 8. Model Size Is Not the Fix (Dec 17)
+
+9B (5.6 GB, 100% GPU) scored 10/18 on the quality test — identical to 4B's low end, at 2.3x the latency. The model that doesn't search (Q7, Q8) still doesn't search at 9B. The model that misreads tables (Q1) still misreads them. The bottleneck is retrieval ranking and table parsing, not parameter count.
+
 ### 7. The System Prompt Is the Only Permanent Context (Dec 15)
 
 The rolling summary compresses, the context window evicts, the session store
@@ -91,7 +95,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 53 |
+| Notes in vault | 55 |
 | ChromaDB chunks | 332 |
 | RL experiment scripts | 21 |
 | Test questions passing | 18/18 |
