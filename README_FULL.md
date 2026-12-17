@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-15 — Module 10 (Decision Logging) live. Router active. 4B on Vulkan. 5/5 Open Book. 18/18 test questions._
+_Last updated: 2026-12-17 — Module 10 (Decision Logging) live. Router active. 4B on Vulkan. 5/5 Open Book. 18/18 test questions._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -9,7 +9,7 @@ A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, R
 
 ## The Story
 
-[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 15.
+[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 17.
 
 [From Blockchain to Machine Learning Local Silicon](STORY.md)
 
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (49 .md files, flat)                 │
+│       │     ├── notes/ (53 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -173,7 +173,7 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (44 files, flat)
+notes/*.md (53 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
     → ChromaDB (persistent, file-based, no server, 334 chunks)
     → retrieve.py (top-5 most relevant chunks)
@@ -195,7 +195,7 @@ Why the system is shaped the way it is. The reasoning behind each architectural 
 
 ### Why RAG and not fine-tuning
 
-The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 44 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 53 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
 
 ### Why a confidence guard
 
@@ -203,7 +203,7 @@ Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant M
 
 The fix: if top-5 chunk similarity is below threshold (0.50), skip context injection (Layer 1). Gray zone (0.44–0.50): pass chunks, system prompt tells model to ignore irrelevant ones (Layer 2). The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
 
-Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 44-note vault on 0.7 tok/s CPU.
+Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 53-note vault on 8.5 tok/s GPU.
 
 ### Guard Test Results (Dec 7)
 
@@ -267,7 +267,7 @@ Rationale: the vault is both Z3PO's knowledge base (RAG) and a human-readable cu
 
 ## Performance
 
-Measured on AMD Ryzen 7 6800U, 8 threads, CPU-only (GPU not supported by Ollama).
+Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 
 | Metric | Value | Notes |
 |--------|-------|-------|
@@ -773,7 +773,7 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 | #6 PyTorch | Neural network policy, Actor-Critic, PPO | `a2c_sb3.py`, `dqn_cartpole.py`, `pendulum_a2c.py`, `pendulum_sac.py` | ✅ Done |
 
 | #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
-| #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py` | ✅ Built (test pending) |
+| #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py` | ✅ Validated |
 | #9 Self-Correction | detect_correction() + auto_log_correction() in app.py | `app.py` | ✅ Built |
 | #10 Decision Logging | detect_decision() + auto_log_decision() + Decisions.md | `app.py` | ✅ Live |
 
@@ -815,7 +815,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **17: Memory** | "What triggers summarization in Module 8?" | ✅ |
 | **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | ✅ |
 
-**18/18 passing as of 2026-12-07. 3 more designed (Module 9, pending build).**
+**18/18 passing as of 2026-12-17.**
 
 ---
 
@@ -845,7 +845,7 @@ _What's novel vs. what's implemented from published work._
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (565 chunks)
+│   └── vector_db/            # ChromaDB persistent store (334 chunks)
 ├── notes/                    # Notes vault + RAG source (44 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
@@ -944,7 +944,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (47 notes, 565 chunks, RAG retrieval)
+- **Knows your stuff** (53 notes, 334 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -966,13 +966,13 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 | Model | 4B, ~8.5 tok/s (Vulkan) | Frontier, ~100+ tok/s | **~90% of the gap** (speed closed, reasoning remains) |
 | Reasoning depth | Hedges, loses thread past ~6 steps | Holds complex multi-step chains | Model size |
 | Tool use | ReAct + 3 tools (works, but model fumbles) | Native, reliable, multi-tool | Model size |
-| Speed | ~80s per answer | ~2s | Model size + GPU |
+| Speed | ~10-15s per answer | ~2s | Model size + GPU |
 | Architecture | Vault, guard, memory, correction, ReAct | Same patterns | **Already built** |
 
 **Three paths forward:**
 
 1. **Bigger model, same box.** 18 GB RAM fits Qwen3.5:14B (4-bit, ~9 GB). Architecture doesn't change — just swap the model name.
-2. **Hybrid routing.** `/quick` for simple (4B, ~8.5 tok/s), `/ask` for hard (14B, ~60s but smarter). Already have both endpoints — need the router.
+2. **Hybrid routing.** `/quick` for simple (4B, ~8.5 tok/s), `/ask` for hard (14B, ~60s but smarter). Router is live (Dec 17). General → /quick (~8s), vault → ReAct (~12-15s).
 3. **Wait for Ollama 14B Vulkan tuning.** Current llamacpp runner may not be fully optimized for 14B on iGPU yet.
 
 **The honest framing:** You're not building a general-purpose reasoning engine with no memory of you. You're building a specialist that *knows your work* and gets better every week. The architecture is done. The model is the only missing piece, and it's a waiting game (gfx1035) or a RAM game (14B quantized). Everything else — the vault, the guard, the memory, the correction loop — is already built and already working.
@@ -983,7 +983,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (44 notes, 565 chunks, RAG retrieval)
+- **Knows your stuff** (53 notes, 334 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
