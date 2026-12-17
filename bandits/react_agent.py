@@ -2,8 +2,10 @@
 """
 Experiment 7.2: ReAct Loop (Reasoning + Acting)
 Thought → Action → Observation → Thought → ... → Final Answer
+from pathlib import Path
 """
 
+from pathlib import Path
 import json
 import time
 import urllib.request
@@ -104,7 +106,6 @@ def rag_search(query: str, module: int = None) -> str:
 
 
 def list_notes() -> str:
-    from pathlib import Path
     index = Path(__file__).parent.parent / "notes" / "index.md"
     return index.read_text()
     return "\n".join(files)

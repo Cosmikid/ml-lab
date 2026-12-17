@@ -1,3 +1,13 @@
+## Dec 16 — Doc Sync + Path Import Fix
+- Synced docs to current state (53 notes, 565 chunks)
+- Fixed Path import in react_agent.py (was indented, NameError on /ask)
+- All 3 endpoints healthy
+
+## Dec 16 — Doc Sync + Path Import Fix
+- Synced docs to current state (53 notes, 565 chunks)
+- Fixed Path import in react_agent.py (was indented, NameError on /ask)
+- All 3 endpoints healthy
+
 ## Dec 15 — Module 10b: Pinned Facts Layer
 - `detect_pin()` + `auto_log_pin()` in app.py
 - Pinned.md read into system prompt every /ask call (react_agent.py)
@@ -268,3 +278,10 @@ EOF
 - 2026-12-07: LLM_Agents.md — ReAct loop validated, 4B ceiling documented
 - 2026-12-07: OpenWebUI /ask now uses ReAct loop (run_react). First UI test: PPO vs A2C — correct headline, 3 supporting-detail hallucinations. 4B ceiling on RL nuance confirmed.
 - 2026-12-07: Test question #15 (ReAct vs PocketFlow) passing. Fixed forced-answer on last step (tools=None at MAX_STEPS). UI rendering fix (HTML escape).
+
+## Dec 16 — Doc Sync + Path Import Fix
+
+- Synced DISSERTATION.md, README.md, LLM_Agents.md to current state (536→565 chunks, 49→53 notes, Module 10b added)
+- Fixed `NameError: Path not defined` in `bandits/react_agent.py` (indented import → module-level)
+- `/ask` endpoint restored. All 3 endpoints healthy (quick/ask-vault/ask-general)
+- 2 orphan notes identified: 20turn_recall.md, 20turn_test.md (added to index)

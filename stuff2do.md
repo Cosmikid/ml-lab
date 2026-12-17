@@ -138,3 +138,16 @@
 - [x] 4B does NOT call verify (model-size limitation)
 - [x] Unit tests: 4/5 pass (France intentionally unverified)
 - Goal: Z3PO proposes, Python disposes. Self-verifying local agent. LIVE.
+
+## Done (Dec 16)
+
+- [x] Doc sync: DISSERTATION.md, README.md, LLM_Agents.md, stuff2do.md
+- [x] Fix Path import in react_agent.py (module-level, was indented at line 107)
+- [x] /ask endpoint restored, all 3 endpoints healthy
+- [x] 2 orphan notes added to index.md (20turn_recall, 20turn_test)
+
+## Done (Dec 16)
+
+- [x] Doc sync (dissertation, README, LLM_Agents)
+- [x] Fix Path import in react_agent.py
+- [x] /ask restored, all endpoints healthy
