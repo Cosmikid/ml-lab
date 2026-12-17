@@ -219,7 +219,7 @@ Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB 
 
 Live test (dog): model searched 2x, recognized chunks were irrelevant, answered from own weights correctly. 3 steps, ~49s.
 
-### Known Limitations (4B, CPU)
+### Known Limitations (4B, Vulkan)
 
 | Issue | What happens | Fix |
 |---|---|---|
@@ -230,7 +230,7 @@ Live test (dog): model searched 2x, recognized chunks were irrelevant, answered 
 
 ### Why rolling summary and not a sliding window
 
-A sliding window drops old turns entirely. A rolling summary compresses them. At 0.7 tok/s, re-reading 20 turns costs ~30s. A 300-token summary costs 0s (already in context). Preserves decisions, constraints, file paths. Drops greetings and failed tool noise.
+A sliding window drops old turns entirely. A rolling summary compresses them. At 8.5 tok/s, re-reading 20 turns costs ~5s. A 300-token summary costs 0s (already in context). Preserves decisions, constraints, file paths. Drops greetings and failed tool noise.
 
 ### Why ChromaDB and not a database
 
@@ -250,7 +250,7 @@ Next step (Layer 2): external verification tool. The model proposes, Python disp
 
 ### Why local and not cloud
 
-Privacy is architecture, not a feature. One box, one agent, no subscription. The 0.7 tok/s ceiling is a constraint, not a bug. Every design decision is a consequence of that constraint.
+Privacy is architecture, not a feature. One box, one agent, no subscription. The 8.5 tok/s ceiling is a constraint, not a bug. Every design decision is a consequence of that constraint.
 
 ### Notes Vault
 
@@ -846,7 +846,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (334 chunks)
-├── notes/                    # Notes vault + RAG source (44 .md files)
+├── notes/                    # Notes vault + RAG source (53 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
