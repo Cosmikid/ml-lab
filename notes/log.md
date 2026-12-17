@@ -1,3 +1,12 @@
+## Dec 17 — Router + Module Map + TL;DR
+
+- Router now active in /ask (general→quick 7.5s, vault→ReAct 12-15s)
+- System prompt: module map added (bandits=1, MDP=2, MC=3, TD=4, PG=5, PyTorch=6)
+- Thompson_Sampling.md: TL;DR line added (MAE: 0.0079)
+- ChromaDB rebuilt (334 chunks, clean)
+- Known limitation confirmed: 4B cannot extract specific values from table chunks (retrieval correct, model is bottleneck)
+- France: 7.5s (was 14s). Thompson: retrieval perfect, model still guesses value.
+
 ## Dec 16 — Doc Sync + Path Import Fix
 - Synced docs to current state (53 notes, 332 chunks)
 - Clean re-embed: removed 237 stale chunks (569→332)

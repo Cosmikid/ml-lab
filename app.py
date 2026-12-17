@@ -43,7 +43,7 @@ def route(query: str) -> str:
     hard_signals = [
         len(query.split()) > 12,
         any(w in query.lower() for w in ['why', 'compare', 'explain', 'derive', 'prove']),
-        any(w in query.lower() for w in ['ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient']),
+        any(w in query.lower() for w in ['ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient', 'thompson', 'sampling', 'mae', 'epsilon', 'ucb', 'cartpole', 'pendulum', 'dqn', 'sac', 'q-learning', 'monte carlo', 'value iteration', 'gridworld', 'z3po', 'module', 'vault', 'chunk', 'retrieval', 'chromadb', 'reinforce', 'reward', 'episode']),
     ]
     return 'ask' if sum(hard_signals) >= 1 else 'quick'
 
@@ -97,7 +97,12 @@ def ask(req: Question):
         auto_log_pin(pin)
     if buf.needs_summary():
         buf.summarize(call_ollama)
-    answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
+    r = route(req.query)
+    if r == 'quick':
+        resp = call_ollama([{"role": "user", "content": req.query}], think=False)
+        answer = resp["message"]["content"]
+    else:
+        answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
     buf.add_turn("assistant", answer)
     return {"answer": answer}
 

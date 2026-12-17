@@ -155,3 +155,11 @@
 - [x] PPO CSV output (ppo_results.csv) — verified
 - [x] A2C CSV output (a2c_results.csv, 3000 rows) — verified
 - [x] All 5 algorithms now have CSV output for DuckDB
+
+## Done (Dec 17)
+
+- [x] Router active in /ask (general→quick, vault→ReAct)
+- [x] Module map in system prompt (4B topic→module lookup)
+- [x] Thompson_Sampling.md TL;DR added
+- [x] ChromaDB rebuilt (334 chunks)
+- [x] Known limitation documented: 4B can't extract values from table chunks

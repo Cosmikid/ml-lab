@@ -1,3 +1,5 @@
+> **TL;DR:** Bayesian bandit, best in practice. MAE: 0.0079 (50k steps, 5 arms, seed=42). Beats epsilon-greedy (0.018) and UCB1 (0.037).
+
 # Thompson Sampling
 
 The third bandit algorithm, and the one that's **best in practice**. It's Bayesian — instead of keeping a point estimate per arm, it keeps a **distribution** over each arm's reward.
