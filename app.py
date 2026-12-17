@@ -43,7 +43,7 @@ def route(query: str) -> str:
     hard_signals = [
         len(query.split()) > 12,
         any(w in query.lower() for w in ['why', 'compare', 'explain', 'derive', 'prove']),
-        any(w in query.lower() for w in ['ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient', 'thompson', 'sampling', 'mae', 'epsilon', 'ucb', 'cartpole', 'pendulum', 'dqn', 'sac', 'q-learning', 'monte carlo', 'value iteration', 'gridworld', 'z3po', 'module', 'vault', 'chunk', 'retrieval', 'chromadb', 'reinforce', 'reward', 'episode']),
+        any(w in query.lower() for w in ['ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient', 'thompson', 'sampling', 'mae', 'epsilon', 'ucb', 'cartpole', 'pendulum', 'dqn', 'sac', 'q-learning', 'monte carlo', 'value iteration', 'gridworld', 'z3po', 'module', 'vault', 'endpoint', 'api', 'z3po-api', 'chunk', 'retrieval', 'chromadb', 'reinforce', 'reward', 'episode']),
     ]
     return 'ask' if sum(hard_signals) >= 1 else 'quick'
 

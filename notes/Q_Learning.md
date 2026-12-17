@@ -1,3 +1,5 @@
+> **TL;DR:** Tabular Q on CartPole: n_bins=10, 10,000 states, BROKEN (most unvisited). DQN (SB3): 157-175 steps at 200k. A2C wins.
+
 # Module 4 Practical: Q-Learning & DQN on CartPole
 
 ## Tabular Q-Learning

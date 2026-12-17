@@ -1,3 +1,5 @@
+> **TL;DR:** Two-buffer rolling summary. Summarization triggers at 20 turns. ChromaDB sessions: write on end, retrieve top-3 at start.
+
 # Memory & Context Management
 
 ## Problem
@@ -27,7 +29,7 @@ Pass existing summary + new turns. Never summarize a summary alone.
 
 ## Cross-Session Memory (Phase 2)
 
-- ChromaDB sessions collection: write summary on session end, retrieve top-3 at start
+- ChromaDB sessions collection: write summary on session end after 20 turns, retrieve top-3 at start
 - notes/ vault: durable lessons via learn.sh (already wired)
 
 ## Cost Model (4B, CPU)

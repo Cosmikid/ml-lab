@@ -136,7 +136,7 @@ def run_react(task: str):
         {"role": "system", "content": (
             f"{Path('Pinned.md').read_text() if Path('Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
             "If you already know the answer, output it immediately. Do NOT search. "
-            "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6. "
+            "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6, LLM_Agents/ReAct/PocketFlow=7, Memory/summary/session=8, Self_Correction=9, Decisions=10. "
             "After your 2nd rag_search, you MUST give your final answer. "
             "Do NOT call any tool after your 2nd or 3rd rag_search. "
             "Your final answer must be a direct response with no tool call."

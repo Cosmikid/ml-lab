@@ -312,9 +312,9 @@
     "Q_Learning.md": 4,
     "Pendulum.md": 6,
     "TransformerAttention.md": 6,
-    "z3po-api.md": 0,
-    "z3po-api-startup.md": 0,
-    "z3po-api-session.md": 0,
+    "z3po-api.md": 7,
+    "z3po-api-startup.md": 7,
+    "z3po-api-session.md": 7,
     "GPU-Issue.md": 0,
     "index.md": 0,
     "log.md": 0,
@@ -339,6 +339,10 @@
     "Pyth.md": 0,
     "Robotics.md": 6,
     "Rust.md": 0,
-    "SingularityNET.md": 0
+    "SingularityNET.md": 0,
+    "LLM_Agents.md": 7,
+    "Memory_Management.md": 8,
+    "Self_Correction.md": 9,
+    "Decisions.md": 10
   }
 }

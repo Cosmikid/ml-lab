@@ -1,3 +1,5 @@
+> **TL;DR:** POST /ask takes {"query": "..."}, runs the ReAct agent loop (rag_search, list_notes, verify), returns {"answer": "..."}. GET /quick is direct Ollama, no RAG.
+
 ```
 \#\# Invoking the Z3PO RAG FastAPI App  
   
