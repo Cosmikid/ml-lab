@@ -170,6 +170,14 @@ def main():
 
         results.append((i+1, int(ep_reward)))
     env.close()
+import csv
+with open("ppo_results.csv", "w") as f:
+    w = csv.writer(f)
+    w.writerow(['episode', 'reward'])
+    for ep, r in results:
+        w.writerow([ep, r])
+print(f"Saved {len(results)} rows to ppo_results.csv")
+
 
 
 if __name__ == "__main__":

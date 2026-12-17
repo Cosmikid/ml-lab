@@ -35,6 +35,7 @@ def train(
     model = ActorCritic(4, 2).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
 
+    results = []
     for ep in range(episodes):
         state, _ = env.reset()
         done = False
@@ -82,6 +83,7 @@ def train(
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5)
         optimizer.step()
+        results.append((ep+1, int(sum(rewards))))
 
         if ep % print_every == 0:
             print(
@@ -90,6 +92,13 @@ def train(
                 f"value_loss={value_loss.item():.4f}"
             )
 
+    import csv
+    with open("a2c_results.csv", "w") as f:
+        w = csv.writer(f)
+        w.writerow(['episode', 'reward'])
+        for ep, r in results:
+            w.writerow([ep, r])
+    print(f"Saved {len(results)} rows to a2c_results.csv")
     print("Done!")
 
 
