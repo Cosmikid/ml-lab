@@ -4,18 +4,12 @@ The paper: **Auer, Cesa-Bianchi & Fischer (2002)**, *"Finite-time Analysis of th
 
 **Why it's the natural next step:**
 
-Epsilon-Greedy: Exploration strategy
-UCB1: Random (unguided)
-col2: Optimistic (directed toward high uncertainty)
-Epsilon-Greedy: Hyperparameter
-UCB1: Yes (ε)
-col2: No
-Epsilon-Greedy: Regret bound
-UCB1: O(εT) — linear
-col2: O(log T) — logarithmic (optimal)
-Epsilon-Greedy: Key insight
-UCB1: "Sometimes try random"
-col2: "Try the arm you're *most unsure* about"
+| | Epsilon-Greedy | UCB1 |
+|---|---|---|
+| Exploration strategy | Random (unguided) | Optimistic (directed toward high uncertainty) |
+| Hyperparameter | Yes (ε) | No |
+| Regret bound | O(εT) — linear | O(log T) — logarithmic (optimal) |
+| Key insight | "Sometimes try random" | "Try the arm you're *most unsure* about" |
 
 The core formula for UCB1:
 
@@ -95,21 +89,13 @@ Best arm:    2, estimated best: 2
 
 ### Side-by-Side
 
-Metric: Optimal arm identified
-ε-greedy: ✓
-UCB1: ✓
-Metric: Error on best arm
-ε-greedy: 0.009
-UCB1: **0.000**
-Metric: MAE (all arms)
-ε-greedy: **0.018**
-UCB1: 0.037
-Metric: Hyperparameter
-ε-greedy: Yes (ε)
-UCB1: No
-Metric: Regret bound
-ε-greedy: O(εT)
-UCB1: O(log T)
+| Metric | ε-greedy | UCB1 |
+|--------|----------|------|
+| Optimal arm identified | ✓ | ✓ |
+| Error on best arm | 0.009 | **0.000** |
+| MAE (all arms) | **0.018** | 0.037 |
+| Hyperparameter | Yes (ε) | No |
+| Regret bound | O(εT) | O(log T) |
 
 **Key insight:** UCB1 optimizes the *decision* (find the best arm), not the *estimates*. Once it identifies the winner, it concentrates pulls there and starves the others. ε-greedy is more "fair" — it keeps pulling everything, so all estimates stay reasonable.
 

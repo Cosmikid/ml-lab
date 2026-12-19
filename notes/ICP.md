@@ -6,14 +6,12 @@ serve HTTP, and run for hours per call.
 
 ## Architecture: Four Layers (per subnet)
 
-Layer: **Peer-to-peer**
-What it does: Best-effort broadcast between replicas in a subnet
-Layer: **Consensus**
-What it does: Orders messages. One finalized block per round (~1 second). Cryptographic finality (not probabilistic).
-Layer: **Message routing**
-What it does: Delivers messages to canisters after consensus
-Layer: **Execution**
-What it does: Wasm runtime. Processes messages, manages canister state
+| Layer | What it does |
+|-------|-------------|
+| **Peer-to-peer** | Best-effort broadcast between replicas in a subnet |
+| **Consensus** | Orders messages. One finalized block per round (~1 second). Cryptographic finality (not probabilistic). |
+| **Message routing** | Delivers messages to canisters after consensus |
+| **Execution** | Wasm runtime. Processes messages, manages canister state |
 
 ## Key Concepts
 
@@ -23,14 +21,12 @@ A subnet is a set of 13–40 nodes running the same canisters and reaching
 consensus among themselves. The IC is a network of ~50 subnets, each
 independent but communicating via cross-subnet messages (XNet).
 
-Property: Subnet size
-Value: 13–40 nodes
-Property: Finality
-Value: ~1 second (cryptographic, not probabilistic)
-Property: Storage per subnet
-Value: Hundreds of GB (replicated)
-Property: Cross-subnet auth
-Value: Chain-key cryptography
+| Property | Value |
+|----------|-------|
+| Subnet size | 13–40 nodes |
+| Finality | ~1 second (cryptographic, not probabilistic) |
+| Storage per subnet | Hundreds of GB (replicated) |
+| Cross-subnet auth | Chain-key cryptography |
 
 ### Canisters
 
@@ -48,12 +44,11 @@ This is fundamentally different from Cardano's Plutus (stateless, 14s budget).
 Each subnet has ONE public key. No single node holds the private key.
 It's split into shares via **threshold cryptography** (BLS signatures).
 
-Use: Verify responses
-How: One signature check against the subnet's public key
-Use: Cross-chain
-How: Canisters sign Bitcoin/Ethereum transactions directly (no bridge)
-Use: XNet auth
-How: Subnet A certifies messages to Subnet B
+| Use | How |
+|-----|-----|
+| Verify responses | One signature check against the subnet's public key |
+| Cross-chain | Canisters sign Bitcoin/Ethereum transactions directly (no bridge) |
+| XNet auth | Subnet A certifies messages to Subnet B |
 
 This is different from Cardano's approach (each block producer has their own key, verified individually).
 
@@ -73,36 +68,18 @@ ICP-to-cycles rate based on market price.
 
 ## ICP vs Cardano (the comparison Z3PO should know)
 
-ICP: **Smart contract model**
-Cardano: Canister (stateful, Wasm, hours per call)
-col2: Plutus (stateless, UPLC, 14s budget)
-ICP: **State**
-Cardano: On-chain (canister holds data)
-col2: Off-chain (UTxO is the only state)
-ICP: **Consensus**
-Cardano: BFT (1s finality, deterministic)
-col2: Ouroboros PoS (probabilistic)
-ICP: **Scaling**
-Cardano: Add subnets (horizontal)
-col2: Hydra L2 (state channels)
-ICP: **Language**
-Cardano: Rust, Motoko, C++ (Wasm)
-col2: Haskell (Plutarch), Aiken
-ICP: **Formal verification**
-Cardano: None public
-col2: Agda, Lean 4, Coq
-ICP: **Governance**
-Cardano: NNS (on-chain DAO)
-col2: Conway era (on-chain constitutional)
-ICP: **Privacy**
-Cardano: None (public by default)
-col2: Midnight (programmable privacy)
-ICP: **Security model**
-Cardano: Threshold crypto (BLS)
-col2: VRF + KES + PoS proof
-ICP: **Philosophy**
-Cardano: "Replace the cloud" (apps run on-chain)
-col2: "Scientific blockchain" (prove before build)
+| | ICP | Cardano |
+|---|---|---|
+| **Smart contract model** | Canister (stateful, Wasm, hours per call) | Plutus (stateless, UPLC, 14s budget) |
+| **State** | On-chain (canister holds data) | Off-chain (UTxO is the only state) |
+| **Consensus** | BFT (1s finality, deterministic) | Ouroboros PoS (probabilistic) |
+| **Scaling** | Add subnets (horizontal) | Hydra L2 (state channels) |
+| **Language** | Rust, Motoko, C++ (Wasm) | Haskell (Plutarch), Aiken |
+| **Formal verification** | None public | Agda, Lean 4, Coq |
+| **Governance** | NNS (on-chain DAO) | Conway era (on-chain constitutional) |
+| **Privacy** | None (public by default) | Midnight (programmable privacy) |
+| **Security model** | Threshold crypto (BLS) | VRF + KES + PoS proof |
+| **Philosophy** | "Replace the cloud" (apps run on-chain) | "Scientific blockchain" (prove before build) |
 
 ## Why DFINITY Chose Wasm
 
@@ -117,18 +94,14 @@ for expressiveness.
 
 ## Maturity
 
-Factor: Mainnet
-Status: Live since May 2021
-Factor: Subnets
-Status: ~50 (growing)
-Factor: Canisters
-Status: Thousands deployed
-Factor: Independent audit
-Status: Partial (protocol, not canisters)
-Factor: Developer adoption
-Status: Moderate (Motoko learning curve)
-Factor: Enterprise use
-Status: Growing (apps with persistent state)
+| Factor | Status |
+|--------|--------|
+| Mainnet | Live since May 2021 |
+| Subnets | ~50 (growing) |
+| Canisters | Thousands deployed |
+| Independent audit | Partial (protocol, not canisters) |
+| Developer adoption | Moderate (Motoko learning curve) |
+| Enterprise use | Growing (apps with persistent state) |
 
 ## See Also
 

@@ -16,18 +16,14 @@
 
 ## Config
 
-Param: Grid
-Value: 4×4
-Param: γ (gamma)
-Value: 0.9
-Param: Step reward
-Value: -0.04
-Param: Transition noise
-Value: 80% intended, 10% each perpendicular
-Param: Convergence ε
-Value: 1e-6
-Param: Terminal states
-Value: (0,0) = -1, (3,3) = +1
+| Param | Value |
+| - | - |
+| Grid | 4×4 |
+| γ (gamma) | 0.9 |
+| Step reward | -0.04 |
+| Transition noise | 80% intended, 10% each perpendicular |
+| Convergence ε | 1e-6 |
+| Terminal states | (0,0) = -1, (3,3) = +1 |
 
 
 ## Results

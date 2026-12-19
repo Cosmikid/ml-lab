@@ -16,13 +16,9 @@ This is the RL loop: explore (answer freely) -> reward (user correction) -> upda
 
 ## Results
 
-#: 1
-Question: What is a dog?
-Z3PO Answer (free): Domesticated mammal, Canidae family, loyalty, intelligence, companionship
-Correct?: YES
-Correction?: N/A
-Re-ask Distance: N/A
-Re-ask Correct?: N/A
+| # | Question | Z3PO Answer (free) | Correct? | Correction? | Re-ask Distance | Re-ask Correct? |
+|---|----------|--------------------|----------|-------------|-----------------|-----------------|
+| 1 | What is a dog? | Domesticated mammal, Canidae family, loyalty, intelligence, companionship | YES | N/A | N/A | N/A |
 
 ## Observations
 
@@ -49,59 +45,31 @@ Re-ask Correct?: N/A
 
 ## Run 2 — Dec 8 (5 questions, /quick)
 
-#: 1
-Question: Capital of France?
-Answer (truncated): ERROR: HTTP Error 422: Unprocessable Content
-Time: 0.0s
-#: 2
-Question: Derivative of x squared?
-Answer (truncated): ERROR: HTTP Error 422: Unprocessable Content
-Time: 0.0s
-#: 3
-Question: What is a prime number?
-Answer (truncated): ERROR: HTTP Error 422: Unprocessable Content
-Time: 0.0s
-#: 4
-Question: Who wrote Hamlet?
-Answer (truncated): ERROR: HTTP Error 422: Unprocessable Content
-Time: 0.0s
-#: 5
-Question: What is the speed of light?
-Answer (truncated): ERROR: HTTP Error 422: Unprocessable Content
-Time: 0.0s
+| # | Question | Answer (truncated) | Time |
+|---|----------|--------------------|----|
+| 1 | Capital of France? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 2 | Derivative of x squared? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 3 | What is a prime number? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 4 | Who wrote Hamlet? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
+| 5 | What is the speed of light? | ERROR: HTTP Error 422: Unprocessable Content | 0.0s |
 
 
 ## Run 2 — Dec 8 (5 questions, /quick)
 
-#: 1
-Question: Capital of France?
-Answer (truncated): Paris is the capital of France.
-Time: 100.9s
-#: 2
-Question: Derivative of x squared?
-Answer (truncated): The derivative of $x^2$ is $2x$.
-Time: 42.4s
-#: 3
-Question: What is a prime number?
-Answer (truncated): A prime number is a positive integer greater than 1 that has no positive divisor
-Time: 80.1s
-#: 4
-Question: Who wrote Hamlet?
-Answer (truncated): William Shakespeare wrote Hamlet.
-Time: 50.7s
-#: 5
-Question: What is the speed of light?
-Answer (truncated): 299,792,458 meters per second in a vacuum.
-Time: 74.1s
+| # | Question | Answer (truncated) | Time |
+|---|----------|--------------------|----|
+| 1 | Capital of France? | Paris is the capital of France. | 100.9s |
+| 2 | Derivative of x squared? | The derivative of $x^2$ is $2x$. | 42.4s |
+| 3 | What is a prime number? | A prime number is a positive integer greater than 1 that has no positive divisor | 80.1s |
+| 4 | Who wrote Hamlet? | William Shakespeare wrote Hamlet. | 50.7s |
+| 5 | What is the speed of light? | 299,792,458 meters per second in a vacuum. | 74.1s |
 
 
 ### Dec 10 — Ball and Bat (Thinking Mode)
 
-Question: Ball + bat = $1.10, bat = ball + $1.00
-Mode: Thinking
-Answer: $0.05
-Correct?: YES
-Time: ~2 min
+| Question | Mode | Answer | Correct? | Time |
+|----------|------|--------|----------|------|
+| Ball + bat = $1.10, bat = ball + $1.00 | Thinking | $0.05 | YES | ~2 min |
 
 Model showed full algebra (substitution, solved for B). Thinking mode handles multi-step math correctly at 4B.
 
@@ -109,26 +77,13 @@ Verify tool proof: sympy solve([B+T=1.10, T=B+1.00]) -> {B: 0.05, T: 1.05}
 
 ## Dec 14 Batch (4B, /quick, no thinking)
 
-#: 1
-Question: Capital of France?
-Answer: Paris
-Result: OK
-#: 2
-Question: Derivative of x squared?
-Answer: 2x
-Result: OK
-#: 3
-Question: What is a prime number?
-Answer: Natural number >1, divisors only 1 and itself
-Result: OK
-#: 4
-Question: Who wrote Hamlet?
-Answer: William Shakespeare
-Result: OK
-#: 5
-Question: Speed of light in vacuum?
-Answer: 299,792,458 m/s
-Result: OK
+| # | Question | Answer | Result |
+|---|----------|--------|--------|
+| 1 | Capital of France? | Paris | OK |
+| 2 | Derivative of x squared? | 2x | OK |
+| 3 | What is a prime number? | Natural number >1, divisors only 1 and itself | OK |
+| 4 | Who wrote Hamlet? | William Shakespeare | OK |
+| 5 | Speed of light in vacuum? | 299,792,458 m/s | OK |
 
 **Score: 5/5.** 4B general knowledge is solid on factual recall. No thinking mode needed. ~16s per answer on Vulkan GPU.
 

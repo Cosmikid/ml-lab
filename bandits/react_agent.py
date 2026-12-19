@@ -88,7 +88,7 @@ TOOLS = [
 
 
 def rag_search(query: str, module: int = None) -> str:
-    payload = {"query": query, "n_results": 3}
+    payload = {"query": query, "n_results": 5}
     if module:
         payload["module"] = module
     req = urllib.request.Request(
@@ -99,7 +99,7 @@ def rag_search(query: str, module: int = None) -> str:
         with urllib.request.urlopen(req) as resp:
             results = json.loads(resp.read())
         if isinstance(results, list):
-            return "\n".join(f"[{r.get('source_file','?')}]: {r.get('text','')[:200]}" for r in results[:3])
+            return "\n".join(f"[{r.get('source_file','?')}]: {r.get('text','')[:800]}" for r in results[:5])
         return json.dumps(results)[:500]
     except Exception as e:
         return f"Error: {e}"
@@ -134,7 +134,7 @@ def call_ollama(messages, tools=None, think: bool = True):
 def run_react(task: str):
     messages = [
         {"role": "system", "content": (
-            f"{Path('Pinned.md').read_text() if Path('Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
+            f"{Path('notes/Pinned.md').read_text() if Path('notes/Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
             "If you already know the answer, output it immediately. Do NOT search. "
             "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6, LLM_Agents/ReAct/PocketFlow=7, Memory/summary/session=8, Self_Correction=9, Decisions=10. "
             "After your 2nd rag_search, you MUST give your final answer. "

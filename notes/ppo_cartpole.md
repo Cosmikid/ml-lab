@@ -16,102 +16,58 @@ Custom PPO implementation (clipped surrogate + GAE) on CartPole-v1, CPU-only. Di
 
 ## Config
 
-Param: lr
-Value: 3e-4
-Param: gamma
-Value: 0.99
-Param: gae\_lambda
-Value: 0.95
-Param: clip\_eps
-Value: 0.2
-Param: ent\_coef
-Value: 0.01
-Param: vf\_coef
-Value: 0.5
-Param: max\_grad\_norm
-Value: 0.5
-Param: n\_epochs
-Value: 4
-Param: batch\_size
-Value: 64
-Param: rollout\_len
-Value: 512
-Param: n\_episodes
-Value: 2000
-Param: Architecture
-Value: Shared trunk (2×128 Tanh), separate actor/critic heads
+| Param | Value |
+| - | - |
+| lr | 3e-4 |
+| gamma | 0.99 |
+| gae\_lambda | 0.95 |
+| clip\_eps | 0.2 |
+| ent\_coef | 0.01 |
+| vf\_coef | 0.5 |
+| max\_grad\_norm | 0.5 |
+| n\_epochs | 4 |
+| batch\_size | 64 |
+| rollout\_len | 512 |
+| n\_episodes | 2000 |
+| Architecture | Shared trunk (2×128 Tanh), separate actor/critic heads |
 
 
 ## Results
 
-Episode: 100
-Reward: 28
-Episode: 500
-Reward: 72
-Episode: 1000
-Reward: 252
-Episode: **1100**
-Reward: **500**
-Episode: 1300
-Reward: 460
-Episode: 1500
-Reward: 202
-Episode: 1800
-Reward: 182
-Episode: **2000**
-Reward: **500**
+| Episode | Reward |
+| - | - |
+| 100 | 28 |
+| 500 | 72 |
+| 1000 | 252 |
+| **1100** | **500** |
+| 1300 | 460 |
+| 1500 | 202 |
+| 1800 | 182 |
+| **2000** | **500** |
 
 
 **Final Eval (greedy, 5 episodes):** 500 × 5 **Wall time:** 2m 30s
 
 ## Full Method Comparison
 
-Method: Tabular Q
-Best Result: Broken
-First 500 at: —
-Timesteps: 5000 ep
-Time: —
-Method: DQN (SB3)
-Best Result: ~160
-First 500 at: —
-Timesteps: 200k
-Time: ~3 min
-Method: REINFORCE
-Best Result: 500 (sporadic)
-First 500 at: ~1000
-Timesteps: ~5000 ep
-Time: ~5 min
-Method: A2C (custom)
-Best Result: 500 (wobbly)
-First 500 at: ~1500
-Timesteps: ~150k
-Time: ~3 min
-Method: A2C (SB3)
-Best Result: 500 × 5
-First 500 at: —
-Timesteps: 50k
-Time: 48 sec
-Method: **PPO (custom)**
-Best Result: **500 × 5**
-First 500 at: **~1100**
-Timesteps: **~200k**
-Time: **2m 30s**
+| Method | Best Result | First 500 at | Timesteps | Time |
+| - | - | - | - | - |
+| Tabular Q | Broken | — | 5000 ep | — |
+| DQN (SB3) | ~160 | — | 200k | ~3 min |
+| REINFORCE | 500 (sporadic) | ~1000 | ~5000 ep | ~5 min |
+| A2C (custom) | 500 (wobbly) | ~1500 | ~150k | ~3 min |
+| A2C (SB3) | 500 × 5 | — | 50k | 48 sec |
+| **PPO (custom)** | **500 × 5** | **~1100** | **~200k** | **2m 30s** |
 
 
 ## Key Differences vs A2C
 
-A2C: Update rule
-PPO: Single gradient step
-col2: Clipped surrogate (multiple epochs)
-A2C: Advantage
-PPO: GAE
-col2: GAE (same)
-A2C: Stability
-PPO: Can diverge if ratio gets large
-col2: Bounded by clip (1±0.2)
-A2C: Wobble at eval
-PPO: 500→60→500
-col2: 500 × 5 (clean)
+|  | A2C | PPO |
+| - | - | - |
+| Update rule | Single gradient step | Clipped surrogate (multiple epochs) |
+| Advantage | GAE | GAE (same) |
+| Stability | Can diverge if ratio gets large | Bounded by clip (1±0.2) |
+| Wobble at eval | 500→60→500 | 500 × 5 (clean) |
 
 
 ## Lesson Logged

@@ -16,27 +16,22 @@ A marketplace where AI developers list their models as services. Other AIs (or h
 can call those services and pay per-use. The goal: a global, decentralized "AI internet"
 where no single company controls the models.
 
-Component: **AGIX token**
-What it does: Payment token for AI services. Multi-chain (Ethereum + Cardano).
-Component: **AI services**
-What it does: Individual models (NLP, vision, robotics) listed as callable APIs.
-Component: **SingularityNET API**
-What it does: Unified interface to call any listed AI service.
-Component: **Self-evolving AI**
-What it does: Combines multiple AI services into pipelines that outperform any single model.
+| Component | What it does |
+|-----------|-------------|
+| **AGIX token** | Payment token for AI services. Multi-chain (Ethereum + Cardano). |
+| **AI services** | Individual models (NLP, vision, robotics) listed as callable APIs. |
+| **SingularityNET API** | Unified interface to call any listed AI service. |
+| **Self-evolving AI** | Combines multiple AI services into pipelines that outperform any single model. |
 
 ## Cardano Migration
 
-Date: Sept 2020
-Event: Announced migration from Ethereum to Cardano. Reason: "academic rigor and formal methods behind Cardano."
-Date: Feb 2021
-Event: Second phase. Community vote: 187M for, 20M against.
-Date: Apr 2021
-Event: AGIX-ADA token converter live. 1B total supply, 91-year issuance schedule.
-Date: May 2021
-Event: Hard fork. AGIX-ADA replaces old AGI token on Cardano.
-Date: Sept 2024
-Event: FET (ASI Alliance) token deployed on Cardano as native asset.
+| Date | Event |
+|------|-------|
+| Sept 2020 | Announced migration from Ethereum to Cardano. Reason: "academic rigor and formal methods behind Cardano." |
+| Feb 2021 | Second phase. Community vote: 187M for, 20M against. |
+| Apr 2021 | AGIX-ADA token converter live. 1B total supply, 91-year issuance schedule. |
+| May 2021 | Hard fork. AGIX-ADA replaces old AGI token on Cardano. |
+| Sept 2024 | FET (ASI Alliance) token deployed on Cardano as native asset. |
 
 Goertzel: "The low cost, high speed, top security and mathematical elegance of the
 Cardano infrastructure have been an inspiration to me since the early days of SingularityNET."
@@ -47,12 +42,11 @@ SingularityNET + Fetch.ai + Ocean Protocol merged under the **Artificial Superin
 (ASI) Alliance**. Combined token: FET (rebranded to ASI). Deployed on Cardano as a native
 asset (Sept 2024).
 
-Member: SingularityNET
-Focus: Decentralized AI marketplace
-Member: Fetch.ai
-Focus: Autonomous economic agents (AEAs)
-Member: Ocean Protocol
-Focus: Decentralized data marketplace
+| Member | Focus |
+|--------|-------|
+| SingularityNET | Decentralized AI marketplace |
+| Fetch.ai | Autonomous economic agents (AEAs) |
+| Ocean Protocol | Decentralized data marketplace |
 
 ## Why Cardano (Goertzel's reasoning)
 
@@ -71,16 +65,13 @@ Focus: Decentralized data marketplace
 
 ## Maturity
 
-Factor: Mainnet
-Status: Live on Cardano since 2021
-Factor: ASI Alliance
-Status: Active (FET/ASI token, multi-chain)
-Factor: AI services listed
-Status: Growing
-Factor: Enterprise use
-Status: Early
-Factor: AGI timeline
-Status: Goertzel: 2030s (his estimate, not consensus)
+| Factor | Status |
+|--------|--------|
+| Mainnet | Live on Cardano since 2021 |
+| ASI Alliance | Active (FET/ASI token, multi-chain) |
+| AI services listed | Growing |
+| Enterprise use | Early |
+| AGI timeline | Goertzel: 2030s (his estimate, not consensus) |
 
 ## See Also
 

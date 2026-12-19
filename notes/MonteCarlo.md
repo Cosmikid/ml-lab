@@ -40,18 +40,12 @@ Both converge to the true value as episodes → ∞.
   
 This is the critical distinction that carries through all of RL:  
   
-On-Policy: \*\*What you learn\*\*
-Off-Policy: The value of the policy you're \*using\* to act
-col2: The value of a \*different\* policy (the target)
-On-Policy: \*\*Behavior policy\*\* (b)
-Off-Policy: The one you act with
-col2: The one you act with
-On-Policy: \*\*Target policy\*\* (π)
-Off-Policy: Same as b
-col2: Different from b
-On-Policy: \*\*Example\*\*
-Off-Policy: "How good is my ε-greedy policy?"
-col2: "How good would a greedy policy be, if I act ε-greedy to explore?"
+| | On-Policy | Off-Policy |  
+|---|-----------|------------|  
+| \*\*What you learn\*\* | The value of the policy you're \*using\* to act | The value of a \*different\* policy (the target) |  
+| \*\*Behavior policy\*\* (b) | The one you act with | The one you act with |  
+| \*\*Target policy\*\* (π) | Same as b | Different from b |  
+| \*\*Example\*\* | "How good is my ε-greedy policy?" | "How good would a greedy policy be, if I act ε-greedy to explore?" |  
   
 \*\*On-policy MC:\*\* You act with policy π, collect episodes, and estimate V^π(s). If you change π, you must throw away all old data.  
   
@@ -88,21 +82,13 @@ This is algebraically identical to "take the mean of all G's so far" but O(1) pe
   
 \#\# MC vs What's Coming (TD)  
   
-Monte Carlo: \*\*Updates when\*\*
-Temporal-Difference (Module 4): Episode ends
-col2: Every single step
-Monte Carlo: \*\*Uses\*\*
-Temporal-Difference (Module 4): Actual return G\_t
-col2: Bootstrap: R + γV(s')
-Monte Carlo: \*\*Variance\*\*
-Temporal-Difference (Module 4): High (full episode noise)
-col2: Lower (one-step estimate)
-Monte Carlo: \*\*Bias\*\*
-Temporal-Difference (Module 4): Unbiased
-col2: Biased (but converges)
-Monte Carlo: \*\*Requires\*\*
-Temporal-Difference (Module 4): Episodes to terminate
-col2: Not necessarily
+| | Monte Carlo | Temporal-Difference (Module 4) |  
+|---|-------------|-------------------------------|  
+| \*\*Updates when\*\* | Episode ends | Every single step |  
+| \*\*Uses\*\* | Actual return G\_t | Bootstrap: R + γV(s') |  
+| \*\*Variance\*\* | High (full episode noise) | Lower (one-step estimate) |  
+| \*\*Bias\*\* | Unbiased | Biased (but converges) |  
+| \*\*Requires\*\* | Episodes to terminate | Not necessarily |  
   
 MC is the "wait until the end, then average" approach. TD is the "update right now using your current guess" approach. Both are model-free. Both are foundational.  
   

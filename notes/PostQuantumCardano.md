@@ -12,14 +12,12 @@ blockchain history.
 
 ## The Approach: "Verify Old, Sign New"
 
-Phase: **Current**
-What happens: All signatures verified with ECDSA (secp256k1)
-Phase: **Transition**
-What happens: Nodes verify OLD blocks with ECDSA, NEW blocks with post-quantum signatures. Both coexist.
-Phase: **Cutoff**
-What happens: After a governance-defined date, only post-quantum signatures are accepted for new authorizations.
-Phase: **History**
-What happens: Old blocks remain verifiable under their original rules. Hashes anchor the chain.
+| Phase | What happens |
+|-------|-------------|
+| **Current** | All signatures verified with ECDSA (secp256k1) |
+| **Transition** | Nodes verify OLD blocks with ECDSA, NEW blocks with post-quantum signatures. Both coexist. |
+| **Cutoff** | After a governance-defined date, only post-quantum signatures are accepted for new authorizations. |
+| **History** | Old blocks remain verifiable under their original rules. Hashes anchor the chain. |
 
 Key insight: you don't re-sign history. You just stop accepting old-style
 signatures for NEW operations. The chain is a log — each entry is verified
@@ -27,15 +25,11 @@ under the rules in place when it was created.
 
 ## NIST Post-Quantum Standards
 
-Standard: **ML-DSA** (FIPS 204)
-Type: Lattice-based (Module-LWE)
-Used for: Digital signatures
-Standard: **SLH-DSA** (FIPS 205)
-Type: Hash-based (SPHINCS+)
-Used for: Digital signatures (larger, more conservative)
-Standard: **ML-KEM** (FIPS 203)
-Type: Lattice-based (Module-LWE)
-Used for: Key encapsulation (encryption)
+| Standard | Type | Used for |
+|----------|------|----------|
+| **ML-DSA** (FIPS 204) | Lattice-based (Module-LWE) | Digital signatures |
+| **SLH-DSA** (FIPS 205) | Hash-based (SPHINCS+) | Digital signatures (larger, more conservative) |
+| **ML-KEM** (FIPS 203) | Lattice-based (Module-LWE) | Key encapsulation (encryption) |
 
 Cardano will likely use ML-DSA for speed (smaller signatures, faster verification)
 and SLH-DSA as a fallback for maximum conservative security.
@@ -44,10 +38,10 @@ and SLH-DSA as a fallback for maximum conservative security.
 
 Submitted by Quantova. Adds two built-in verification functions to Plutus:
 
-Builtin: `verifyMLDSA`
-Verifies: ML-DSA signatures
-Builtin: `verifySLHDSA`
-Verifies: SLH-DSA signatures
+| Builtin | Verifies |
+|---------|----------|
+| `verifyMLDSA` | ML-DSA signatures |
+| `verifySLHDSA` | SLH-DSA signatures |
 
 This means Plutus contracts can natively verify post-quantum signatures
 on-chain. No FFI, no external oracle. The verification is a Plutus Core builtin
@@ -55,16 +49,13 @@ with a defined cost in the cost model.
 
 ## Transition Mechanics
 
-Component: **Wallets**
-Migration path: Can switch when ready. During transition, wallet sends both ECDSA + post-quantum signature.
-Component: **Smart contracts**
-Migration path: Can switch when ready. CIP-0206 lets them verify new-style signatures.
-Component: **Stake keys**
-Migration path: KES already rotates keys. Post-quantum KES is a drop-in extension.
-Component: **VRF**
-Migration path: Ouroboros VRF needs a post-quantum replacement (lattice-based VRF). Research in progress.
-Component: **Node software**
-Migration path: Must support BOTH verification paths during transition.
+| Component | Migration path |
+|-----------|---------------|
+| **Wallets** | Can switch when ready. During transition, wallet sends both ECDSA + post-quantum signature. |
+| **Smart contracts** | Can switch when ready. CIP-0206 lets them verify new-style signatures. |
+| **Stake keys** | KES already rotates keys. Post-quantum KES is a drop-in extension. |
+| **VRF** | Ouroboros VRF needs a post-quantum replacement (lattice-based VRF). Research in progress. |
+| **Node software** | Must support BOTH verification paths during transition. |
 
 ## Why This Matters for Z3PO
 

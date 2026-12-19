@@ -39,61 +39,26 @@ That's it. One line of update. The Beta distribution is **conjugate** to the Ber
 
 ## All Three, Side by Side
 
-ε-Greedy: **What it tracks**
-UCB1: Point estimate $\hat{\mu}_i$
-Thompson Sampling: Point estimate + bonus
-col3: Full distribution $\text{Beta}(\alpha_i, \beta_i)$
-ε-Greedy: **How it explores**
-UCB1: Coin flip (prob ε)
-Thompson Sampling: Deterministic: max of mean + bonus
-col3: Random draw from posteriors
-ε-Greedy: **Tuning**
-UCB1: ε (and decay)
-Thompson Sampling: None
-col3: None (prior only)
-ε-Greedy: **Regret**
-UCB1: $O(\epsilon T)$ fixed; $O(\log T)$ with oracle decay
-Thompson Sampling: $O(K \log T)$
-col3: $O(K \log T)$ — **matches lower bound**
-ε-Greedy: **Empirical regret**
-UCB1: Worst
-Thompson Sampling: Middle
-col3: **Best** (consistently lowest)
-ε-Greedy: **Empirical MAE**
-UCB1: 0.018
-Thompson Sampling: 0.037
-col3: **0.0079**
-ε-Greedy: **Randomness**
-UCB1: Stochastic
-Thompson Sampling: Deterministic
-col3: Stochastic
-ε-Greedy: **Weakness**
-UCB1: Wastes exploration
-Thompson Sampling: Over-explores early
-col3: Requires conjugate prior (or MCMC for general rewards)
+|  | ε-Greedy | UCB1 | Thompson Sampling |
+| - | - | - | - |
+| **What it tracks** | Point estimate $\hat{\mu}_i$ | Point estimate + bonus | Full distribution $\text{Beta}(\alpha_i, \beta_i)$ |
+| **How it explores** | Coin flip (prob ε) | Deterministic: max of mean + bonus | Random draw from posteriors |
+| **Tuning** | ε (and decay) | None | None (prior only) |
+| **Regret** | $O(\epsilon T)$ fixed; $O(\log T)$ with oracle decay | $O(K \log T)$ | $O(K \log T)$ — **matches lower bound** |
+| **Empirical regret** | Worst | Middle | **Best** (consistently lowest) |
+| **Empirical MAE** | 0.018 | 0.037 | **0.0079** |
+| **Randomness** | Stochastic | Deterministic | Stochastic |
+| **Weakness** | Wastes exploration | Over-explores early | Requires conjugate prior (or MCMC for general rewards) |
 
 ## Results (50,000 steps, 5 arms, seed=42)
 
-Arm: 0
-True Mean: 0.774
-Estimate: 0.769
-Abs Error: 0.005
-Arm: 1
-True Mean: 0.439
-Estimate: 0.438
-Abs Error: 0.001
-Arm: 2
-True Mean: 0.859
-Estimate: 0.871
-Abs Error: 0.012
-Arm: 3
-True Mean: 0.697
-Estimate: 0.680
-Abs Error: 0.017
-Arm: 4
-True Mean: 0.094
-Estimate: 0.091
-Abs Error: 0.003
+| Arm | True Mean | Estimate | Abs Error |
+|-----|-----------|----------|-----------|
+| 0 | 0.774 | 0.769 | 0.005 |
+| 1 | 0.439 | 0.438 | 0.001 |
+| 2 | 0.859 | 0.871 | 0.012 |
+| 3 | 0.697 | 0.680 | 0.017 |
+| 4 | 0.094 | 0.091 | 0.003 |
 
 - Optimal arm identified: arm 2
 - Mean absolute error: 0.0079

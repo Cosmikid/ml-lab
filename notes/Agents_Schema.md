@@ -6,14 +6,12 @@ Open-source standard for storing data context in a warehouse so AI agents can di
 
 ## Mapping to Z3PO
 
-Fivetran: `AGENTS.ROOT` (entry point)
-Z3PO: `index.md` + `list_notes()`
-Fivetran: Search indexes (semantic)
-Z3PO: ChromaDB + nomic-embed-text
-Fivetran: Concepts / Entities / Edges
-Z3PO: `[[wikilinks]]` between notes
-Fivetran: "Query ROOT, then drill down"
-Z3PO: ReAct: `list_notes()` → `rag_search()`
+| Fivetran | Z3PO |
+|----------|------|
+| `AGENTS.ROOT` (entry point) | `index.md` + `list_notes()` |
+| Search indexes (semantic) | ChromaDB + nomic-embed-text |
+| Concepts / Entities / Edges | `[[wikilinks]]` between notes |
+| "Query ROOT, then drill down" | ReAct: `list_notes()` → `rag_search()` |
 
 Same architecture, independently arrived at.
 
@@ -41,20 +39,12 @@ EOF
 
 Independently implemented the same pattern as Fivetran AGENTS.ROOT: a single self-documenting entry point that gives the agent semantic context (topics + links) before it decides to search.
 
-Fivetran: Substrate
-Z3PO: Structured schema (JSON/YAML)
-col2: Plain markdown table (index.md)
-Fivetran: Discovery
-Z3PO: Agent queries ROOT endpoint
-col2: list_notes() returns index.md content
-Fivetran: Context
-Z3PO: Entity/Concept/Edge definitions
-col2: Topic + outgoing wikilinks per note
-Fivetran: Cost
-Z3PO: API call to schema service
-col2: 0 (local file read, ~1000 tokens)
-Fivetran: Hardware constraint
-Z3PO: N/A (cloud)
-col2: 0.7 tok/s CPU, 18 GB RAM
+| | Fivetran | Z3PO |
+|---|---|---|
+| Substrate | Structured schema (JSON/YAML) | Plain markdown table (index.md) |
+| Discovery | Agent queries ROOT endpoint | list_notes() returns index.md content |
+| Context | Entity/Concept/Edge definitions | Topic + outgoing wikilinks per note |
+| Cost | API call to schema service | 0 (local file read, ~1000 tokens) |
+| Hardware constraint | N/A (cloud) | 0.7 tok/s CPU, 18 GB RAM |
 
 > Same pattern, different substrate. The fact that it works on a Ryzen 6800U at 0.7 tok/s is the point.

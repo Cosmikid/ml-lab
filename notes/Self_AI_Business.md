@@ -14,21 +14,13 @@
 
 ## The Five "Self" Claims (Defensible)
 
-"Self": Self-correcting
-What it does: Detects "no, that's wrong" → logs → re-embeds → never makes that mistake again
-Module: 9
-"Self": Self-improving
-What it does: Every correction permanently improves retrieval for that topic
-Module: 9
-"Self": Self-aware
-What it does: Knows when it doesn't know (confidence guard, skips retrieval for general questions)
-Module: Guard
-"Self": Self-contained
-What it does: One machine, no cloud, no subscription, no phone home
-Module: Architecture
-"Self": Self-organizing
-What it does: ReAct loop decides its own steps (search → read → answer)
-Module: 7
+| "Self" | What it does | Module |
+|--------|-------------|--------|
+| Self-correcting | Detects "no, that's wrong" → logs → re-embeds → never makes that mistake again | 9 |
+| Self-improving | Every correction permanently improves retrieval for that topic | 9 |
+| Self-aware | Knows when it doesn't know (confidence guard, skips retrieval for general questions) | Guard |
+| Self-contained | One machine, no cloud, no subscription, no phone home | Architecture |
+| Self-organizing | ReAct loop decides its own steps (search → read → answer) | 7 |
 
 ### What NOT to Claim
 
@@ -40,14 +32,12 @@ Module: 7
 
 ## Why It's Not Sellable Yet
 
-Problem: 0.7 tok/s
-Why it kills a product: Nobody pays for an agent that takes 80s per answer
-Problem: All open-source parts
-Why it kills a product: A competent dev can rebuild the pipeline in a weekend
-Problem: Single user, single machine
-Why it kills a product: No multi-tenancy, no auth, no deployment story
-Problem: 4B model
-Why it kills a product: Customers will compare to frontier models and bounce
+| Problem | Why it kills a product |
+|---------|----------------------|
+| 0.7 tok/s | Nobody pays for an agent that takes 80s per answer |
+| All open-source parts | A competent dev can rebuild the pipeline in a weekend |
+| Single user, single machine | No multi-tenancy, no auth, no deployment story |
+| 4B model | Customers will compare to frontier models and bounce |
 
 ## What Makes It Sellable
 
@@ -57,18 +47,11 @@ Why it kills a product: Customers will compare to frontier models and bounce
 
 ## Distribution Paths (in order)
 
-#: 1
-Model: **GitHub + one-command setup** (free, now)
-What it means: `docker compose up` on any machine with 16 GB RAM. README is the marketing.
-Privacy story holds?: ✅
-#: 2
-Model: **AWS Marketplace AMI** (when GPU lands)
-What it means: Customer spins up *their own* EC2 instance with your image. Data stays on *their* instance.
-Privacy story holds?: ✅ Amazon is hardware rental, not data processor
-#: 3
-Model: **Hardware bundle** (later)
-What it means: Pre-configured mini-PC (~$500) with everything installed. "Your private agent, out of the box."
-Privacy story holds?: ✅
+| # | Model | What it means | Privacy story holds? |
+|---|-------|--------------|---------------------|
+| 1 | **GitHub + one-command setup** (free, now) | `docker compose up` on any machine with 16 GB RAM. README is the marketing. | ✅ |
+| 2 | **AWS Marketplace AMI** (when GPU lands) | Customer spins up *their own* EC2 instance with your image. Data stays on *their* instance. | ✅ Amazon is hardware rental, not data processor |
+| 3 | **Hardware bundle** (later) | Pre-configured mini-PC (~$500) with everything installed. "Your private agent, out of the box." | ✅ |
 
 **Do NOT do:** Managed service (you host it). Breaks the "no cloud" pitch entirely.
 

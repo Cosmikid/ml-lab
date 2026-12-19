@@ -22,40 +22,28 @@ Standard scaling adds parameters. Sophontic adds **geometric density** — train
 
 The eval unit is a **pair**, not a single item. Blocks surface-feature shortcuts.
 
-Component: **FLIP**
-What it does: Change one load-bearing fact
-Pass condition: Answer must reverse. Model gets both sides right.
-Component: **HOLD**
-What it does: Change distractors (non-load-bearing)
-Pass condition: Answer must stay stable.
-Component: **TRANSFER**
-What it does: Same structure, different idiom/modality
-Pass condition: Must still work.
+| Component | What it does | Pass condition |
+|-----------|-------------|----------------|
+| **FLIP** | Change one load-bearing fact | Answer must reverse. Model gets both sides right. |
+| **HOLD** | Change distractors (non-load-bearing) | Answer must stay stable. |
+| **TRANSFER** | Same structure, different idiom/modality | Must still work. |
 
 A model that gets the canonical right but the perturbed wrong has not reasoned. It has matched.
 
 ## Results (MiniBench L10, 300 pairs)
 
-Model: Vanilla GPT-2 (124M)
-Strict flip rate: 1.03%
-Model: GPT-2 + CoT
-Strict flip rate: 24.63%
-Model: GPT-2 + COCONUT
-Strict flip rate: 60.47%
-Model: **Sophontic GR (124M)**
-Strict flip rate: **100%**
-Model: Qwen3 8B
-Strict flip rate: 69%
-Model: Llama 3.3 70B
-Strict flip rate: 58.33%
-Model: Qwen2.5 72B
-Strict flip rate: 90.33%
-Model: GPT-5.5
-Strict flip rate: 83%
-Model: Claude Opus 5
-Strict flip rate: 100%
-Model: Gemini 3.1 Pro
-Strict flip rate: 100%
+| Model | Strict flip rate |
+|-------|-----------------|
+| Vanilla GPT-2 (124M) | 1.03% |
+| GPT-2 + CoT | 24.63% |
+| GPT-2 + COCONUT | 60.47% |
+| **Sophontic GR (124M)** | **100%** |
+| Qwen3 8B | 69% |
+| Llama 3.3 70B | 58.33% |
+| Qwen2.5 72B | 90.33% |
+| GPT-5.5 | 83% |
+| Claude Opus 5 | 100% |
+| Gemini 3.1 Pro | 100% |
 
 ## Caveats
 
@@ -66,14 +54,12 @@ Strict flip rate: 100%
 
 ## Connection to Z3PO
 
-Z3PO approach: Verify Tool: model proposes, Python verifies (external)
-Sophontic approach: Train geometry so model internally cannot shortcut (internal)
-Z3PO approach: Post-hoc check
-Sophontic approach: Pre-hoc prevention
-Z3PO approach: Works with any model size
-Sophontic approach: Requires custom training
-Z3PO approach: 4B/14B on 680M
-Sophontic approach: 124M GPT-2, research pipeline
+| Z3PO approach | Sophontic approach |
+|---------------|-------------------|
+| Verify Tool: model proposes, Python verifies (external) | Train geometry so model internally cannot shortcut (internal) |
+| Post-hoc check | Pre-hoc prevention |
+| Works with any model size | Requires custom training |
+| 4B/14B on 680M | 124M GPT-2, research pipeline |
 
 Same principle: geometry as a verifiable structure, not a black-box pattern match. Different layer.
 
