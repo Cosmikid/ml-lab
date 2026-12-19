@@ -9,19 +9,27 @@ I have an AMD Ryzen 7 6800U with Radeon 680M (gfx1035, RDNA 2, integrated). Olla
 
 ## What I Tried
 
-| Attempt | Env Vars | Result |
-|---------|----------|--------|
-| 1 | Default | GPU dropped, CPU only |
-| 2 | `HSA_OVERRIDE_GFX_VERSION=10.3.0` | ROCm sees gfx1030 but drops as iGPU |
-| 3 | `HSA_OVERRIDE_GFX_VERSION=10.3.0 OLLAMA_IGPU_ENABLE=1` | Still dropped, `inference compute id=cpu` only |
-| 4 | `OLLAMA_IGPU_ENABLE=1` (Vulkan path) | `compute=0.0`, dropped |
+Attempt: 1
+Env Vars: Default
+Result: GPU dropped, CPU only
+Attempt: 2
+Env Vars: `HSA_OVERRIDE_GFX_VERSION=10.3.0`
+Result: ROCm sees gfx1030 but drops as iGPU
+Attempt: 3
+Env Vars: `HSA_OVERRIDE_GFX_VERSION=10.3.0 OLLAMA_IGPU_ENABLE=1`
+Result: Still dropped, `inference compute id=cpu` only
+Attempt: 4
+Env Vars: `OLLAMA_IGPU_ENABLE=1` (Vulkan path)
+Result: `compute=0.0`, dropped
 
 ## Current Performance (CPU-only, 8 threads)
 
-| Model | Speed | Notes |
-|-------|-------|-------|
-| qwen3.5:4b | 0.7 tok/s | ~75s per 50-token answer |
-| qwen3.5:9b | 0.4 tok/s | Chokes on long RAG context |
+Model: qwen3.5:4b
+Speed: 0.7 tok/s
+Notes: ~75s per 50-token answer
+Model: qwen3.5:9b
+Speed: 0.4 tok/s
+Notes: Chokes on long RAG context
 
 ## What I Need
 

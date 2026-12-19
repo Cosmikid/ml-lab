@@ -80,10 +80,12 @@ A^π(S\_t, A\_t) = Q^π(S\_t, A\_t) - V^π(S\_t)
   
 This is the architecture that ties everything together:  
   
-| Component | Role | What it learns |  
-|-----------|------|----------------|  
-| \*\*Actor\*\* (π\_θ) | Chooses actions | The policy (parameters θ) |  
-| \*\*Critic\*\* (V\_w or Q\_w) | Evaluates states/actions | The value function (parameters w) |  
+Component: \*\*Actor\*\* (π\_θ)
+Role: Chooses actions
+What it learns: The policy (parameters θ)
+Component: \*\*Critic\*\* (V\_w or Q\_w)
+Role: Evaluates states/actions
+What it learns: The value function (parameters w)
   
 \*\*The loop:\*\*  
 1. \*\*Actor\*\* picks an action: A\_t ~ π\_θ(·|S\_t)  
@@ -105,13 +107,16 @@ This is the architecture that ties everything together:
   
 \#\# From Actor-Critic to Modern RL  
   
-| Algorithm | Key Idea |  
-|-----------|----------|  
-| \*\*REINFORCE\*\* | Full returns, high variance, no critic |  
-| \*\*A2C\*\* (Advantage Actor-Critic) | TD error as advantage, synchronous updates |  
-| \*\*A3C\*\* (Asynchronous) | Multiple workers, async gradient updates |  
-| \*\*PPO\*\* (Proximal Policy Optimization) | Clipped surrogate objective — prevents the actor from updating too aggressively. The workhorse of modern RLHF. |  
-| \*\*TRPO\*\* (Trust Region) | KL-divergence constraint on policy updates. PPO's predecessor. |  
+Algorithm: \*\*REINFORCE\*\*
+Key Idea: Full returns, high variance, no critic
+Algorithm: \*\*A2C\*\* (Advantage Actor-Critic)
+Key Idea: TD error as advantage, synchronous updates
+Algorithm: \*\*A3C\*\* (Asynchronous)
+Key Idea: Multiple workers, async gradient updates
+Algorithm: \*\*PPO\*\* (Proximal Policy Optimization)
+Key Idea: Clipped surrogate objective — prevents the actor from updating too aggressively. The workhorse of modern RLHF.
+Algorithm: \*\*TRPO\*\* (Trust Region)
+Key Idea: KL-divergence constraint on policy updates. PPO's predecessor.
   
 \#\#\# PPO in one sentence  
   

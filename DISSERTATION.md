@@ -38,6 +38,7 @@ These are not limitations to apologize for. They are the design parameters. Ever
 | 8 | Memory | Rolling summary, ChromaDB session store, cross-session retrieval. | ✅ |
 | 9 | Self-Correction | Detects "no, that's wrong" → logs to Corrections.md → re-embeds. | ✅ |
 | 10 | Decision Logging | Detects constraints → logs to Decisions.md → re-embeds. Decisions survive summarization. | ✅ |
+| 10c | Cross-Encoder Reranker | ms-marco-MiniLM-L6-v2 reranks top-5 chunks. 62ms CPU. Attacks ranking failure mode. | ✅ |
 | 10b | Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md. Always-injected constraints, structurally immune to summarization. | ✅ |
 
 The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
@@ -72,6 +73,10 @@ The 20-turn test proved it twice. You plant 5 constraints in turns 5–15. The s
 
 One function, 5 lines. If the query has a vault-specific word ("bellman", "ppo", "a2c"), it goes to the full ReAct loop. Otherwise, it goes to a direct Ollama call. The model picks its own engine per question. Simple questions are fast. Hard questions get the full treatment.
 
+### 9. Cross-Encoder Reranking Solves the Ranking Problem (Dec 19)
+
+ms-marco-MiniLM-L6-v2 reranks top-5 ChromaDB chunks in 62ms on CPU. Separation between relevant and irrelevant chunks: 4.75 vs -11.4 (16-point gap). ChromaDB cosine similarity gave 0.3–0.5 range where things got fuzzy. The reranker makes the distinction unambiguous. Cost: 0.4% of total query time.
+
 ### 8. Model Size Is Not the Fix (Dec 17)
 
 9B (5.6 GB, 100% GPU) scored 10/18 on the quality test — identical to 4B's low end, at 2.3x the latency. The model that doesn't search (Q7, Q8) still doesn't search at 9B. The model that misreads tables (Q1) still misreads them. The bottleneck is retrieval ranking and table parsing, not parameter count.
@@ -96,7 +101,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Metric | Value |
 |--------|-------|
 | Notes in vault | 55 |
-| ChromaDB chunks | 332 |
+| ChromaDB chunks | 345 |
 | RL experiment scripts | 21 |
 | Test questions passing | 18/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -141,7 +146,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Item | Why it's parked |
 |------|----------------|
 | 9B/14B as "ask" model | iGPU compute ceiling. 4B is the only interactive model. Waiting for discrete GPU or Ollama optimization. |
-| Reranking (cross-encoder) | Nice-to-have. Top-5 retrieval is good enough at 49 notes. |
+| ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
 | Perturbation eval (FLIP/HOLD/TRANSFER) | Wait for 14B to be the default on /ask. |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 

@@ -35,12 +35,18 @@ Even after the best arm is obvious, you still waste ε fraction of pulls on rand
 
 The fix: make ε a function of time.
 
-| Schedule | Formula | Regret |
-|----------|---------|--------|
-| Fixed | ε_t = 0.1 | O(εT) — linear |
-| Polynomial | ε_t = 1/(1+t)^α | O(T^(1-α/2)) for α < 1 |
-| 1/√t | ε_t = 1/√t | O(√T log T) — near-optimal |
-| Exponential | ε_t = ε₀ · e^(-γt) | O(log T) if γ tuned right, O(T) if not |
+Schedule: Fixed
+Formula: ε_t = 0.1
+Regret: O(εT) — linear
+Schedule: Polynomial
+Formula: ε_t = 1/(1+t)^α
+Regret: O(T^(1-α/2)) for α < 1
+Schedule: 1/√t
+Formula: ε_t = 1/√t
+Regret: O(√T log T) — near-optimal
+Schedule: Exponential
+Formula: ε_t = ε₀ · e^(-γt)
+Regret: O(log T) if γ tuned right, O(T) if not
 
 1/√t is the sweet spot for the 5-arm, 50k-step setup: explores enough early to identify the best arm, then exploits almost exclusively. No hyperparameter to tune (unlike exponential, where γ is a knife-edge).
 
@@ -48,32 +54,42 @@ The fix: make ε a function of time.
 
 ε-greedy explores *uniformly at random*. It pulls arm 4 (true mean 0.094) just as eagerly as arm 0 (true mean 0.774) whenever the coin flips. It has no notion of *which* arm is uncertain.
 
-| Strategy | What it explores | Why it's better |
-|----------|-----------------|-----------------|
-| ε-Greedy | Random arm (uniform) | Simple, but wastes pulls on known-bad arms |
-| UCB1 | Arm with highest *confidence upper bound* | Explores the *most uncertain* arm, not a random one |
-| Thompson | Arm with highest *posterior probability of being best* | Explores in proportion to what's still plausible |
+Strategy: ε-Greedy
+What it explores: Random arm (uniform)
+Why it's better: Simple, but wastes pulls on known-bad arms
+Strategy: UCB1
+What it explores: Arm with highest *confidence upper bound*
+Why it's better: Explores the *most uncertain* arm, not a random one
+Strategy: Thompson
+What it explores: Arm with highest *posterior probability of being best*
+Why it's better: Explores in proportion to what's still plausible
 
 This is why Thompson Sampling won your experiment (MAE 0.0079 vs 0.018): it never wastes a pull on an arm it's already confident is bad.
 
 ## Edge Cases
 
-| ε | Behavior | Failure mode |
-|---|----------|--------------|
-| 0 | Pure greedy (argmax) | Gets stuck if early samples mislead (e.g. arm 3 gets a lucky first pull, never re-explored) |
-| 1 | Pure random | Never exploits; regret = T × (best − mean of all arms) |
-| 0.1 (ours) | 90% exploit, 10% explore | Fine for 5 arms; gets worse as K grows (random exploration hits the right arm with probability 1/K) |
+ε: 0
+Behavior: Pure greedy (argmax)
+Failure mode: Gets stuck if early samples mislead (e.g. arm 3 gets a lucky first pull, never re-explored)
+ε: 1
+Behavior: Pure random
+Failure mode: Never exploits; regret = T × (best − mean of all arms)
+ε: 0.1 (ours)
+Behavior: 90% exploit, 10% explore
+Failure mode: Fine for 5 arms; gets worse as K grows (random exploration hits the right arm with probability 1/K)
 
 ## Z3PO Connection: The Confidence Guard IS ε-Greedy
 
 Z3PO's two-layer guard is the same pattern:
 
-| Z3PO | ε-Greedy |
-|------|----------|
-| Similarity distance < 0.50 → inject chunks (exploit vault) | ε_t coin flip → exploit (argmax) |
-| Similarity distance > 0.50 → answer from weights (skip retrieval) | ε_t coin flip → explore (random arm) |
-| Gray zone 0.44–0.50 → pass chunks, let model judge | — (no direct equivalent; closest is a "soft" ε) |
-| Threshold 0.50 | ε itself |
+Z3PO: Similarity distance < 0.50 → inject chunks (exploit vault)
+ε-Greedy: ε_t coin flip → exploit (argmax)
+Z3PO: Similarity distance > 0.50 → answer from weights (skip retrieval)
+ε-Greedy: ε_t coin flip → explore (random arm)
+Z3PO: Gray zone 0.44–0.50 → pass chunks, let model judge
+ε-Greedy: — (no direct equivalent; closest is a "soft" ε)
+Z3PO: Threshold 0.50
+ε-Greedy: ε itself
 
 The threshold is your ε. Lower it → more retrieval (more exploration of the vault). Raise it → more direct answers (more exploitation of the model's weights). The guard is not a bug fix; it's the explore/exploit trade-off applied to a knowledge base.
 

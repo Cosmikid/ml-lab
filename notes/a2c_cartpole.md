@@ -160,10 +160,12 @@ A2C replaces the full return with the \*\*TD error\*\* (one-step bootstrap) as t
   
 Two networks, updated every step:  
   
-| Network | Role | Parameters |  
-|---------|------|------------|  
-| \*\*Actor\*\* (π\_θ) | Outputs action probabilities | θ |  
-| \*\*Critic\*\* (V\_w) | Outputs state value estimate | w |  
+Network: \*\*Actor\*\* (π\_θ)
+Role: Outputs action probabilities
+Parameters: θ
+Network: \*\*Critic\*\* (V\_w)
+Role: Outputs state value estimate
+Parameters: w
   
 They share the environment but have \*\*separate optimizers\*\* (different learning rates).  
   
@@ -208,15 +210,27 @@ The critic learns to predict the one-step bootstrap target.
   
 \#\# REINFORCE vs A2C — Side by Side  
   
-| | REINFORCE | A2C |  
-|---|-----------|-----|  
-| \*\*Learning signal\*\* | Full return G\_t (noisy) | TD error δ\_t (low variance) |  
-| \*\*Updates when\*\* | End of episode | Every step |  
-| \*\*Baseline\*\* | Normalized returns (data-dependent) | Learned critic V\_w(S) |  
-| \*\*Variance\*\* | High (wobble: 500→225→500) | Low (smooth climb) |  
-| \*\*Bias\*\* | Unbiased | Biased (bootstrap is approximate) |  
-| \*\*Convergence speed\*\* | ~1000 episodes for CartPole | ~200-400 episodes |  
-| \*\*Networks\*\* | One (policy only) | Two (actor + critic) |  
+REINFORCE: \*\*Learning signal\*\*
+A2C: Full return G\_t (noisy)
+col2: TD error δ\_t (low variance)
+REINFORCE: \*\*Updates when\*\*
+A2C: End of episode
+col2: Every step
+REINFORCE: \*\*Baseline\*\*
+A2C: Normalized returns (data-dependent)
+col2: Learned critic V\_w(S)
+REINFORCE: \*\*Variance\*\*
+A2C: High (wobble: 500→225→500)
+col2: Low (smooth climb)
+REINFORCE: \*\*Bias\*\*
+A2C: Unbiased
+col2: Biased (bootstrap is approximate)
+REINFORCE: \*\*Convergence speed\*\*
+A2C: ~1000 episodes for CartPole
+col2: ~200-400 episodes
+REINFORCE: \*\*Networks\*\*
+A2C: One (policy only)
+col2: Two (actor + critic)
   
 \#\# Why the TD Error Works as an Advantage  
   
@@ -231,10 +245,12 @@ This is the \*\*advantage function\*\* A(s,a) = Q(s,a) - V(s) approximated with 
   
 \#\# The Two Losses  
   
-| Loss | What it measures | Should go |  
-|------|-----------------|-----------|  
-| \`actor\_loss\` | How much the policy is being pushed (should shrink as policy stabilizes) | Down → ~0 |  
-| \`critic\_loss\` | How wrong the value estimates are (should shrink as critic learns) | Down → ~0 |  
+Loss: \`actor\_loss\`
+What it measures: How much the policy is being pushed (should shrink as policy stabilizes)
+Should go: Down → ~0
+Loss: \`critic\_loss\`
+What it measures: How wrong the value estimates are (should shrink as critic learns)
+Should go: Down → ~0
   
 If \`critic\_loss\` stays high, the actor's advantages are garbage → policy won't converge. The critic must be "good enough" for the actor to learn from it.  
   
@@ -250,12 +266,18 @@ The critic needs to catch up to the changing value landscape. The actor needs to
   
 A2C is the \*\*simpler parent\*\* of PPO:  
   
-| | A2C | PPO |  
-|---|-----|-----|  
-| \*\*Advantage\*\* | TD error (one-step) | GAE (multi-step, λ-weighted) |  
-| \*\*Update\*\* | Single gradient step per episode | Multiple epochs on same data |  
-| \*\*Safety\*\* | None (can overshoot) | Clipped ratio (prevents big policy jumps) |  
-| \*\*Sample efficiency\*\* | Lower (one use per transition) | Higher (reuses data for K epochs) |  
+A2C: \*\*Advantage\*\*
+PPO: TD error (one-step)
+col2: GAE (multi-step, λ-weighted)
+A2C: \*\*Update\*\*
+PPO: Single gradient step per episode
+col2: Multiple epochs on same data
+A2C: \*\*Safety\*\*
+PPO: None (can overshoot)
+col2: Clipped ratio (prevents big policy jumps)
+A2C: \*\*Sample efficiency\*\*
+PPO: Lower (one use per transition)
+col2: Higher (reuses data for K epochs)
   
 PPO adds two things to A2C: \*\*GAE\*\* (better advantage estimate) and \*\*clipping\*\* (safer updates). Everything else is the same actor-critic architecture.  
   
@@ -268,14 +290,24 @@ The critic is the agent's \*\*internal model of what to expect\*\*. The TD error
   
 \#\# Empirical Results (CartPole-v1, CPU)  
   
-| Episode | REINFORCE (hidden layer) | A2C |  
-|---------|--------------------------|-----|  
-| 0 | 14 | 18 |  
-| 100 | 31 | 245 |  
-| 200 | 38 | 498 |  
-| 300 | 63 | 500 |  
-| 500 | 22 | 500 |  
-| 1000 | 500 | 500 |  
+Episode: 0
+REINFORCE (hidden layer): 14
+A2C: 18
+Episode: 100
+REINFORCE (hidden layer): 31
+A2C: 245
+Episode: 200
+REINFORCE (hidden layer): 38
+A2C: 498
+Episode: 300
+REINFORCE (hidden layer): 63
+A2C: 500
+Episode: 500
+REINFORCE (hidden layer): 22
+A2C: 500
+Episode: 1000
+REINFORCE (hidden layer): 500
+A2C: 500
   
 A2C reaches 500 by episode ~200-300 and \*\*stays there\*\*. REINFORCE takes 1000+ and still wobbles.
 ```

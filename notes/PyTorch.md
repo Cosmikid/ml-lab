@@ -87,13 +87,16 @@ for episode in range(10000):
 
 ## Mapping Modules to Code
 
-| Module | What you implement in PyTorch |
-| - | - |
-| **1 (Bandits)** | Arrays for alpha, beta, mu, n. `torch.distributions.Beta` for Thompson Sampling. |
-| **2 (MDPs)** | Define the environment: states, actions, transitions, rewards. Or use Gymnasium. |
-| **3 (Monte Carlo)** | Store episodes in a list. Compute returns with a backward loop. Update V(s) with incremental mean. |
-| **4 (TD / Q-Learning)** | A Q tensor or nn.Module. Update: `Q\[s,a\] += alpha \* (r + gamma \* Q\[s',a'\].max() - Q\[s,a\])` |
-| **5 (Policy Gradients)** | PolicyNet + ValueNet. `loss = -(log\_prob \* advantage).mean()`, `loss.backward()`, `optimizer.step()` |
+Module: **1 (Bandits)**
+What you implement in PyTorch: Arrays for alpha, beta, mu, n. `torch.distributions.Beta` for Thompson Sampling.
+Module: **2 (MDPs)**
+What you implement in PyTorch: Define the environment: states, actions, transitions, rewards. Or use Gymnasium.
+Module: **3 (Monte Carlo)**
+What you implement in PyTorch: Store episodes in a list. Compute returns with a backward loop. Update V(s) with incremental mean.
+Module: **4 (TD / Q-Learning)**
+What you implement in PyTorch: A Q tensor or nn.Module. Update: `Q\[s,a\] += alpha \* (r + gamma \* Q\[s',a'\].max() - Q\[s,a\])`
+Module: **5 (Policy Gradients)**
+What you implement in PyTorch: PolicyNet + ValueNet. `loss = -(log\_prob \* advantage).mean()`, `loss.backward()`, `optimizer.step()`
 
 
 ## Gymnasium (the Environment API)

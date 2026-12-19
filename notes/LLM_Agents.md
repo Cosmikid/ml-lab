@@ -49,24 +49,35 @@ class Graph:
 
 ## RL Connection
 
-| Agent Concept | RL Equivalent |
-|---|---|
-| Tool call | Action |
-| Tool result | Observation / next state |
-| Done signal | Terminal state |
-| Multi-step task | Episode |
-| Choosing which tool | Policy (pi) |
-| MAX_STEPS | Episode horizon |
+Agent Concept: Tool call
+RL Equivalent: Action
+Agent Concept: Tool result
+RL Equivalent: Observation / next state
+Agent Concept: Done signal
+RL Equivalent: Terminal state
+Agent Concept: Multi-step task
+RL Equivalent: Episode
+Agent Concept: Choosing which tool
+RL Equivalent: Policy (pi)
+Agent Concept: MAX_STEPS
+RL Equivalent: Episode horizon
 
 The agent loop IS an MDP. Each step is (state, action, reward=0, next_state).
 
 ## Experiments
 
-| # | Script | Pattern | LLM Calls |
-|---|--------|---------|-----------|
-| 7.1 | tool_call.py | Single tool call | 1-2 |
-| 7.2 | react_agent.py | ReAct loop (max 4 steps) | 2-5 |
-| 7.3 | agent_graph.py | PocketFlow graph | 2-3 |
+#: 7.1
+Script: tool_call.py
+Pattern: Single tool call
+LLM Calls: 1-2
+#: 7.2
+Script: react_agent.py
+Pattern: ReAct loop (max 4 steps)
+LLM Calls: 2-5
+#: 7.3
+Script: agent_graph.py
+Pattern: PocketFlow graph
+LLM Calls: 2-3
 NOTE   
 
 ## ReAct Loop Validation (Dec 7, 2026)
@@ -100,12 +111,14 @@ EOF
 
 **Result:** Architecture works. Model cannot self-verify. Same ceiling as ReAct.
 
-| Test | Result |
-|------|--------|
-| Graph executes (nodes fire in order) | OK |
-| Conditional edge routes correctly | OK |
-| Store persists state between nodes | OK |
-| 4B self-verifies its own output | FAIL (model-size limit) |
+Test: Graph executes (nodes fire in order)
+Result: OK
+Test: Conditional edge routes correctly
+Result: OK
+Test: Store persists state between nodes
+Result: OK
+Test: 4B self-verifies its own output
+Result: FAIL (model-size limit)
 
 **Lesson:** The graph is the spine. The model is the brain. A 4B brain can follow a 6-node graph but cannot audit its own work. The Verify Tool (Module 7.4, Dec 14) externalizes that audit step — Python checks, not the model.
 

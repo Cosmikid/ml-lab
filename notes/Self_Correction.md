@@ -13,12 +13,14 @@ Pipeline:
 
 ## Trigger Patterns
 
-| Signal | Example |
-|---|---|
-| Negation + correction | No, that is wrong. It is actually... |
-| Direct correction | Actually, the answer is... |
-| Explicit correction | Correct me: the real value is... |
-| learn.sh equivalent | The correct answer is... |
+Signal: Negation + correction
+Example: No, that is wrong. It is actually...
+Signal: Direct correction
+Example: Actually, the answer is...
+Signal: Explicit correction
+Example: Correct me: the real value is...
+Signal: learn.sh equivalent
+Example: The correct answer is...
 
 Detection: regex first (fast, free). Optional: LLM classification if regex misses (costs one 4B call, ~5s).
 
@@ -39,32 +41,46 @@ On detection:
 
 ## Cost
 
-| Operation | Time |
-|---|---|
-| Regex detect | 0ms |
-| Write to Corrections.md | 0ms |
-| Re-embed 1 file | ~2s |
-| Confirm response | 0ms (static string) |
+Operation: Regex detect
+Time: 0ms
+Operation: Write to Corrections.md
+Time: 0ms
+Operation: Re-embed 1 file
+Time: ~2s
+Operation: Confirm response
+Time: 0ms (static string)
 
 Total: ~2s. No LLM call needed for detection.
 
 ## Implementation Plan
 
-| Step | What | File |
-|---|---|---|
-| 1 | detect_correction(msg) function | app.py |
-| 2 | Auto-log: append to Corrections.md + re-embed | app.py |
-| 3 | Wire into /ask: check before run_react() | app.py |
-| 4 | Return confirmation in response | app.py |
-| 5 | Test: wrong answer, correct it, ask again | manual |
+Step: 1
+What: detect_correction(msg) function
+File: app.py
+Step: 2
+What: Auto-log: append to Corrections.md + re-embed
+File: app.py
+Step: 3
+What: Wire into /ask: check before run_react()
+File: app.py
+Step: 4
+What: Return confirmation in response
+File: app.py
+Step: 5
+What: Test: wrong answer, correct it, ask again
+File: manual
 
 ## Test Questions
 
-| # | Question | Expected |
-|---|---|---|
-| 19 | What triggers Z3PO self-correction? | Pattern match for negation + correction signals |
-| 20 | Where does a correction get stored? | Corrections.md in vault + rolling summary |
-| 21 | What is the cost of a self-correction? | ~2s (regex + write + re-embed, no LLM call) |
+#: 19
+Question: What triggers Z3PO self-correction?
+Expected: Pattern match for negation + correction signals
+#: 20
+Question: Where does a correction get stored?
+Expected: Corrections.md in vault + rolling summary
+#: 21
+Question: What is the cost of a self-correction?
+Expected: ~2s (regex + write + re-embed, no LLM call)
 
 ## Key Insight
 

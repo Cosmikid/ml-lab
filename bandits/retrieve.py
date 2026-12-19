@@ -6,6 +6,7 @@ import sys
 import urllib.request
 import chromadb
 from pathlib import Path
+from rerank import rerank
 
 CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"
 ONTOLOGY_PATH = Path(__file__).parent.parent / "ontology.json"
@@ -123,4 +124,6 @@ def format_context(results: list[dict]) -> str:
     parts = []
     for i, r in enumerate(results, 1):
         parts.append(f"[{i}] ({r['source_file']})\n{r['text']}")
-    return "\n\n".join(parts)
+    # Rerank with cross-encoder
+    reranked = rerank(query, "\n\n".join(parts) if isinstance("\n\n".join(parts), list) and len("\n\n".join(parts)) > 0 and isinstance("\n\n".join(parts)[0], str) else [c["text"] for c in "\n\n".join(parts)], top_k=5)
+    return [chunk for chunk, score in reranked]

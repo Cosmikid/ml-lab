@@ -26,12 +26,18 @@ V(S\_t) ← V(S\_t) + α \[R\_\{t+1\} + γ V(S\_\{t+1\}) - V(S\_t)\]
 
 ```
   
-| Term | Name | Meaning |  
-|------|------|---------|  
-| \`V(S\_t)\` | Old estimate | What you thought before |  
-| \`R\_\{t+1\} + γ V(S\_\{t+1\})\` | TD target | What you "should" think after seeing one step |  
-| \`R\_\{t+1\} + γ V(S\_\{t+1\}) - V(S\_t)\` | \*\*TD error (δ)\*\* | Surprise: how wrong you were |  
-| \`α\` | Learning rate | How much of the surprise to absorb (0 \< α ≤ 1) |  
+Term: \`V(S\_t)\`
+Name: Old estimate
+Meaning: What you thought before
+Term: \`R\_\{t+1\} + γ V(S\_\{t+1\})\`
+Name: TD target
+Meaning: What you "should" think after seeing one step
+Term: \`R\_\{t+1\} + γ V(S\_\{t+1\}) - V(S\_t)\`
+Name: \*\*TD error (δ)\*\*
+Meaning: Surprise: how wrong you were
+Term: \`α\`
+Name: Learning rate
+Meaning: How much of the surprise to absorb (0 \< α ≤ 1)
   
 \*\*The TD error is the learning signal.\*\* If δ = 0, you were perfectly calibrated. If δ \> 0, the future was better than you expected. If δ \< 0, worse.  
   
@@ -48,12 +54,18 @@ The critical difference from TD(0) on V: notice the \*\*max\*\* over next action
   
 \#\#\# Why the max matters  
   
-| | TD(0) on V | Q-Learning |  
-|---|-----------|------------|  
-| \*\*Target\*\* | R + γ V(S') | R + γ \*\*max\*\* Q(S', ·) |  
-| \*\*Policy\*\* | On-policy (learns V^π for the policy you're using) | Off-policy (learns Q\* regardless of behavior) |  
-| \*\*Exploration\*\* | Must be built into π (e.g., ε-greedy) | Can be anything (ε-greedy, random, whatever) |  
-| \*\*What it converges to\*\* | V^π (value of your current policy) | Q\* (optimal Q-values) |  
+TD(0) on V: \*\*Target\*\*
+Q-Learning: R + γ V(S')
+col2: R + γ \*\*max\*\* Q(S', ·)
+TD(0) on V: \*\*Policy\*\*
+Q-Learning: On-policy (learns V^π for the policy you're using)
+col2: Off-policy (learns Q\* regardless of behavior)
+TD(0) on V: \*\*Exploration\*\*
+Q-Learning: Must be built into π (e.g., ε-greedy)
+col2: Can be anything (ε-greedy, random, whatever)
+TD(0) on V: \*\*What it converges to\*\*
+Q-Learning: V^π (value of your current policy)
+col2: Q\* (optimal Q-values)
   
 \#\# SARSA — On-Policy TD on Q-Values  
   
@@ -66,12 +78,18 @@ Q(S\_t, A\_t) ← Q(S\_t, A\_t) + α \[R\_\{t+1\} + γ Q(S\_\{t+1\}, A\_\{t+1\})
   
 The difference: SARSA uses \*\*Q(S', A')\*\* — the Q-value of the action you \*actually took\* next. Q-Learning uses \*\*max Q(S', ·)\*\* — the best action you \*would\* take.  
   
-| | Q-Learning | SARSA |  
-|---|-----------|-------|  
-| \*\*Name origin\*\* | (S, A, R, S, \*\*A\*\*) — but the last A is "the best one" | (S, A, R, S, \*\*A\*\*) — the last A is "the one I actually took" |  
-| \*\*Policy\*\* | Off-policy | On-policy |  
-| \*\*Behavior\*\* | "I'll explore now, but assume I'll be greedy later" | "I'll explore now AND later, so my Q-values reflect that" |  
-| \*\*When to use\*\* | You want the optimal policy | The optimal policy is dangerous (e.g., a robot that shouldn't always go to the edge of a cliff) |  
+Q-Learning: \*\*Name origin\*\*
+SARSA: (S, A, R, S, \*\*A\*\*) — but the last A is "the best one"
+col2: (S, A, R, S, \*\*A\*\*) — the last A is "the one I actually took"
+Q-Learning: \*\*Policy\*\*
+SARSA: Off-policy
+col2: On-policy
+Q-Learning: \*\*Behavior\*\*
+SARSA: "I'll explore now, but assume I'll be greedy later"
+col2: "I'll explore now AND later, so my Q-values reflect that"
+Q-Learning: \*\*When to use\*\*
+SARSA: You want the optimal policy
+col2: The optimal policy is dangerous (e.g., a robot that shouldn't always go to the edge of a cliff)
   
 \*\*The cliffwalking example:\*\* In a gridworld with a cliff, Q-Learning learns "go along the cliff edge" (optimal if you never fall). SARSA learns "stay away from the cliff" (safer, because it accounts for the fact that ε-greedy exploration \*will\* sometimes fall).  
   
@@ -94,11 +112,18 @@ In practice, λ ≈ 0.8–0.95 is common. You get most of MC's low variance with
   
 \#\# Bias-Variance Tradeoff  
   
-| Method | Bias | Variance | Why |  
-|--------|------|----------|-----|  
-| MC (λ=1) | \*\*Zero\*\* (unbiased) | \*\*High\*\* (averages full noisy returns) | No bootstrapping, but full episode noise |  
-| TD(0) (λ=0) | \*\*High\*\* (bootstrap is wrong) | \*\*Low\*\* (one step, less noise) | Uses a wrong estimate, but it's a small one |  
-| TD(λ) | Medium | Medium | Sweet spot |  
+Method: MC (λ=1)
+Bias: \*\*Zero\*\* (unbiased)
+Variance: \*\*High\*\* (averages full noisy returns)
+Why: No bootstrapping, but full episode noise
+Method: TD(0) (λ=0)
+Bias: \*\*High\*\* (bootstrap is wrong)
+Variance: \*\*Low\*\* (one step, less noise)
+Why: Uses a wrong estimate, but it's a small one
+Method: TD(λ)
+Bias: Medium
+Variance: Medium
+Why: Sweet spot
   
 As you go from MC → TD, you trade variance for bias. Both converge to the right answer given enough data.  
   

@@ -9,12 +9,22 @@ and the math that underpins it all.
 The single biggest shift: quantum computers became MORE accurate as
 qubits increased, not less. The error-correction threshold is real.
 
-| System | Qubits | Key Metric | Date |
-|--------|--------|-----------|------|
-| **Google Willow** | 105 (superconducting) | Crossed fault-tolerance threshold. Errors corrected faster than introduced. | Oct 2025 |
-| **Quantinuum Helios** | 98 (trapped ion) | 99.9995% logical memory fidelity. 5 uncorrectable errors per 1M ops. | Oct 2026 |
-| **IBM Heron** | 133-156 (superconducting) | 0.05-0.1% 2-qubit gate error. 5-10 reliable logical qubits. | Jul 2026 |
-| **QuEra** | Neutral atom arrays | Rydberg arrays, competitive with trapped ions. | 2026 |
+System: **Google Willow**
+Qubits: 105 (superconducting)
+Key Metric: Crossed fault-tolerance threshold. Errors corrected faster than introduced.
+Date: Oct 2025
+System: **Quantinuum Helios**
+Qubits: 98 (trapped ion)
+Key Metric: 99.9995% logical memory fidelity. 5 uncorrectable errors per 1M ops.
+Date: Oct 2026
+System: **IBM Heron**
+Qubits: 133-156 (superconducting)
+Key Metric: 0.05-0.1% 2-qubit gate error. 5-10 reliable logical qubits.
+Date: Jul 2026
+System: **QuEra**
+Qubits: Neutral atom arrays
+Key Metric: Rydberg arrays, competitive with trapped ions.
+Date: 2026
 
 ### Why This Matters for Your Vault
 
@@ -36,20 +46,30 @@ the window is narrowing.
 
 Not breaking crypto yet. Simulating physics:
 
-| Experiment | What it simulates | Why |
-|-----------|-------------------|-----|
-| Quantinuum + GE Vernova (Oct 2026) | Fermi-Hubbard model (superconductivity) | Find room-temperature superconductors |
-| Quantinuum H2 (56 qubits) | Ising ferromagnets near phase transition | Quantum magnetism beyond classical reach |
-| Caltech (Sep 2026) | Conformal field theory energy ladders (Ising, tricritical Ising) | First direct measurement of 40-year-old prediction |
-| Rice + Vienna (Jan 2026) | Heavy fermion topological quantum state | New state of matter, potential tech applications |
+Experiment: Quantinuum + GE Vernova (Oct 2026)
+What it simulates: Fermi-Hubbard model (superconductivity)
+Why: Find room-temperature superconductors
+Experiment: Quantinuum H2 (56 qubits)
+What it simulates: Ising ferromagnets near phase transition
+Why: Quantum magnetism beyond classical reach
+Experiment: Caltech (Sep 2026)
+What it simulates: Conformal field theory energy ladders (Ising, tricritical Ising)
+Why: First direct measurement of 40-year-old prediction
+Experiment: Rice + Vienna (Jan 2026)
+What it simulates: Heavy fermion topological quantum state
+Why: New state of matter, potential tech applications
 
 ## New States of Matter
 
-| Discovery | What it is | Why it matters |
-|-----------|-----------|---------------|
-| **Topological semimetal** (CeRu4Sn6, Jan 2026) | Quantum criticality + electronic topology. Electrons behave as waves, not particles. Hall effect observed. | New class of materials for spintronics, quantum devices |
-| **Floquet-engineered states** (Dec 2026) | Time-dependent magnetic fields create quantum states that CANNOT exist in static materials. | "Design" matter properties by driving them with light/fields |
-| **Bilayer nickelates** (2026) | Superconducting pairing in a new material family (not cuprates). | Second path to high-Tc superconductivity |
+Discovery: **Topological semimetal** (CeRu4Sn6, Jan 2026)
+What it is: Quantum criticality + electronic topology. Electrons behave as waves, not particles. Hall effect observed.
+Why it matters: New class of materials for spintronics, quantum devices
+Discovery: **Floquet-engineered states** (Dec 2026)
+What it is: Time-dependent magnetic fields create quantum states that CANNOT exist in static materials.
+Why it matters: "Design" matter properties by driving them with light/fields
+Discovery: **Bilayer nickelates** (2026)
+What it is: Superconducting pairing in a new material family (not cuprates).
+Why it matters: Second path to high-Tc superconductivity
 
 ## Condensed Matter: The Grand Challenge
 
@@ -63,13 +83,21 @@ the tool being used to solve it:
 
 ## The Math Connection
 
-| Physics concept | Math behind it | Your vault note |
-|----------------|---------------|-----------------|
-| Quantum error correction | Coding theory, tensor networks | [[MathGuide]] (Section 8: Abstract Algebra) |
-| Topological phases | K-theory, characteristic classes | [[MathGuide]] (Section 9: Topology) |
-| Conformal field theory | Representation theory, modular forms | [[MathGuide]] (Section 12: Langlands) |
-| Shor's algorithm | Quantum Fourier transform, number theory | [[EllipticCurveMath]], [[PostQuantumCardano]] |
-| Fermi-Hubbard model | Many-body quantum mechanics | [[MathGuide]] (Section 4: Calculus) |
+Physics concept: Quantum error correction
+Math behind it: Coding theory, tensor networks
+Your vault note: [[MathGuide]] (Section 8: Abstract Algebra)
+Physics concept: Topological phases
+Math behind it: K-theory, characteristic classes
+Your vault note: [[MathGuide]] (Section 9: Topology)
+Physics concept: Conformal field theory
+Math behind it: Representation theory, modular forms
+Your vault note: [[MathGuide]] (Section 12: Langlands)
+Physics concept: Shor's algorithm
+Math behind it: Quantum Fourier transform, number theory
+Your vault note: [[EllipticCurveMath]], [[PostQuantumCardano]]
+Physics concept: Fermi-Hubbard model
+Math behind it: Many-body quantum mechanics
+Your vault note: [[MathGuide]] (Section 4: Calculus)
 
 ## See Also
 

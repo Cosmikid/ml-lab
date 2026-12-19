@@ -1,3 +1,10 @@
+## 2026-12-19
+- Reranker (cross-encoder/ms-marco-MiniLM-L6-v2) wired into retrieve.py
+- 180 markdown tables converted to plain-text Key: value format across notes/
+- Re-embed: 345 chunks
+- bandits/rerank.py added (62ms CPU latency for 5 pairs)
+
+
 ## Dec 17 — Router, Ontology, 9B Benchmark
 
 - Router active in /ask (general→quick, vault→ReAct)

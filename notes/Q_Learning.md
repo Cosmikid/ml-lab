@@ -20,13 +20,21 @@
 
 **Config:** n\_bins=10, alpha=0.1, gamma=0.99, eps decay 0.995, 5000 episodes
 
-| Episode | Eval (greedy) | Epsilon |
-| - | - | - |
-| 0 | 10 | 0.995 |
-| 400 | 139 | 0.134 |
-| 1600 | 206 | 0.010 |
-| 3600 | 423 | 0.010 |
-| 4800 | 197 | 0.010 |
+Episode: 0
+Eval (greedy): 10
+Epsilon: 0.995
+Episode: 400
+Eval (greedy): 139
+Epsilon: 0.134
+Episode: 1600
+Eval (greedy): 206
+Epsilon: 0.010
+Episode: 3600
+Eval (greedy): 423
+Epsilon: 0.010
+Episode: 4800
+Eval (greedy): 197
+Epsilon: 0.010
 
 
 **Test (greedy):** 34, 69, 31, 118, 34 steps
@@ -59,32 +67,45 @@ Replace the table with a neural network. The network **generalizes** to unvisite
 
 ### Experiment: SB3 DQN on CartPole
 
-| Timesteps | Result | Time |
-| - | - | - |
-| 50k | 69-103 steps | ~15 sec |
-| 200k | 157-175 steps | ~60 sec |
-| 500k | 18-32 steps (overtrained) | ~150 sec |
+Timesteps: 50k
+Result: 69-103 steps
+Time: ~15 sec
+Timesteps: 200k
+Result: 157-175 steps
+Time: ~60 sec
+Timesteps: 500k
+Result: 18-32 steps (overtrained)
+Time: ~150 sec
 
 
 **Result: Converges slowly, overfits at high timesteps.** DQN is the wrong tool for CartPole.
 
 ## The Comparison (the real lesson)
 
-| Method | Best Result | Timesteps | Why |
-| - | - | - | - |
-| **A2C (SB3)** | **500 x 5** | 50k (48 sec) | On-policy, direct gradient, fast |
-| **DQN (SB3)** | ~160 | 200k | Off-policy, replay buffer lag |
-| **Tabular Q** | Broken (34-118) | 5000 episodes | Can't visit 10k states |
+Method: **A2C (SB3)**
+Best Result: **500 x 5**
+Timesteps: 50k (48 sec)
+Why: On-policy, direct gradient, fast
+Method: **DQN (SB3)**
+Best Result: ~160
+Timesteps: 200k
+Why: Off-policy, replay buffer lag
+Method: **Tabular Q**
+Best Result: Broken (34-118)
+Timesteps: 5000 episodes
+Why: Can't visit 10k states
 
 
 ### When to Use Which
 
-| Scenario | Best Method |
-| - | - |
-| Small discrete state space (\< 1000 states) | Tabular Q-Learning |
-| Medium discrete/continuous, need speed | **A2C / PPO** (on-policy) |
-| Large continuous, pixel inputs, sample efficiency matters | **DQN / SAC** (off-policy) |
-| Continuous actions, high-dim | SAC / PPO (not DQN) |
+Scenario: Small discrete state space (\< 1000 states)
+Best Method: Tabular Q-Learning
+Scenario: Medium discrete/continuous, need speed
+Best Method: **A2C / PPO** (on-policy)
+Scenario: Large continuous, pixel inputs, sample efficiency matters
+Best Method: **DQN / SAC** (off-policy)
+Scenario: Continuous actions, high-dim
+Best Method: SAC / PPO (not DQN)
 
 
 ### Key Insight

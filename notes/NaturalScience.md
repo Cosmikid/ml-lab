@@ -5,120 +5,160 @@ and the patterns that connect them.
 
 ## Biology: The Core Principles
 
-| Principle | What it is |
-|-----------|-----------|
-| Cell theory | All living things are made of cells. |
-| Evolution by natural selection | Variation + inheritance + differential survival = adaptation. |
-| Central dogma | DNA -> RNA -> Protein. |
-| Homeostasis | Living systems maintain internal stability. |
-| Energy flow | Sun -> producers -> consumers -> decomposers. ~10% transfer per step. |
+Principle: Cell theory
+What it is: All living things are made of cells.
+Principle: Evolution by natural selection
+What it is: Variation + inheritance + differential survival = adaptation.
+Principle: Central dogma
+What it is: DNA -> RNA -> Protein.
+Principle: Homeostasis
+What it is: Living systems maintain internal stability.
+Principle: Energy flow
+What it is: Sun -> producers -> consumers -> decomposers. ~10% transfer per step.
 
 ## Genetics and Molecular Biology
 
-| Concept | What it is |
-|---------|-----------|
-| DNA | Double helix. 4 bases. ~3 billion base pairs in humans. |
-| Gene | A segment of DNA that codes for a protein or functional RNA. |
-| Mutation | A change in the DNA sequence. Raw material of evolution. |
-| CRISPR | Programmable gene editing. Cut DNA at a specific location. |
-| Protein folding | A 1D chain folds into 3D. Structure determines function. |
-| AlphaFold | Deep learning predicts protein 3D structure from sequence. |
+Concept: DNA
+What it is: Double helix. 4 bases. ~3 billion base pairs in humans.
+Concept: Gene
+What it is: A segment of DNA that codes for a protein or functional RNA.
+Concept: Mutation
+What it is: A change in the DNA sequence. Raw material of evolution.
+Concept: CRISPR
+What it is: Programmable gene editing. Cut DNA at a specific location.
+Concept: Protein folding
+What it is: A 1D chain folds into 3D. Structure determines function.
+Concept: AlphaFold
+What it is: Deep learning predicts protein 3D structure from sequence.
 
 ### AlphaFold and the ML Connection
 
-| Detail | What |
-|--------|------|
-| Input | Amino acid sequence (1D string) |
-| Output | 3D coordinates of every atom |
-| Architecture | Evoformer (attention over MSA) + Structure Module |
-| Training data | PDB: ~200,000 experimentally determined structures |
-| Accuracy | ~90% near-experimental quality |
-| Impact | 200 million+ predicted structures. |
+Detail: Input
+What: Amino acid sequence (1D string)
+Detail: Output
+What: 3D coordinates of every atom
+Detail: Architecture
+What: Evoformer (attention over MSA) + Structure Module
+Detail: Training data
+What: PDB: ~200,000 experimentally determined structures
+Detail: Accuracy
+What: ~90% near-experimental quality
+Detail: Impact
+What: 200 million+ predicted structures.
 
 This is attention (TransformerAttention.md) applied to biology. The MSA is like a "context" of related sequences.
 
 ## Neuroscience
 
-| Concept | What it is |
-|---------|-----------|
-| Neuron | Excitable cell. Receives, integrates, fires. |
-| Synapse | The gap between neurons. Chemical or electrical. |
-| Neurotransmitters | Dopamine (reward), serotonin (mood), glutamate (excitation), GABA (inhibition). |
-| Plasticity | Synapses strengthen or weaken with use. Hebb: "fire together, wire together." |
-| Cortex | ~86 billion neurons in the human brain. |
+Concept: Neuron
+What it is: Excitable cell. Receives, integrates, fires.
+Concept: Synapse
+What it is: The gap between neurons. Chemical or electrical.
+Concept: Neurotransmitters
+What it is: Dopamine (reward), serotonin (mood), glutamate (excitation), GABA (inhibition).
+Concept: Plasticity
+What it is: Synapses strengthen or weaken with use. Hebb: "fire together, wire together."
+Concept: Cortex
+What it is: ~86 billion neurons in the human brain.
 
 ### The Brain-ML Connection
 
-| Brain | ML equivalent |
-|-------|---------------|
-| Neuron | Artificial neuron (weighted sum + activation) |
-| Synapse weight | Connection weight (w) |
-| Hebbian learning | Gradient descent |
-| Cortical layers | Network layers |
-| Attention (prefrontal cortex) | Attention mechanism |
-| Dopamine prediction error | TD error (your RL modules) |
-| Sleep (memory consolidation) | Weight decay / regularization |
+Brain: Neuron
+ML equivalent: Artificial neuron (weighted sum + activation)
+Brain: Synapse weight
+ML equivalent: Connection weight (w)
+Brain: Hebbian learning
+ML equivalent: Gradient descent
+Brain: Cortical layers
+ML equivalent: Network layers
+Brain: Attention (prefrontal cortex)
+ML equivalent: Attention mechanism
+Brain: Dopamine prediction error
+ML equivalent: TD error (your RL modules)
+Brain: Sleep (memory consolidation)
+ML equivalent: Weight decay / regularization
 
 ## Ecology
 
-| Concept | What it is |
-|---------|-----------|
-| Ecosystem | A community of organisms + their physical environment. |
-| Trophic levels | Producers -> primary consumers -> secondary consumers. |
-| Carrying capacity (K) | The max population an environment can sustain. |
-| Lotka-Volterra | Predator-prey dynamics. Two coupled ODEs. |
-| Keystone species | A species whose removal collapses the ecosystem. |
-| Feedback loops | Positive (amplifying) or negative (stabilizing). |
+Concept: Ecosystem
+What it is: A community of organisms + their physical environment.
+Concept: Trophic levels
+What it is: Producers -> primary consumers -> secondary consumers.
+Concept: Carrying capacity (K)
+What it is: The max population an environment can sustain.
+Concept: Lotka-Volterra
+What it is: Predator-prey dynamics. Two coupled ODEs.
+Concept: Keystone species
+What it is: A species whose removal collapses the ecosystem.
+Concept: Feedback loops
+What it is: Positive (amplifying) or negative (stabilizing).
 
 ### The ML Connection
 
-| Ecology concept | ML / RL equivalent |
-|----------------|-------------------|
-| Population dynamics | Agent populations in multi-agent RL |
-| Carrying capacity | Resource constraints (compute, memory) |
-| Niche | Specialization |
-| Co-evolution | Adversarial training |
-| Extinction | Model collapse |
-| Symbiosis | Multi-agent cooperation |
+Ecology concept: Population dynamics
+ML / RL equivalent: Agent populations in multi-agent RL
+Ecology concept: Carrying capacity
+ML / RL equivalent: Resource constraints (compute, memory)
+Ecology concept: Niche
+ML / RL equivalent: Specialization
+Ecology concept: Co-evolution
+ML / RL equivalent: Adversarial training
+Ecology concept: Extinction
+ML / RL equivalent: Model collapse
+Ecology concept: Symbiosis
+ML / RL equivalent: Multi-agent cooperation
 
 ## Evolution
 
-| Concept | What it is |
-|---------|-----------|
-| Natural selection | Differential survival. The "fitness function." |
-| Genetic drift | Random changes in allele frequency. |
-| Speciation | One species splits into two. |
-| Convergent evolution | Unrelated species evolve similar traits. |
-| Evolutionary algorithms | GA, NSGA-II. Evolution as optimization. |
+Concept: Natural selection
+What it is: Differential survival. The "fitness function."
+Concept: Genetic drift
+What it is: Random changes in allele frequency.
+Concept: Speciation
+What it is: One species splits into two.
+Concept: Convergent evolution
+What it is: Unrelated species evolve similar traits.
+Concept: Evolutionary algorithms
+What it is: GA, NSGA-II. Evolution as optimization.
 
 ### Evolutionary Algorithms in ML
 
-| Algorithm | What it does |
-|-----------|-------------|
-| Genetic Algorithm (GA) | Population of solutions. Select, crossover, mutate. |
-| Neuroevolution (NEAT) | Evolve neural network topology + weights. No gradient. |
-| Evolutionary Strategy (ES) | Evolve policy parameters. Used by OpenAI for robotics. |
-| CMA-ES | Covariance Matrix Adaptation. Workhorse of evolutionary optimization. |
+Algorithm: Genetic Algorithm (GA)
+What it does: Population of solutions. Select, crossover, mutate.
+Algorithm: Neuroevolution (NEAT)
+What it does: Evolve neural network topology + weights. No gradient.
+Algorithm: Evolutionary Strategy (ES)
+What it does: Evolve policy parameters. Used by OpenAI for robotics.
+Algorithm: CMA-ES
+What it does: Covariance Matrix Adaptation. Workhorse of evolutionary optimization.
 
 Your bandit algorithms are a simplified version of evolutionary dynamics. Explore = mutation. Exploit = selection.
 
 ## Earth Science
 
-| Field | What it studies |
-|-------|----------------|
-| Geology | Rocks, minerals, plate tectonics, earthquakes. |
-| Atmospheric science | Weather, climate, fluid dynamics. |
-| Oceanography | Ocean currents, thermohaline circulation. |
-| Climate science | Carbon cycle, feedback loops, tipping points. |
+Field: Geology
+What it studies: Rocks, minerals, plate tectonics, earthquakes.
+Field: Atmospheric science
+What it studies: Weather, climate, fluid dynamics.
+Field: Oceanography
+What it studies: Ocean currents, thermohaline circulation.
+Field: Climate science
+What it studies: Carbon cycle, feedback loops, tipping points.
 
 ### Climate as a Complex System
 
-| Feedback | Type | Effect |
-|----------|------|--------|
-| Ice-albedo | Positive (amplifying) | Less ice -> less reflection -> more heating |
-| Water vapor | Positive | Warmer air holds more vapor -> more greenhouse |
-| Cloud feedback | Uncertain | Low clouds cool, high clouds warm. |
-| Carbon cycle (ocean) | Negative (stabilizing) | Warmer ocean absorbs more CO2. |
+Feedback: Ice-albedo
+Type: Positive (amplifying)
+Effect: Less ice -> less reflection -> more heating
+Feedback: Water vapor
+Type: Positive
+Effect: Warmer air holds more vapor -> more greenhouse
+Feedback: Cloud feedback
+Type: Uncertain
+Effect: Low clouds cool, high clouds warm.
+Feedback: Carbon cycle (ocean)
+Type: Negative (stabilizing)
+Effect: Warmer ocean absorbs more CO2.
 
 The math: coupled differential equations, chaos theory, sensitivity analysis.
 

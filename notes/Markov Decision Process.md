@@ -8,13 +8,22 @@ An MDP adds **states**. Today's action changes tomorrow's options. You're not ju
 
 ## The 5-Tuple: (S, A, P, R, γ)
 
-| Symbol | Name | What it is |
-| - | - | - |
-| **S** | States | Every possible situation the agent can be in |
-| **A** | Actions | Every possible move the agent can make |
-| **P(s'|s,a)** | Transition | Probability of landing in state s' given you're in s and took a |
-| **R(s,a)** | Reward | Immediate reward for taking action a in state s |
-| **γ** | Discount factor | How much you value future rewards vs. now (0 to 1) |
+Symbol: **S**
+Name: States
+What it is: Every possible situation the agent can be in
+Symbol: **A**
+Name: Actions
+What it is: Every possible move the agent can make
+Symbol: **P(s'
+Name: s,a)**
+What it is: Transition
+col3: Probability of landing in state s' given you're in s and took a
+Symbol: **R(s,a)**
+Name: Reward
+What it is: Immediate reward for taking action a in state s
+Symbol: **γ**
+Name: Discount factor
+What it is: How much you value future rewards vs. now (0 to 1)
 
 
 ## The Markov Property
@@ -61,11 +70,12 @@ The **goal** of RL: find the policy π\* that maximizes expected total reward.
 
 ## The Discount Factor γ
 
-| γ | Meaning |
-| - | - |
-| 0 | "I only care about the next reward." Myopic. |
-| 1 | "I care about all future rewards equally." Can diverge if rewards don't decay. |
-| 0.9 (typical) | "I care about the future, but not infinitely." |
+γ: 0
+Meaning: "I only care about the next reward." Myopic.
+γ: 1
+Meaning: "I care about all future rewards equally." Can diverge if rewards don't decay.
+γ: 0.9 (typical)
+Meaning: "I care about the future, but not infinitely."
 
 
 **Effective horizon** ≈ 1/(1-γ). With γ=0.9, you care about ~10 steps ahead. With γ=0.99, ~100 steps.

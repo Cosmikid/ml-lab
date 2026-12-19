@@ -16,12 +16,14 @@ Reviewing 500 lines of x86 assembly for constant-time safety is nearly impossibl
 
 Jasmin IR (high-level, language-agnostic) → Constant-time transformation pass → Target-specific codegen (x86-64 / ARM) → Coq proof that output is constant-time → Machine code
 
-| Layer | What |
-|-------|------|
-| IR | Simple SSA form with explicit memory layout. No branches on secret data allowed by construction. |
-| Verification pass | Proves: no secret-dependent control flow, no secret-dependent memory access, constant-time scheduling |
-| Codegen | Emits target assembly. The proof carries through to the final output. |
-| Coq artifact | Machine-checkable proof. Anyone can re-verify without trusting the compiler. |
+Layer: IR
+What: Simple SSA form with explicit memory layout. No branches on secret data allowed by construction.
+Layer: Verification pass
+What: Proves: no secret-dependent control flow, no secret-dependent memory access, constant-time scheduling
+Layer: Codegen
+What: Emits target assembly. The proof carries through to the final output.
+Layer: Coq artifact
+What: Machine-checkable proof. Anyone can re-verify without trusting the compiler.
 
 ## Key Design Choices
 
@@ -32,23 +34,31 @@ Jasmin IR (high-level, language-agnostic) → Constant-time transformation pass 
 
 ## Relationship to Silverfire
 
-| Component | Role |
-|-----------|------|
-| Silverfire (MoonBit) | High-level API: sign this message with this key |
-| Jasmin IR | Low-level: field arithmetic, scalar multiplication, point operations |
-| Coq | Proves Jasmin output is constant-time + correct |
-| MoonBit frontend | Memory-safe wrapper around the Jasmin-compiled backend |
+Component: Silverfire (MoonBit)
+Role: High-level API: sign this message with this key
+Component: Jasmin IR
+Role: Low-level: field arithmetic, scalar multiplication, point operations
+Component: Coq
+Role: Proves Jasmin output is constant-time + correct
+Component: MoonBit frontend
+Role: Memory-safe wrapper around the Jasmin-compiled backend
 
 Silverfire doesn't write assembly. It writes Jasmin IR. Jasmin produces the assembly. Coq proves the assembly is safe.
 
 ## Relationship to Other Projects
 
-| Project | Uses Jasmin? | Why |
-|---------|-------------|-----|
-| libsecp256k1 (Ethereum/Bitcoin) | Yes (original) | ECDSA sign/verify |
-| Silverfire (Hoskinson) | Yes (v2026.09.0) | Dual-curve ECDSA |
-| Zcash (Orchard) | No (uses own) | Halo2 proving |
-| Midnight (Cardano) | No (uses Halo2) | ZK circuits, not raw ECDSA |
+Project: libsecp256k1 (Ethereum/Bitcoin)
+Uses Jasmin?: Yes (original)
+Why: ECDSA sign/verify
+Project: Silverfire (Hoskinson)
+Uses Jasmin?: Yes (v2026.09.0)
+Why: Dual-curve ECDSA
+Project: Zcash (Orchard)
+Uses Jasmin?: No (uses own)
+Why: Halo2 proving
+Project: Midnight (Cardano)
+Uses Jasmin?: No (uses Halo2)
+Why: ZK circuits, not raw ECDSA
 
 ## Concepts Z3PO Should Know
 
@@ -59,13 +69,16 @@ Silverfire doesn't write assembly. It writes Jasmin IR. Jasmin produces the asse
 
 ## Maturity
 
-| Factor | Status |
-|--------|--------|
-| Version | v2026.09.0 |
-| Targets | x86-64, ARM |
-| Verification | Coq (machine-checkable) |
-| Production use | libsecp256k1, Silverfire |
-| Independent audit | Yes (Ethereum Foundation) |
+Factor: Version
+Status: v2026.09.0
+Factor: Targets
+Status: x86-64, ARM
+Factor: Verification
+Status: Coq (machine-checkable)
+Factor: Production use
+Status: libsecp256k1, Silverfire
+Factor: Independent audit
+Status: Yes (Ethereum Foundation)
 
 ## See Also
 

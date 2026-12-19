@@ -13,37 +13,51 @@ With continuous actions, you can't compute `max_a Q(s, a)` over an infinite rang
 
 ## A2C on Pendulum (500k timesteps)
 
-| Episode | Reward |
-|---------|--------|
-| 1 | -922.4 |
-| 2 | -988.3 |
-| 3 | -651.8 |
-| 4 | -943.6 |
-| 5 | -650.0 |
+Episode: 1
+Reward: -922.4
+Episode: 2
+Reward: -988.3
+Episode: 3
+Reward: -651.8
+Episode: 4
+Reward: -943.6
+Episode: 5
+Reward: -650.0
 
 **Result: Struggling.** Barely above random (~-1600).
 
 ## SAC on Pendulum (500k timesteps)
 
-| Episode | Reward |
-|---------|--------|
-| 1 | -242.6 |
-| 2 | -120.3 |
-| 3 | -128.6 |
-| 4 | -124.1 |
-| 5 | -121.5 |
+Episode: 1
+Reward: -242.6
+Episode: 2
+Reward: -120.3
+Episode: 3
+Reward: -128.6
+Episode: 4
+Reward: -124.1
+Episode: 5
+Reward: -121.5
 
 **Result: 5x better than A2C.** Consistently above -130.
 
 ## Why SAC Wins
 
-| | A2C | SAC |
-|---|-----|-----|
-| **Policy** | Stochastic (Gaussian) | Deterministic + exploration noise |
-| **Objective** | Maximize reward | Maximize reward + entropy (max-entropy) |
-| **Critic** | One (value) | Two (twin Q-networks, min to prevent overestimation) |
-| **Off-policy?** | No | Yes (replay buffer) |
-| **Best for** | Discrete actions | Continuous actions, robotics |
+A2C: **Policy**
+SAC: Stochastic (Gaussian)
+col2: Deterministic + exploration noise
+A2C: **Objective**
+SAC: Maximize reward
+col2: Maximize reward + entropy (max-entropy)
+A2C: **Critic**
+SAC: One (value)
+col2: Two (twin Q-networks, min to prevent overestimation)
+A2C: **Off-policy?**
+SAC: No
+col2: Yes (replay buffer)
+A2C: **Best for**
+SAC: Discrete actions
+col2: Continuous actions, robotics
 
 The max-entropy bonus keeps the policy exploratory. The twin critics prevent Q-value overestimation.
 
