@@ -1,3 +1,9 @@
+- Perturbation eval: 24/30 (FLIP 6/12, HOLD 12/12, TRANSFER 6/6)
+- HOLD + TRANSFER perfect: system generalizes, not pattern-matching
+- FLIP failures all bare numerics in config context (same fix as gridworld converged)
+- notes/Perturbation_Eval.md created
+
+
 ## 2026-12-19
 - 9B vs 4B A/B test: 9B scored 14/18, 4B scored 17/18
 - 9B is 5x slower AND 3 questions worse on vault-grounded retrieval

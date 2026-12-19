@@ -61,3 +61,5 @@
 - Pinned.md — Pinned facts (always-injected constraints, Module 10b)
 
 -  — 9B A/B test: 14/18 vs 17/18. Bigger model is worse at RAG.
+
+-  — FLIP/HOLD/TRANSFER: 24/30. HOLD 12/12, TRANSFER 6/6. System generalizes.

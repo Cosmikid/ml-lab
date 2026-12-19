@@ -1,0 +1,42 @@
+# Perturbation Eval — FLIP / HOLD / TRANSFER
+
+_2026-12-19. 30 pairs (12 FLIP, 12 HOLD, 6 TRANSFER). 4B, reranker active, n_results=5, truncation=800._
+
+## Results
+
+| Type | Score | What it tests |
+|------|-------|---------------|
+| FLIP | 6/12 | Change one parameter, answer must change |
+| HOLD | 12/12 | Paraphrase, answer must stay the same |
+| TRANSFER | 6/6 | Related question not in the 18, expect generalization |
+| **Total** | **24/30** | |
+
+## FLIP Failures (6)
+
+| Missing | Source | Why |
+|---------|--------|-----|
+| 2m 30s | README performance table | Bare numeric in config context |
+| 48s | README performance table | Bare numeric in config context |
+| 8.5 | README performance table | Bare numeric in config context |
+| 39 | README performance table | Bare numeric in config context |
+| 0.50 | Confidence guard note | Single value, no narrative |
+| 800 | embed.py (not in a note) | Lives in code, not vault |
+
+## FLIP Passes (6)
+
+| Question | Value | Why it passes |
+|----------|-------|---------------|
+| PPO first hit 500 | 1100 | Rich narrative in ppo_cartpole.md |
+| A2C first hit 500 | 1500 | Rich narrative in a2c_cartpole.md |
+| Thompson MAE | 0.0079 | Rich narrative in Thompson_Sampling.md |
+| Epsilon-greedy MAE | 0.018 | Rich narrative in EpsilonGreedy.md |
+| Gridworld (0,0) reward | -1 | Rich narrative in gridworld note |
+| Gridworld (3,3) reward | +1 | Rich narrative in gridworld note |
+
+## Pattern
+
+4B extracts specific values from **experiment notes** (number embedded in narrative) but fails on **config/infrastructure values** (number in a bare table row or one-line spec). The fix is targeted: add TL;DR prose lines to infrastructure notes, same pattern as the gridworld converged fix.
+
+## Opinion
+
+This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means the system is not pattern-matching to the 18 quality test questions. It generalizes to paraphrases and to questions it was never explicitly tested on. The FLIP failures are all the same narrow failure mode (bare numerics in config context), not a general reasoning gap. The architecture is doing its job. The model is the I/O layer, and it is a good reader of narrative text. The one fix that would close the gap is writing the vault for the model — same principle as converged instead of 1.76e-07, applied to infrastructure notes. This is a 30-minute editing pass, not an architecture change.
