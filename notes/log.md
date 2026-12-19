@@ -1,3 +1,12 @@
+## 2026-12-19
+- 9B vs 4B A/B test: 9B scored 14/18, 4B scored 17/18
+- 9B is 5x slower AND 3 questions worse on vault-grounded retrieval
+- Finding: bigger model paraphrases/hedges instead of reading chunks literally
+- rag_search fix: n_results 3->5, truncation 200->800 (full chunk)
+- Pinned.md path fixed (notes/Pinned.md)
+- Dead code removed from list_notes()
+
+
 ## Dec 17 — Router, Ontology, 9B Benchmark
 
 - Router active in /ask (general→quick, vault→ReAct)

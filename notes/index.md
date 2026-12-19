@@ -59,3 +59,5 @@
 - **DuckDB_Comparison.md** — Cross-algorithm RL comparison (CSV to SQL to table).
 
 - Pinned.md — Pinned facts (always-injected constraints, Module 10b)
+
+-  — 9B A/B test: 14/18 vs 17/18. Bigger model is worse at RAG.
