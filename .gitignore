@@ -12,3 +12,5 @@ checkpoints/
 .obsidian/
 .webui_secret_key
 .vscode/
+bandits/*.bak
+bandits/*.rerank
