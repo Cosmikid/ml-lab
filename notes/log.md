@@ -4,6 +4,12 @@
 - notes/Perturbation_Eval.md created
 
 
+- 9B perturbation A/B: 21/30 (FLIP 6/12, HOLD 10/12, TRANSFER 5/6)
+- FLIP identical to 4B: same 6 failures, same values. Reading limitation, not reasoning.
+- HOLD regression: 9B paraphrases around compress. Bigger model, worse reader.
+- Confirms: for RAG, model should be a reader not a writer. 4B is correct choice.
+
+
 ## 2026-12-19
 - 9B vs 4B A/B test: 9B scored 14/18, 4B scored 17/18
 - 9B is 5x slower AND 3 questions worse on vault-grounded retrieval
