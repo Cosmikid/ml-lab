@@ -40,3 +40,14 @@ _2026-12-19 (30-pair eval). 2026-12-20 (5-FLIP confirmation: 4/5, same failure m
 ## Opinion
 
 This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means the system is not pattern-matching to the 18 quality test questions. It generalizes to paraphrases and to questions it was never explicitly tested on. The FLIP failures are all the same narrow failure mode (bare numerics in config context), not a general reasoning gap. The architecture is doing its job. The model is the I/O layer, and it is a good reader of narrative text. The one fix that would close the gap is writing the vault for the model — same principle as converged instead of 1.76e-07, applied to infrastructure notes. This is a 30-minute editing pass, not an architecture change.
+
+## 14B FLIP Result (Dec 20)
+
+| Model | FLIP Score | Failure Mode |
+|-------|-----------|--------------|
+| 4B (qwen3.5:4b) | 4/5 | Cross-note retrieval (FLIP 4 only) |
+| 14B (qwen3:14b) | 0/5 | Parametric priors override context (4/5) |
+
+**Finding:** 14B reads the correct mutated value in the OBSERVE step and answers with the old value from its own weights in the THOUGHT step. The model is too confident in its parametric knowledge to follow retrieved context. 4B defers to context; 14B overrides it.
+
+**Implication:** For RAG, smaller is better. The model should be a reader, not a writer. 4B is the correct model for this architecture. The 14B swap has been reverted.

@@ -29,3 +29,6 @@
 - [ ] STORY.md: final pass
 - [ ] 14B: wait for Ollama Vulkan tuning or discrete GPU
 EOF   
+- [x] 14B FLIP eval: 0/5. Parametric priors override retrieved context. 14B is worse at RAG than 4B. Reverted to 4B.
+- [x] Key Discovery 10 added to DISSERTATION.md
+- [x] Perturbation_Eval.md updated with 14B result

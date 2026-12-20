@@ -92,6 +92,11 @@ fixed cost of ~50–100 tokens. No retrieval needed. No summarization risk.
 
 ### 9. The Verify Tool Is the Safety Net (Dec 14)
 
+### 10. 14B Ignores Retrieved Context (Dec 20)
+
+FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct mutated value in the retrieved chunk and answered with the old value from its own weights. The OBSERVE step shows the mutated text; the THOUGHT step overrides it. Larger models have stronger parametric priors that override retrieved context. For RAG, the model should be a deferential reader, not a confident writer. 4B is the better RAG model because it follows context. This is the opposite of the obvious assumption, and it is the strongest argument in the project for why the architecture is done and the model is not the missing piece.
+
+
 The model proposes, Python disposes. `verify()` checks math claims against sympy and vault facts against a FACTS dict. 4B won't call it reliably (model-size limitation), so the app auto-verifies any answer containing a number in scientific notation. The architecture compensates for the model's weakness.
 
 ---
@@ -147,7 +152,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 
 | Item | Why it's parked |
 |------|----------------|
-| 9B/14B as "ask" model | iGPU compute ceiling. 4B is the only interactive model. Waiting for discrete GPU or Ollama optimization. |
+| 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
 | ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-20).** 24/30 + 4/5 confirmation. FLIP failure mode: bare numerics in config context. |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
