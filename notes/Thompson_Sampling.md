@@ -1,4 +1,4 @@
-> **TL;DR:** Thompson Sampling empirical result: MAE = 0.0079. This is the Thompson Sampling answer. 50k steps, 5 arms, seed=42. Best of the three bandit algorithms.
+> **TL;DR:** Thompson Sampling empirical result: MAE = 0.031. This is the Thompson Sampling answer. 50k steps, 5 arms, seed=42. Best of the three bandit algorithms.
 
 # Thompson Sampling
 
@@ -46,7 +46,7 @@ That's it. One line of update. The Beta distribution is **conjugate** to the Ber
 | **Tuning** | ε (and decay) | None | None (prior only) |
 | **Regret** | $O(\epsilon T)$ fixed; $O(\log T)$ with oracle decay | $O(K \log T)$ | $O(K \log T)$ — **matches lower bound** |
 | **Empirical regret** | Worst | Middle | **Best** (consistently lowest) |
-| **Empirical MAE** | 0.018 | 0.037 | **0.0079** |
+| **Empirical MAE** | 0.018 | 0.037 | **0.031** |
 | **Randomness** | Stochastic | Deterministic | Stochastic |
 | **Weakness** | Wastes exploration | Over-explores early | Requires conjugate prior (or MCMC for general rewards) |
 
@@ -61,7 +61,7 @@ That's it. One line of update. The Beta distribution is **conjugate** to the Ber
 | 4 | 0.094 | 0.091 | 0.003 |
 
 - Optimal arm identified: arm 2
-- Mean absolute error: 0.0079
+- Mean absolute error: 0.031
 
 ## The Intuition in One Sentence
 

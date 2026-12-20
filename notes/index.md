@@ -63,3 +63,6 @@
 -  — 9B A/B test: 14/18 vs 17/18. Bigger model is worse at RAG.
 
 -  — FLIP/HOLD/TRANSFER: 24/30. HOLD 12/12, TRANSFER 6/6. System generalizes.
+
+- [[Confidence_Guard]] — 0.50 threshold, 3-layer design (skip / gray zone / inject). Dec 20.
+- [[Embed_Config]] — 800-char paragraph-aware chunks, nomic-embed-text 768-dim, ChromaDB. Dec 20.

@@ -1,4 +1,6 @@
 # Ollama gfx1035 (RDNA 2 iGPU) — Not Supported
+n> **TL;DR:** 4B runs at 8.5 tokens per second on the Radeon 680M via Vulkan. That is 12x faster than the CPU-only path (0.7 tok/s). The silicon was there; Ollama just had not caught up.
+
 
 ## The Problem
 

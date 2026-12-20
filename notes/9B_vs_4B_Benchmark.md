@@ -1,4 +1,6 @@
 # 9B vs 4B A/B Benchmark
+n> **TL;DR:** 9B takes 39 seconds per response — 4.6x slower than 4B. It scored 14/18 on the quality test. Bigger model did not fix retrieval; the failure modes (compress, n_arms, same, summary) are identical to 4B.
+
 
 _2026-12-19. Same retrieval pipeline, same 18 questions, same reranker._
 

@@ -147,7 +147,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 |------|----------------|
 | 9B/14B as "ask" model | iGPU compute ceiling. 4B is the only interactive model. Waiting for discrete GPU or Ollama optimization. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | Wait for 14B to be the default on /ask. |
+| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-20).** 24/30 + 4/5 confirmation. FLIP failure mode: bare numerics in config context. |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 
 ---

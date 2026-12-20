@@ -1,6 +1,6 @@
 # Perturbation Eval — FLIP / HOLD / TRANSFER
 
-_2026-12-19. 30 pairs (12 FLIP, 12 HOLD, 6 TRANSFER). 4B, reranker active, n_results=5, truncation=800._
+_2026-12-19 (30-pair eval). 2026-12-20 (5-FLIP confirmation: 4/5, same failure mode). 30 pairs (12 FLIP, 12 HOLD, 6 TRANSFER). 4B, reranker active, n_results=5, truncation=800._
 
 ## Results
 

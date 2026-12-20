@@ -1,0 +1,26 @@
+{
+  "name": "ml-lab",
+  "version": "1.0.0",
+  "description": "_A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cosmikid/ml-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Cosmikid/ml-lab/issues"
+  },
+  "homepage": "https://github.com/Cosmikid/ml-lab#readme",
+  "dependencies": {
+    "@magnitudedev/cli": "^0.0.15"
+  }
+}
