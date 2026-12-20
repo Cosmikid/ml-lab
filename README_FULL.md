@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-17 — Module 10 (Decision Logging) live. Router active. 4B on Vulkan. 5/5 Open Book. 18/18 test questions._
+_Last updated: 2026-12-20 — Module 10 (Decision Logging) live. Router active. 4B on Vulkan. 5/5 Open Book. 18/18 test questions._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -9,7 +9,7 @@ A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, R
 
 ## The Story
 
-[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 17.
+[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 20.
 
 [From Blockchain to Machine Learning Local Silicon](STORY.md)
 
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (53 .md files, flat)                 │
+│       │     ├── notes/ (58 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -141,7 +141,7 @@ python reinforce_cartpole.py
 │       ├── NOTES.md / CHANGELOG.md                           │
 │       └── GPU-Issue.md                                      │
 │                                                             │
-││  bandits/ (20 .py experiment scripts)                      │
+││  bandits/ (23 .py experiment scripts)                      │
 │       │                                                     │
 │       ├── epsilon_greedy.py (standalone, CPU)               │
 │       ├── ucb1.py (standalone, CPU)                         │
@@ -173,7 +173,7 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (53 files, flat)
+notes/*.md (58 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
     → ChromaDB (persistent, file-based, no server, 351 chunks)
     → retrieve.py (top-5 most relevant chunks)
@@ -195,7 +195,7 @@ Why the system is shaped the way it is. The reasoning behind each architectural 
 
 ### Why RAG and not fine-tuning
 
-The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 53 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 58 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
 
 ### Why a confidence guard
 
@@ -203,7 +203,7 @@ Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant M
 
 The fix: if top-5 chunk similarity is below threshold (0.50), skip context injection (Layer 1). Gray zone (0.44–0.50): pass chunks, system prompt tells model to ignore irrelevant ones (Layer 2). The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
 
-Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 53-note vault on 8.5 tok/s GPU.
+Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 58-note vault on 8.5 tok/s GPU.
 
 ### Guard Test Results (Dec 7)
 
@@ -831,6 +831,8 @@ _What's novel vs. what's implemented from published work._
 | "Write the vault for the model's output vocabulary" | Design rule | 4B garbles `1.76e-07` → `0.00000`. Write "converged" instead. The exact value stays in the README for humans. New constraint for small-model RAG source material. |
 | llamacpp vs ggml = Vulkan vs CPU on gfx1035 | Empirical discovery | Not in Ollama release notes. Found by benchmarking. Same hardware, same flags, 12× difference based on runner. |
 | "A pipeline + one conditional edge = an agent" | Articulation | Clearer than the PocketFlow docs. The verify→retry edge is what separates a workflow from an agent. |
+| 9B = 14/18, 3 points below 4B (17/18), at 2.3x latency. Model size is not the fix. | Empirical discovery | Not in any published RAG benchmark. The obvious assumption (bigger model = better RAG) is wrong for retrieval-grounded systems. |
+| FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery | Identifies the exact boundary of what 4B can ground. Same failure mode as scientific notation, different surface. |
 
 **Interview framing:** "I didn't invent a new algorithm. I identified three failure modes not documented anywhere — rolling summaries dropping decisions, 4B models garbling scientific notation, and Ollama runner selection silently disabling GPU acceleration — and engineered specific fixes for each under a hardware constraint. The contribution is the failure-mode identification and the mitigation design, not the underlying patterns."
 
@@ -846,7 +848,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (351 chunks)
-├── notes/                    # Notes vault + RAG source (53 .md files)
+├── notes/                    # Notes vault + RAG source (58 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -867,6 +869,13 @@ _What's novel vs. what's implemented from published work._
 │   ├── z3po-api-session.md
 │   ├── Memory_Management.md
 │   ├── GPU-Issue.md
+│   ├── Confidence_Guard.md
+│   ├── Embed_Config.md
+│   ├── Perturbation_Eval.md
+│   ├── 9B_vs_4B_Benchmark.md
+│   ├── Pinned.md
+│   ├── Decisions.md
+│   └── Corrections.md
 │   ├── Agents_Schema.md
 │   ├── Self_Correction.md
 │   ├── Open_Book_Experiment.md
@@ -897,6 +906,9 @@ _What's novel vs. what's implemented from published work._
 │   ├── tool_call.py          # Module 7.1: tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow
+│   ├── rerank.py                 # Module 10c: cross-encoder reranker
+│   ├── perturb.py                # FLIP eval
+│   └── test_quality.py           # Quality test (already listed above, dedup)
 └── tools/                    # Legacy RAG + utilities
     ├── __init__.py
     ├── RESEARCH.md           # Future-use doc for research.py
@@ -931,6 +943,8 @@ _What's novel vs. what's implemented from published work._
 | Module 8 built (Dec 7) | Memory is not the context window. Rolling summary + ChromaDB session store. Cross-session retrieval working. |
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadnt caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
+| Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
+| Perturbation eval (Dec 19-20) | 24/30 + 4/5. RAG is grounded, not memorized. One documented failure mode. |
 
 | Module 8 live test (Dec 10) | 20-turn session: rolling summary did NOT preserve planted decisions. Fix: auto-log decisions to vault (Option C). |
 | Open Book Experiment complete (Dec 10) | 5/5 correct + ball & bat with thinking mode = $0.05. 4B math is sound with thinking budget. |
@@ -945,7 +959,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (53 notes, 351 chunks, RAG retrieval)
+- **Knows your stuff** (58 notes, 351 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -966,7 +980,7 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 |-------|----------|--------------------|-----|
 | Model | 4B, ~8.5 tok/s (Vulkan) | Frontier, ~100+ tok/s | **~90% of the gap** (speed closed, reasoning remains) |
 | Reasoning depth | Hedges, loses thread past ~6 steps | Holds complex multi-step chains | Model size |
-| Tool use | ReAct + 3 tools (works, but model fumbles) | Native, reliable, multi-tool | Model size |
+| Tool use | ReAct + 4 tools (works, but model fumbles) | Native, reliable, multi-tool | Model size |
 | Speed | ~10-15s per answer | ~2s | Model size + GPU |
 | Architecture | Vault, guard, memory, correction, ReAct | Same patterns | **Already built** |
 
@@ -984,7 +998,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (53 notes, 351 chunks, RAG retrieval)
+- **Knows your stuff** (58 notes, 351 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
