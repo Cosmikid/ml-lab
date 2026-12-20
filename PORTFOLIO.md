@@ -10,7 +10,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 55 notes, 335 chunks, nomic-embed-text |
+| Knows your work | RAG over 58 notes, 335 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 4 tools (rag_search, read_file, verify, list_notes) |
 | Routes queries | Keyword heuristic: fast path or full agent loop |
 | Remembers across sessions | Rolling summary + ChromaDB session store |

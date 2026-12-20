@@ -100,8 +100,8 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 55 |
-| ChromaDB chunks | 345 |
+| Notes in vault | 58 |
+| ChromaDB chunks | 351 |
 | RL experiment scripts | 21 |
 | Test questions passing | 18/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -109,7 +109,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | 4B inference speed | ~8.5 tok/s (Vulkan, 100% GPU) |
 | 9B inference speed | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B inference speed | ~60s (100% GPU, iGPU compute ceiling) |
-| ChromaDB retrieval | 77–155ms |
+| ChromaDB retrieval | 77–158ms |
 | Total RAG (4B) | ~10s |
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
 | Total /quick (4B) | ~8–12s (one call) |
