@@ -27,7 +27,7 @@ echo "      Waiting for Ollama..."
 for i in $(seq 1 15); do
   if curl -s http://localhost:11434/api/tags > /dev/null 2>&1; then
     echo "      ✓ Ollama ready"
-    echo "      Model: $(ollama ps --format '{{.NAME}}' 2>/dev/null | head -1 || echo 'none loaded')"
+    echo "      Model: $(ollama ps --format '{{.NAME}}' 2>/dev/null | head -1 | grep -v '^$' || echo 'none loaded (will load on first request)')"
     break
   fi
   sleep 1
