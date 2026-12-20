@@ -32,5 +32,5 @@ EOF
 - [x] 14B FLIP eval: 0/5. Parametric priors override retrieved context. 14B is worse at RAG than 4B. Reverted to 4B.
 - [x] Key Discovery 10 added to DISSERTATION.md
 - [x] Perturbation_Eval.md updated with 14B result
-- [x] DeepSeek R1 8B FLIP eval: . Parametric-prior boundary mapped.
-- [x] Reverted to 4B. Architecture unchanged.
+- [x] Magnitude hardware profile: independent hardware validation (CPU, RAM, GPU topology confirmed)
+- [ ] DeepSeek R1 8B FLIP eval: **Parked.** Reasoning model needs harness adaptation (300s timeout, thinking trace parsing, R1 tool-call format). 4B=4/5, 14B=0/5 binary is the finding.

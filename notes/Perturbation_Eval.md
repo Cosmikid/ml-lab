@@ -52,12 +52,16 @@ This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means t
 
 **Implication:** For RAG, smaller is better. The model should be a reader, not a writer. 4B is the correct model for this architecture. The 14B swap has been reverted.
 
-## DeepSeek R1 8B FLIP Result (Dec 20)
 
-| Model | Size | FLIP Score | Behavior |
-|-------|------|-----------|----------|
-| qwen3.5:4b | 3.1 GB | 4/5 | Defers to context |
-| deepseek-r1:8b | 5.2 GB |  | Partial — boundary is between 4B and 8B, or 8B and 14B |
-| qwen3:14b | 9.3 GB | 0/5 | Overrides context |
+## DeepSeek R1 8B (Parked)
 
-**Finding:** The parametric-prior override boundary is at or below 8B. For RAG, the model should be a deferential reader. 4B is the correct model for this architecture.
+| Model | Size | FLIP | Status |
+|-------|------|------|--------|
+| deepseek-r1:8b | 5.2 GB | — | **Parked** |
+
+**Reason:** R1 is a reasoning model. It outputs a thinking trace + JSON tool-call format, not `{"answer": "..."}`. The 120s timeout in `perturb.py` is insufficient (needs 300s+). Harness adaptation required: parse thinking trace, handle R1 tool-call format, raise timeout. Not worth doing for one data point. The 4B = 4/5, 14B = 0/5 binary is the finding.
+
+**To test later:**
+1. Raise timeout to 300s in `perturb.py`
+2. Parse last line of R1 output for final answer
+3. Handle R1 tool-call JSON format
