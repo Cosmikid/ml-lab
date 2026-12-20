@@ -34,3 +34,16 @@ EOF
 - [x] Perturbation_Eval.md updated with 14B result
 - [x] Magnitude hardware profile: independent hardware validation (CPU, RAM, GPU topology confirmed)
 - [ ] DeepSeek R1 8B FLIP eval: **Parked.** Reasoning model needs harness adaptation (300s timeout, thinking trace parsing, R1 tool-call format). 4B=4/5, 14B=0/5 binary is the finding.
+
+## Next (Dec 20 — where we left off)
+
+| # | What | Effort | Impact |
+|---|------|--------|--------|
+| 1 | Re-run full 30-pair eval after TL;DR fixes | 15 min | Proves 6 FLIP failures → 10-12/12 |
+| 2 | Fix FLIP 4 (cross-note retrieval): add disambiguation line to a2c_cartpole.md | 30 min | Closes last 4B FLIP failure → 5/5 |
+| 3 | DeepSeek R1 8B harness adaptation (300s timeout, thinking trace parsing) | 2-3 hrs | One data point. Parked. |
+| 4 | Research.py (Brave Search → vault) | 1-2 hrs | Agent pulls external knowledge |
+| 5 | AMI image + hardware bundle | 4-6 hrs | Distribution. Portfolio multiplier |
+
+**Plan:** Do #1 and #2 next session (45 min). Target: 28-30/30 perturbation + 5/5 FLIP. Zero known failures. Then apply.
+
