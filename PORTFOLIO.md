@@ -32,7 +32,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "Write the vault for the model output vocabulary" | Design rule |
 | iGPU compute ceiling determines model usability (not runner, not memory) | Empirical discovery |
 | "A pipeline + one conditional edge = an agent" | Articulation |
-| 9B = 14/18, same as 4B, 2.3x slower. Model size is not the fix. | Empirical discovery |
+| 9B = 14/18, 3 points below 4B (17/18), at 2.3x latency. Model size is not the fix. | Empirical discovery |
+| FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery |
 
 ---
 
@@ -67,6 +68,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 9 | Self-Correction (detect, log, re-embed) | Done |
 | 10 | Decision Logging (detect, log, re-embed) | Live |
 | 10b | Pinned Facts (always-injected, immune to summarization) | Live |
+| 10c | Cross-Encoder Reranker (ms-marco-MiniLM-L6-v2, 62ms CPU) | Live |
 
 ---
 
@@ -110,6 +112,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 24/30 + 4/5 confirmation |
 
 
 
@@ -161,7 +164,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Full Record
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
-- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 17
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 20
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
