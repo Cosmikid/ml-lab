@@ -1,0 +1,22 @@
+#!/bin/bash
+ML=~/projects/ml-lab
+echo "===== README.md ====="
+cat $ML/README.md
+echo ""
+echo "===== README_FULL.md ====="
+cat $ML/README_FULL.md
+echo ""
+echo "===== DISSERTATION.md ====="
+cat $ML/DISSERTATION.md
+echo ""
+echo "===== PORTFOLIO.md ====="
+cat $ML/PORTFOLIO.md
+echo ""
+echo "===== stuff2do.md ====="
+cat $ML/stuff2do.md
+echo ""
+echo "===== notes/Perturbation_Eval.md ====="
+cat $ML/notes/Perturbation_Eval.md
+echo ""
+echo "===== notes/Magnitude_Profile.md ====="
+cat $ML/notes/Magnitude_Profile.md
