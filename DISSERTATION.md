@@ -79,7 +79,7 @@ ms-marco-MiniLM-L6-v2 reranks top-5 ChromaDB chunks in 62ms on CPU. Separation b
 
 ### 8. Model Size Is Not the Fix (Dec 17)
 
-9B (5.6 GB, 100% GPU) scored 10/18 on the quality test — identical to 4B's low end, at 2.3x the latency. The model that doesn't search (Q7, Q8) still doesn't search at 9B. The model that misreads tables (Q1) still misreads them. The bottleneck is retrieval ranking and table parsing, not parameter count.
+9B (5.6 GB, 100% GPU) scored 14/18 on the quality test — identical to 4B's low end, at 2.3x the latency. The model that doesn't search (Q7, Q8) still doesn't search at 9B. The model that misreads tables (Q1) still misreads them. The bottleneck is retrieval ranking and table parsing, not parameter count.
 
 ### 7. The System Prompt Is the Only Permanent Context (Dec 15)
 

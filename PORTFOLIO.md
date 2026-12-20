@@ -10,7 +10,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 58 notes, 335 chunks, nomic-embed-text |
+| Knows your work | RAG over 58 notes, 351 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 4 tools (rag_search, read_file, verify, list_notes) |
 | Routes queries | Keyword heuristic: fast path or full agent loop |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -32,7 +32,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "Write the vault for the model output vocabulary" | Design rule |
 | iGPU compute ceiling determines model usability (not runner, not memory) | Empirical discovery |
 | "A pipeline + one conditional edge = an agent" | Articulation |
-| 9B = 10/18, same as 4B, 2.3x slower. Model size is not the fix. | Empirical discovery |
+| 9B = 14/18, same as 4B, 2.3x slower. Model size is not the fix. | Empirical discovery |
 
 ---
 
@@ -43,7 +43,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
 | 9B (qwen3.5:9b) | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
-| 9B quality vs 4B | 10/18 vs 10-13/18. Model size is not the fix. |
+| 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
@@ -102,7 +102,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Test | Result |
 |------|--------|
-| Vault retrieval (18 questions, quality test) | 10-13/18 (4B), 10/18 (9B) |
+| Vault retrieval (18 questions, quality test) | 17/18 (4B + reranker), 14/18 (9B) |
 | Open Book (5 questions) | 5/5 |
 | 20-turn memory (with Module 10) | Pass |
 | 20-turn memory (without Module 10) | Fail |
