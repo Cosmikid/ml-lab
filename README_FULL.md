@@ -1023,6 +1023,7 @@ That's the through-line from Midnight City to today. One box. One agent. No clou
 | `./learn.sh "wrong" "right"` | Log a correction |
 | `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
 | `./vault-status.sh` | Health check |
+| `brief` | Cat all key .md files for context (paste into new conversation) |
 
 > **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 
