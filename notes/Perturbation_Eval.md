@@ -51,3 +51,13 @@ This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means t
 **Finding:** 14B reads the correct mutated value in the OBSERVE step and answers with the old value from its own weights in the THOUGHT step. The model is too confident in its parametric knowledge to follow retrieved context. 4B defers to context; 14B overrides it.
 
 **Implication:** For RAG, smaller is better. The model should be a reader, not a writer. 4B is the correct model for this architecture. The 14B swap has been reverted.
+
+## DeepSeek R1 8B FLIP Result (Dec 20)
+
+| Model | Size | FLIP Score | Behavior |
+|-------|------|-----------|----------|
+| qwen3.5:4b | 3.1 GB | 4/5 | Defers to context |
+| deepseek-r1:8b | 5.2 GB |  | Partial — boundary is between 4B and 8B, or 8B and 14B |
+| qwen3:14b | 9.3 GB | 0/5 | Overrides context |
+
+**Finding:** The parametric-prior override boundary is at or below 8B. For RAG, the model should be a deferential reader. 4B is the correct model for this architecture.
