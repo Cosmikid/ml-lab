@@ -5,6 +5,13 @@
 - Created Embed_Config.md (800-char chunks, nomic-embed-text 768-dim, ChromaDB wiki collection).
 - Added TL;DR lines to GPU-Issue.md (8.5 tok/s) and 9B_vs_4B_Benchmark.md (39s, 14/18).
 - Perturbation_Eval.md updated with Dec 20 confirmation.
+## 2026-12-20
+
+- FLIP eval confirmed: 4/5 (PPO ep, Thompson MAE, Gridworld converged, Q bins). 1 FAIL (A2C wall time — cross-note retrieval, documented limitation).
+- Created Confidence_Guard.md (0.50 threshold, 3-layer design, test results).
+- Created Embed_Config.md (800-char chunks, nomic-embed-text 768-dim, ChromaDB wiki collection).
+- Added TL;DR lines to GPU-Issue.md (8.5 tok/s) and 9B_vs_4B_Benchmark.md (39s, 14/18).
+- Perturbation_Eval.md updated with Dec 20 confirmation.
 - Perturbation eval: 24/30 (FLIP 6/12, HOLD 12/12, TRANSFER 6/6)
 - HOLD + TRANSFER perfect: system generalizes, not pattern-matching
 - FLIP failures all bare numerics in config context (same fix as gridworld converged)

@@ -12,3 +12,20 @@
 - [x] 9B permanently parked. Finding: for RAG, model should be a reader not a writer.
 - [x] notes/9B_vs_4B_Benchmark.md created
 
+
+## Done (Dec 20)
+
+- [x] FLIP eval 5-mutation confirmation: 4/5 (1 FAIL = cross-note retrieval, documented)
+- [x] Confidence_Guard.md created (0.50 threshold, 3-layer design)
+- [x] Embed_Config.md created (800-char chunks, nomic-embed-text 768-dim)
+- [x] TL;DR lines added: GPU-Issue.md (8.5 tok/s), 9B_vs_4B_Benchmark.md (39s, 14/18)
+- [x] Perturbation_Eval.md updated with Dec 20 confirmation
+- [x] Re-embed: 353 chunks, 58 files
+
+## Next
+
+- [ ] GitHub repo: clean init, push, tag v1.0
+- [ ] Portfolio.md: 30-second version (link from README)
+- [ ] STORY.md: final pass
+- [ ] 14B: wait for Ollama Vulkan tuning or discrete GPU
+EOF   
