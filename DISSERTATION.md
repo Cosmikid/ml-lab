@@ -1,6 +1,6 @@
 # The Z3PO Dissertation
 
-_2026-11-11 → 2026-12-15. One box. One agent. No cloud. Just code and silicon._
+_2026-11-11 → 2026-12-20. One box. One agent. No cloud. Just code and silicon._
 
 ---
 
@@ -73,15 +73,15 @@ The 20-turn test proved it twice. You plant 5 constraints in turns 5–15. The s
 
 One function, 5 lines. If the query has a vault-specific word ("bellman", "ppo", "a2c"), it goes to the full ReAct loop. Otherwise, it goes to a direct Ollama call. The model picks its own engine per question. Simple questions are fast. Hard questions get the full treatment.
 
-### 9. Cross-Encoder Reranking Solves the Ranking Problem (Dec 19)
+### 6. Cross-Encoder Reranking Solves the Ranking Problem (Dec 19)
 
 ms-marco-MiniLM-L6-v2 reranks top-5 ChromaDB chunks in 62ms on CPU. Separation between relevant and irrelevant chunks: 4.75 vs -11.4 (16-point gap). ChromaDB cosine similarity gave 0.3–0.5 range where things got fuzzy. The reranker makes the distinction unambiguous. Cost: 0.4% of total query time.
 
-### 8. Model Size Is Not the Fix (Dec 17)
+### 7. Model Size Is Not the Fix (Dec 17)
 
 9B (5.6 GB, 100% GPU) scored 14/18 on the quality test — identical to 4B's low end, at 2.3x the latency. The model that doesn't search (Q7, Q8) still doesn't search at 9B. The model that misreads tables (Q1) still misreads them. The bottleneck is retrieval ranking and table parsing, not parameter count.
 
-### 7. The System Prompt Is the Only Permanent Context (Dec 15)
+### 8. The System Prompt Is the Only Permanent Context (Dec 15)
 
 The rolling summary compresses, the context window evicts, the session store
 retrieves on demand. The system prompt is the one part of the context that is
@@ -90,7 +90,7 @@ that structural guarantee: identity, unit preferences, "never do X" rules live
 in the system prompt, not in retrieval. They are present on every turn at a
 fixed cost of ~50–100 tokens. No retrieval needed. No summarization risk.
 
-### 6. The Verify Tool Is the Safety Net (Dec 14)
+### 9. The Verify Tool Is the Safety Net (Dec 14)
 
 The model proposes, Python disposes. `verify()` checks math claims against sympy and vault facts against a FACTS dict. 4B won't call it reliably (model-size limitation), so the app auto-verifies any answer containing a number in scientific notation. The architecture compensates for the model's weakness.
 
@@ -103,7 +103,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | Notes in vault | 58 |
 | ChromaDB chunks | 351 |
 | RL experiment scripts | 21 |
-| Test questions passing | 18/18 |
+| Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
 | 20-turn memory test | Pass (with Module 10) |
 | 4B inference speed | ~8.5 tok/s (Vulkan, 100% GPU) |
@@ -138,6 +138,8 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | **Vulkan GPU unlocked (Dec 13)** | **0.7 → 8.5 tok/s. The 10× unlock changes everything downstream** |
 | **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
 | **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
+| **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
+| **Perturbation eval (Dec 19-20)** | **24/30 + 4/5. RAG is grounded, not memorized. One documented failure mode.** |
 
 ---
 
