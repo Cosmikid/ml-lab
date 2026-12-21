@@ -181,13 +181,30 @@ def run_react(task: str):
 
             # Confidence guard
             from guard import check as guard_check
+            answer = msg["content"]
+            g = None
             if context_parts:
                 full_context = "\n\n".join(context_parts)
-                g = guard_check(msg['content'], full_context)
+                g = guard_check(answer, full_context)
                 status = "OK" if g["pass"] else "FLAG"
                 print(f"  [GUARD {status}] conf={g['confidence']:.2f} - {g['reason']}")
 
-            return msg["content"]
+            # Retry 1: model said "not found" but answer may exist in other modules
+            if any(p in answer.lower() for p in ["cannot find", "not contain", "do not contain", "i cannot"]):
+                if step < MAX_STEPS:
+                    print(f"  [RETRY] Model said 'not found' — retrying without module filter")
+                    messages.append(msg)
+                    messages.append({"role": "user", "content": "Try again. Search WITHOUT a module filter (omit the module parameter). The answer exists in the vault."})
+                    continue
+
+            # Retry 2: guard flagged the answer
+            if g and not g["pass"] and step < MAX_STEPS:
+                print(f"  [RETRY] Guard flagged answer — re-prompting with strict context-only instruction")
+                messages.append(msg)
+                messages.append({"role": "user", "content": "Your answer contains numbers not in the provided context. Answer ONLY using the retrieved context above. If the exact value is not in the context, say 'not in context.' Do NOT use your general knowledge."})
+                continue
+
+            return answer
 
     print(f"\n[STOP] Max steps ({MAX_STEPS}) reached without final answer.")
     return None
