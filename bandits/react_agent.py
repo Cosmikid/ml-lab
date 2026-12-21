@@ -3,6 +3,7 @@
 Experiment 7.2: ReAct Loop (Reasoning + Acting)
 Thought → Action → Observation → Thought → ... → Final Answer
 from pathlib import Path
+from guard import check as guard_check
 """
 
 from pathlib import Path
@@ -146,6 +147,8 @@ def run_react(task: str):
     print(f"Task: {task}\n")
     print("=" * 60)
 
+    context_parts = []
+
     for step in range(1, MAX_STEPS + 1):
         t0 = time.time()
         resp = call_ollama(messages, tools=None if step == MAX_STEPS else TOOLS, think=(step == MAX_STEPS))
@@ -164,6 +167,8 @@ def run_react(task: str):
             print(f"  ACTION:  {name}({json.dumps(args)})")
 
             result = TOOL_MAP[name](**args)
+            if name == "rag_search":
+                context_parts.append(result)
             print(f"  OBSERVE: {result[:150]}...")
 
             messages.append(msg)
@@ -173,6 +178,15 @@ def run_react(task: str):
             print(f"  THOUGHT: {msg.get('content', '')[:100]}")
             print(f"\n{'=' * 60}")
             print(f"FINAL ANSWER:\n{msg['content']}")
+
+            # Confidence guard
+            from guard import check as guard_check
+            if context_parts:
+                full_context = "\n\n".join(context_parts)
+                g = guard_check(msg['content'], full_context)
+                status = "OK" if g["pass"] else "FLAG"
+                print(f"  [GUARD {status}] conf={g['confidence']:.2f} - {g['reason']}")
+
             return msg["content"]
 
     print(f"\n[STOP] Max steps ({MAX_STEPS}) reached without final answer.")
