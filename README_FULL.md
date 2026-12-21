@@ -141,7 +141,7 @@ python reinforce_cartpole.py
 │       ├── NOTES.md / CHANGELOG.md                           │
 │       └── GPU-Issue.md                                      │
 │                                                             │
-││  bandits/ (28 .py + router.pkl)                      │
+││  bandits/ (33 .py + router.pkl)                      │
 │       │                                                     │
 │       ├── epsilon_greedy.py (standalone, CPU)               │
 │       ├── ucb1.py (standalone, CPU)                         │
