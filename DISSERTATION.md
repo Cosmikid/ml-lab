@@ -278,3 +278,20 @@ PocketFlow?" → R1. "Why does SAC use twin Q-networks?" → R1.
 
 **Next:** Log routing decisions to CSV for RF retraining. Retrain router.pkl at 100+ samples.
 Run full 30-pair eval with router active (measure 4B-only vs routed).
+
+### Bounded Self-Reference
+
+The system is self-referential in four ways: it routes itself, logs its own
+decisions, retrains its own router, and corrects its own answers. Each loop
+is bounded by construction — the router is a 100-tree random forest (not a
+neural net with a drifting objective), the guard is a regex + number check,
+the correction is a file append, and the ReAct loop has a hard MAX_STEPS
+ceiling. No component has an unbounded optimization target.
+
+The "monster" framing undersells the actual design. The real risk would be
+a routing loop or a retrain with no backup. Both are covered: `.pkl.bak`
+before every retrain, `MAX_STEPS` on every ReAct run, the guard flagging
+post-hoc. It's a well-behaved Swiss Army knife, not a golem. The system
+improves because the user corrects it, not because it optimizes itself.
+That distinction is the whole design.
+EOF   
