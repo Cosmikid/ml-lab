@@ -66,3 +66,6 @@
 
 - [[Confidence_Guard]] — 0.50 threshold, 3-layer design (skip / gray zone / inject). Dec 20.
 - [[Embed_Config]] — 800-char paragraph-aware chunks, nomic-embed-text 768-dim, ChromaDB. Dec 20.
+- [9B_vs_4B_Benchmark](9B_vs_4B_Benchmark.md) — A/B test: 9B=14/18 vs 4B=17/18. 5x slower, 3 worse. Model size is not the fix. Links: [[Perturbation_Eval]]
+- [Perturbation_Eval](Perturbation_Eval.md) — 30-pair FLIP/HOLD/TRANSFER eval. 26/30 (±4 variance), 3-4/5 FLIP. Stable failures = parametric override. Links: [[9B_vs_4B_Benchmark]]
+EOF   
