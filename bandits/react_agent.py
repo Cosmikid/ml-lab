@@ -37,9 +37,28 @@ def route_model(messages: list, override: str = None) -> str:
             break
     has_vault = any(kw in last_user for kw in VAULT_KEYWORDS)
     word_count = len(last_user.split())
-    if has_vault or word_count > 15:
+    try:
+        import pickle
+        with open(Path(__file__).parent / "router.pkl", "rb") as f:
+            clf = pickle.load(f)
+        features = [
+            len(last_user.split()),
+            len(last_user),
+            1 if has_vault else 0,
+            1 if any(w in last_user for w in ["why", "explain", "prove", "derive", "reason"]) else 0,
+            1 if any(w in last_user for w in ["what is", "what was", "how many", "what are"]) else 0,
+            1 if "vs" in last_user or "difference" in last_user or "compare" in last_user else 0,
+            1 if any(c.isdigit() for c in last_user) else 0,
+            last_user.count("?"),
+            1 if word_count > 12 else 0,
+            1 if any(w in last_user for w in ["step", "process", "how does", "how do"]) else 0,
+        ]
+        pred = clf.predict([features])[0]
+        return MODEL_R1 if pred == 1 else MODEL_4B
+    except Exception:
+        if has_vault or word_count > 15:
+            return MODEL_4B
         return MODEL_4B
-    return MODEL_4B
 RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 8
 
