@@ -23,7 +23,7 @@ Context:
 def generate(query: str, top_k: int = 5) -> str:
     """Retrieve context and generate an answer via Qwen 2.5."""
     results = retrieve(query, top_k)
-    context = format_context(results)
+    context = format_context(results, query)
 
     client = Client(host=OLLAMA_URL)
     response = client.chat(

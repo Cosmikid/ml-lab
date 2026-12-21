@@ -108,7 +108,6 @@ def rag_search(query: str, module: int = None) -> str:
 def list_notes() -> str:
     index = Path(__file__).parent.parent / "notes" / "index.md"
     return index.read_text()
-    return "\n".join(files)
 
 
 TOOL_MAP = {

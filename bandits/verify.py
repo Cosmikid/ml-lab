@@ -5,14 +5,14 @@ Z3PO proposes, Python disposes.
 """
 
 import sympy
-from sympy import symbols, simplify, diff, latex
+from sympy import symbols, simplify, diff
 
 # --- Math verification ---
 
 def verify_math(claim: str) -> dict:
     """Verify a mathematical claim using sympy."""
     x, y = symbols('x y')
-    
+
     # Pattern: "derivative of f(x) is g(x)"
     deriv_patterns = [
         ("derivative of x**2 is 2x", lambda: diff(x**2, x) == 2*x),
@@ -23,9 +23,9 @@ def verify_math(claim: str) -> dict:
         ("derivative of cos(x) is -sin(x)", lambda: diff(sympy.cos(x), x) == -sympy.sin(x)),
         ("derivative of e**x is e**x", lambda: diff(sympy.exp(x), x) == sympy.exp(x)),
     ]
-    
+
     claim_lower = claim.lower().strip()
-    
+
     for pattern, check in deriv_patterns:
         if pattern in claim_lower:
             try:
@@ -33,7 +33,7 @@ def verify_math(claim: str) -> dict:
                 return {"verified": bool(result), "evidence": f"sympy: {pattern} -> {result}"}
             except Exception as e:
                 return {"verified": False, "evidence": f"sympy error: {e}"}
-    
+
     # Pattern: "f(x) = g(x)" (identity check)
     if "=" in claim and "derivative" not in claim_lower:
         parts = claim.split("=")
@@ -45,7 +45,7 @@ def verify_math(claim: str) -> dict:
                 return {"verified": bool(result), "evidence": f"sympy: {parts[0].strip()} = {parts[1].strip()} -> {result}"}
             except Exception as e:
                 return {"verified": False, "evidence": f"Could not parse as math: {e}"}
-    
+
     return {"verified": False, "evidence": "No math pattern recognized"}
 
 
@@ -79,14 +79,14 @@ FACTS = {
 def verify_fact(claim: str) -> dict:
     """Verify a factual claim against known vault values."""
     claim_lower = claim.lower().strip()
-    
+
     for key, value in FACTS.items():
         if key in claim_lower:
             if value in claim_lower:
                 return {"verified": True, "evidence": f"Vault fact: {key} = {value}"}
             else:
                 return {"verified": False, "evidence": f"Vault fact: {key} = {value} (claim doesn't match)"}
-    
+
     return {"verified": False, "evidence": "No vault fact matched"}
 
 
@@ -113,10 +113,10 @@ if __name__ == "__main__":
         "The clip value is 0.2",
         "The capital of France is Paris",
     ]
-    
+
     print("=== Verify Tool Tests ===\n")
     for claim in tests:
         result = verify(claim)
         status = "OK" if result["verified"] else "XX"
         print(f"[{status}] {claim}")
-        print(f"     {result['evidence']}\n")   
+        print(f"     {result['evidence']}\n")

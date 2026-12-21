@@ -1,7 +1,6 @@
 """Speed test: LLM inference, embeddings, and full RAG pipeline."""
 
 import time
-import numpy as np
 import chromadb
 from ollama import Client
 
@@ -59,4 +58,4 @@ print(f"  Generate: {generate_time:.2f}s ({tokens} tokens, {tokens/generate_time
 total = time.perf_counter() - start_total
 print(f"  Total RAG: {total:.2f}s")
 
-print("\n=== Done ===")   
+print("\n=== Done ===")

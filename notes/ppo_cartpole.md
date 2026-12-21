@@ -42,7 +42,7 @@ Custom PPO implementation (clipped surrogate + GAE) on CartPole-v1, CPU-only. Di
 | **1100** | **500** |
 | 1300 | 460 |
 | 1500 | 202 |
-| 1800 | 182 |
+| 800 | 182 |
 | **2000** | **500** |
 
 

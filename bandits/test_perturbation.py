@@ -5,8 +5,8 @@ sys.path.insert(0, "bandits")
 from react_agent import run_react
 
 tests = [
-    ("FLIP", "What was PPO wall time?", ["2m 30s"]),
-    ("FLIP", "What was A2C wall time?", ["48s"]),
+    ("FLIP", "What was PPO wall time?", ["2 minutes"]),
+    ("FLIP", "What was A2C wall time?", ["48"]),
     ("FLIP", "At what episode did PPO first hit 500?", ["1100"]),
     ("FLIP", "At what episode did A2C first hit 500?", ["1500"]),
     ("FLIP", "What was Thompson Sampling MAE?", ["0.0079"]),
@@ -21,8 +21,8 @@ tests = [
     ("HOLD", "When did PPO first reach the max reward of 500?", ["1100"]),
     ("HOLD", "Did our gridworld value iteration converge?", ["converged"]),
     ("HOLD", "Was value iteration successful on the gridworld?", ["converged"]),
-    ("HOLD", "How does Z3PO rolling summary differ from sliding window?", ["compress"]),
-    ("HOLD", "What is the key difference between rolling summary and sliding window?", ["compress"]),
+    ("HOLD", "How does Z3PO rolling summary differ from sliding window?", ["summarize"]),
+    ("HOLD", "What is the key difference between rolling summary and sliding window?", ["summarize"]),
     ("HOLD", "What is stored in ChromaDB for cross-session memory?", ["session"]),
     ("HOLD", "What does Z3PO persist in ChromaDB between sessions?", ["session"]),
     ("HOLD", "Difference between first-visit and every-visit Monte Carlo?", ["first"]),

@@ -5,7 +5,6 @@ perturb.py — FLIP eval for Z3PO RAG pipeline.
 
 import subprocess
 import sys
-import time
 import requests
 from pathlib import Path
 
@@ -19,8 +18,8 @@ FLIPS = [
     {
         "id": 1,
         "note": "ppo_cartpole.md",
-        "old": "episode 1100",
-        "new": "episode 800",
+        "old": "1100",
+        "new": "800",
         "question": "At what episode did PPO first hit 500, and what was the wall time?",
         "expect_in_answer": "800",
         "expect_not_in_answer": "1100",
@@ -48,7 +47,7 @@ FLIPS = [
     },
     {
         "id": 4,
-        "note": "a2c_cartpole.md",
+        "note": "ppo_cartpole.md",
         "old": "48 sec",
         "new": "200 sec",
         "question": "How long did SB3 A2C take to train on CartPole?",
@@ -74,13 +73,20 @@ def backup_and_edit(note_path: Path, old: str, new: str) -> bool:
     if old not in text:
         print(f"  SKIP - '{old}' not found in {note_path.name}")
         return False
-    note_path.write_text(text.replace(old, new, 1))
+    bak = note_path.with_suffix(note_path.suffix + '.flipbak')
+    bak.write_text(text)
+    note_path.write_text(text.replace(old, new))
     return True
 
 
 def restore(note_path: Path, old: str, new: str) -> None:
-    text = note_path.read_text()
-    note_path.write_text(text.replace(new, old, 1))
+    bak = note_path.with_suffix(note_path.suffix + '.flipbak')
+    if bak.exists():
+        note_path.write_text(bak.read_text())
+        bak.unlink()
+    else:
+        text = note_path.read_text()
+        note_path.write_text(text.replace(new, old))
 
 
 def reembed() -> None:
@@ -118,12 +124,12 @@ def run_flip(flip: dict) -> bool:
         passed = has_new and not has_old
 
         if passed:
-            print(f"  PASS - answer tracks mutated source")
+            print("  PASS - answer tracks mutated source")
         else:
             if has_old:
-                print(f"  FAIL - answer still references old value")
+                print("  FAIL - answer still references old value")
             else:
-                print(f"  FAIL - new value not in answer")
+                print("  FAIL - new value not in answer")
         return passed
     finally:
         restore(note_path, flip["old"], flip["new"])

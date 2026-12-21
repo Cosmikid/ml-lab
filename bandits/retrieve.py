@@ -117,13 +117,11 @@ if __name__ == "__main__":
     main()
 
 
-def format_context(results: list[dict]) -> str:
+def format_context(results: list[dict], query: str) -> str:
     """Format retrieved chunks into a context string for the LLM."""
     if not results:
         return ""
-    parts = []
-    for i, r in enumerate(results, 1):
-        parts.append(f"[{i}] ({r['source_file']})\n{r['text']}")
-    # Rerank with cross-encoder
-    reranked = rerank(query, "\n\n".join(parts) if isinstance("\n\n".join(parts), list) and len("\n\n".join(parts)) > 0 and isinstance("\n\n".join(parts)[0], str) else [c["text"] for c in "\n\n".join(parts)], top_k=5)
-    return [chunk for chunk, score in reranked]
+    parts = [r['text'] for r in results]
+    reranked = rerank(query, parts, top_k=5)
+    chunks = [chunk for chunk, score in reranked]
+    return "\n\n".join(f"({r['source_file']})\n{c}" for r, c in zip(results, chunks))

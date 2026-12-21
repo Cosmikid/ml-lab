@@ -77,7 +77,7 @@ def train(
         )
         value_loss = nn.MSELoss()(torch.stack(values), td_targets)
 
-        loss = policy_loss + 0.5 * value_loss
+        loss = policy_loss + 2.0 * value_loss
 
         optimizer.zero_grad()
         loss.backward()

@@ -2,7 +2,6 @@
 
 import torch
 import torch.nn as nn
-import numpy as np
 import gymnasium as gym
 
 # ─── Hyperparameters ───────────────────────────────────────────────
@@ -179,4 +178,4 @@ def main():
     print(f"Saved {len(results)} rows to ppo_results.csv")
 
 if __name__ == "__main__":
-    main()   
+    main()

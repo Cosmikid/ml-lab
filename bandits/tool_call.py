@@ -98,7 +98,7 @@ def main():
         print(f"\n[Step 3] Tool returned {len(result)} chars:")
         print(f"\n{result}")
     else:
-        print(f"\n  No tool call. Z3PO answered directly:")
+        print("\n  No tool call. Z3PO answered directly:")
         print(f"\n{'=' * 60}")
         print(f"ANSWER:\n{msg['content']}")
 

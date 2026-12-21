@@ -29,4 +29,4 @@ print(f"Estimates:   {final_vals.round(3)}")
 print(f"Best arm:    {np.argmax(means)}, estimated best: {np.argmax(final_vals)}")
 
 mae = np.abs(means - final_vals).mean()
-print(f"MAE:         {mae:.4f}")   
+print(f"MAE:         {mae:.4f}")

@@ -6,9 +6,6 @@ checkpoints/
 *.parquet
 *.pkl
 *.h5
-EOF   
-checkpoints/vector_db/
-checkpoints/
 .obsidian/
 .webui_secret_key
 .vscode/

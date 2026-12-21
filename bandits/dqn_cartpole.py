@@ -18,7 +18,7 @@ for i in range(5):
         done = terminated or truncated
     print(f'Episode {i+1}: {steps} steps')
     results.append((i, int(steps)))
-EOF   
+EOF
 
 import csv
 with open("dqn_results.csv", "w") as f:

@@ -52,16 +52,17 @@ class MemoryBuffer:
     def to_session_record(self):
         return {"summary": self.summary,"turn_count": len(self.turns),"token_count": self.token_count(),"timestamp": time.time()}
 def save_session(summary, metadata=None):
-    import chromadb, requests
+    import chromadb
+    import requests
     client = chromadb.PersistentClient(path="checkpoints/vector_db")
     col = client.get_or_create_collection("sessions", embedding_function=None)
     r = requests.post("http://localhost:11434/api/embed", json={"model":"nomic-embed-text","input":summary})
     emb = r.json()["embeddings"][0]
     col.add(ids=[str(time.time())], documents=[summary], embeddings=[emb], metadatas=[metadata or {"ts": time.time()}])
     print(f"Session saved to ChromaDB ({col.count()} total)")
-    print(f"Session saved to ChromaDB ({col.count()} total)")
 def load_sessions(query, top_k=3):
-    import chromadb, requests
+    import chromadb
+    import requests
     client = chromadb.PersistentClient(path="checkpoints/vector_db")
     col = client.get_or_create_collection("sessions", embedding_function=None)
     if col.count() == 0:

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """RAG ingestion: chunk notes → embed → upsert into ChromaDB with metadata."""
 
-import os
 import re
 import json
 import chromadb

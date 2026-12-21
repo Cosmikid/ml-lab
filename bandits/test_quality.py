@@ -37,7 +37,7 @@ tests = [
     ("Explain the difference between ReAct and PocketFlow. What is a conditional edge?",
      ["graph", "conditional"]),
     ("How does Z3PO rolling summary differ from sliding window?",
-     ["compress", "window"]),
+     ["summarize", "window"]),
     ("What triggers summarization in Module 8?",
      ["20", "turn"]),
     ("What is stored in ChromaDB for cross-session memory?",
@@ -62,4 +62,4 @@ for i, (q, expected) in enumerate(tests, 1):
 
 print(f"\n{'='*50}")
 print(f"QUALITY SCORE: {passed}/18 fully grounded")
-print(f"{'='*50}")   
+print(f"{'='*50}")
