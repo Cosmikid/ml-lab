@@ -35,9 +35,9 @@
 
 | # | What | Effort | Impact |
 |---|------|--------|--------|
-| 1 | Log routing decisions to CSV (query, model, pass/fail) for RF retraining | 1 hr | Grows training set from 42 → 100+ |
+| 1 | ~~Log routing decisions to CSV~~ | ✅ Done | routing_log.py + 3 samples |
 | 2 | Retrain router.pkl when 100+ samples accumulated | 30 min | Better routing accuracy |
 | 3 | Full 30-pair eval with router active (measure 4B-only vs routed) | 30 min | Proves router improves score |
-| 4 | GitHub repo: push, tag v1.0 | 15 min | Distribution |
-| 5 | Portfolio.md: 30-second version | 30 min | Link from README |
-| 6 | STORY.md: final pass | 1 hr | Narrative |
+| 4 | ~~GitHub repo: push, tag v1.0~~ | ✅ Done | MIT licensed, v1.0 tagged, pushed |
+| 5 | ~~Portfolio.md: 30-second version~~ | ✅ Done | Portfolio.md created |
+| 6 | ~~STORY.md: final pass~~ | ✅ Done | Cleanup + honest framing + bounded self-reference |
