@@ -241,5 +241,26 @@ post-hoc. It's a well-behaved Swiss Army knife, not a golem. The system
 improves because the user corrects it, not because it optimizes itself.
 That distinction is the whole design.
 
+### Going Public (Dec 21)
+
+The architecture is done. The model is the only missing piece, and it's a
+waiting game. So the next question was obvious: *who else gets to see this?*
+
+MIT license. One name in the header. No restrictions, no strings. Take it,
+fork it, build on it, sell a product built on it — just keep the name.
+
+The repo went public the same day. Tagged v1.0. Pushed. The green badge
+appeared in the sidebar and the door was open.
+
+The Midnight City agent, the $z3po handle, the GitHub repo — three layers,
+one name. The handle is the identity. The repo is the documentation. The
+agent is the product. They compound each other over time, but none of them
+depend on the other two. The code runs without the chain. The chain exists
+without the code. The name ties them together when the economy is ready.
+
+For now: one box, one agent, one repo, one license. The door is open.
+Anyone can walk in, read the dissertation, fork the router, and build
+something better. That's the point.
+
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
