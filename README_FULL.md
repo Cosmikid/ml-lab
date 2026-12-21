@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-20 — Module 10 (Decision Logging) live. Router active. 4B on Vulkan. 5/5 Open Book. 18/18 test questions._
+_Last updated: 2026-12-21 — V1.0. Random forest router (4B + R1 8B). Guard live. 26/30 perturbation. 3-4/5 FLIP. 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (58 .md files, flat)                 │
+│       │     ├── notes/ (61 .md files, flat)                 │
 │       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -141,7 +141,7 @@ python reinforce_cartpole.py
 │       ├── NOTES.md / CHANGELOG.md                           │
 │       └── GPU-Issue.md                                      │
 │                                                             │
-││  bandits/ (23 .py experiment scripts)                      │
+││  bandits/ (28 .py + router.pkl)                      │
 │       │                                                     │
 │       ├── epsilon_greedy.py (standalone, CPU)               │
 │       ├── ucb1.py (standalone, CPU)                         │
@@ -173,9 +173,9 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (58 files, flat)
+notes/*.md (61 files, flat)
     → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 351 chunks)
+    → ChromaDB (persistent, file-based, no server, 350 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -185,7 +185,7 @@ notes/*.md (58 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 351 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 350 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -273,6 +273,7 @@ Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 |--------|-------|-------|
 | qwen3.5:4b inference | **~8.5 tok/s** | Vulkan, 100% GPU (Dec 13) |
 | qwen3.5:9b inference | **~39s** | 100% GPU. iGPU compute ceiling. Parked. |
+| deepseek-r1:8b inference | **~9 tok/s (35s)** | 100% GPU. Routed by random forest for reasoning queries. |
 | nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~10s** | Was ~75s CPU |
@@ -297,6 +298,7 @@ See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 | **qwen3.5:4b** | ~8.5 tok/s | **Default for Z3PO** (interactive) |
 | qwen3.5:9b | ~39s | 100% GPU. iGPU compute ceiling. Parked. |
 | qwen3:14b (4-bit) | **~60s** | 100% GPU. iGPU compute ceiling. Parked. |
+| **deepseek-r1:8b** | **~9 tok/s (35s)** | **Reasoning model. Routed by random forest for hard queries.** |
 
 ---
 
@@ -815,7 +817,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **17: Memory** | "What triggers summarization in Module 8?" | ✅ |
 | **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | ✅ |
 
-**18/18 passing as of 2026-12-17.**
+**17/18 passing as of 2026-12-21.** (3e-4 = known 4B limitation)
 
 ---
 
@@ -833,6 +835,9 @@ _What's novel vs. what's implemented from published work._
 | "A pipeline + one conditional edge = an agent" | Articulation | Clearer than the PocketFlow docs. The verify→retry edge is what separates a workflow from an agent. |
 | 9B = 14/18, 3 points below 4B (17/18), at 2.3x latency. Model size is not the fix. | Empirical discovery | Not in any published RAG benchmark. The obvious assumption (bigger model = better RAG) is wrong for retrieval-grounded systems. |
 | FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery | Identifies the exact boundary of what 4B can ground. Same failure mode as scientific notation, different surface. |
+| 4B RAG variance: ±4/30 run-to-run. Single eval run is not a reliable signal. | Empirical discovery | No published RAG benchmark reports run-to-run variance for small models. Report as range, not point estimate. |
+| Rule-based confidence guard (number-grounding) catches parametric override post-hoc | Mechanism | If answer's numbers aren't in retrieved context → flag. Catches the exact failure mode of Key Discovery 10. |
+| Random forest model router: 42 samples, 10 features, 4B vs R1 per query. New model = new row. | Mechanism | Model escalation without architecture redesign. The router is the scaling story. |
 
 **Interview framing:** "I didn't invent a new algorithm. I identified three failure modes not documented anywhere — rolling summaries dropping decisions, 4B models garbling scientific notation, and Ollama runner selection silently disabling GPU acceleration — and engineered specific fixes for each under a hardware constraint. The contribution is the failure-mode identification and the mitigation design, not the underlying patterns."
 
@@ -848,7 +853,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (351 chunks)
-├── notes/                    # Notes vault + RAG source (58 .md files)
+├── notes/                    # Notes vault + RAG source (61 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -882,7 +887,7 @@ _What's novel vs. what's implemented from published work._
 │   ├── UPDATES.md
 │   ├── NOTES.md
 │   └── CHANGELOG.md
-├── bandits/                  # Experiment scripts + RAG pipeline (21 .py)
+├── bandits/                  # Experiment scripts + RAG pipeline (28 .py + router.pkl)
 │   ├── epsilon_greedy.py
 │   ├── ucb1.py
 │   ├── thompson_sampling.py
@@ -907,8 +912,14 @@ _What's novel vs. what's implemented from published work._
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow
 │   ├── rerank.py                 # Module 10c: cross-encoder reranker
+│   ├── guard.py                  # Module 10d: confidence guard (number-grounding)
+│   ├── router.pkl                # Module 10e: random forest model router
+│   ├── verify.py                 # Math + fact verification (sympy)
 │   ├── perturb.py                # FLIP eval
-│   └── test_quality.py           # Quality test (already listed above, dedup)
+│   ├── test_perturbation.py      # 30-pair perturbation eval
+│   ├── test_quality.py           # 18-question quality test
+│   ├── test_memory.py            # 31-turn memory integration test
+│   └── annotate.py               # Ontology annotation
 └── tools/                    # Legacy RAG + utilities
     ├── __init__.py
     ├── RESEARCH.md           # Future-use doc for research.py
@@ -944,7 +955,8 @@ _What's novel vs. what's implemented from published work._
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadnt caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 | Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
-| Perturbation eval (Dec 19-20) | 24/30 + 4/5. RAG is grounded, not memorized. One documented failure mode. |
+| Perturbation eval (Dec 19-21) | 26/30 (±4 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
+| R1 8B + Random Forest Router (Dec 21) | Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in 35s. New model = new row, not new architecture. |
 
 | Module 8 live test (Dec 10) | 20-turn session: rolling summary did NOT preserve planted decisions. Fix: auto-log decisions to vault (Option C). |
 | Open Book Experiment complete (Dec 10) | 5/5 correct + ball & bat with thinking mode = $0.05. 4B math is sound with thinking budget. |
@@ -959,7 +971,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (58 notes, 351 chunks, RAG retrieval)
+- **Knows your stuff** (61 notes, 350 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -987,7 +999,7 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 **Three paths forward:**
 
 1. **Bigger model, same box.** 18 GB RAM fits Qwen3.5:14B (4-bit, ~9 GB). Architecture doesn't change — just swap the model name.
-2. **Hybrid routing.** `/quick` for simple (4B, ~8.5 tok/s), `/ask` for hard (14B, ~60s but smarter). Router is live (Dec 17). General → /quick (~8s), vault → ReAct (~12-15s).
+2. **Hybrid routing. (DONE, Dec 21.)** Random forest router (router.pkl) picks 4B for lookups (7s) or R1 8B for reasoning (35s) per query. 42 training samples, 10 features. New model = new row in router, not new architecture.
 3. **Wait for Ollama 14B Vulkan tuning.** Current llamacpp runner may not be fully optimized for 14B on iGPU yet.
 
 **The honest framing:** You're not building a general-purpose reasoning engine with no memory of you. You're building a specialist that *knows your work* and gets better every week. The architecture is done. The model is the only missing piece, and it's a waiting game (gfx1035) or a RAM game (14B quantized). Everything else — the vault, the guard, the memory, the correction loop — is already built and already working.
@@ -998,7 +1010,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (58 notes, 351 chunks, RAG retrieval)
+- **Knows your stuff** (61 notes, 350 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1063,7 +1075,7 @@ EOF
 | Test | Score |
 |------|-------|
 | FLIP | 3-4/5 |
-| Perturbation | 23-25/30 (±4 variance) |
+| Perturbation | 26/30 (±4 variance) |
 | Quality | 17/18 |
 | Memory | PASS (3-4/4 facts, cross-session) |
 
