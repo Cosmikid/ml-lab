@@ -22,10 +22,14 @@ VAULT_KEYWORDS = {
     "vulkan", "gfx1035", "memory", "session"
 }
 
+MODEL_4B = "qwen3.5:4b"
+MODEL_R1 = "deepseek-r1:8b"
+
 def route_model(messages: list, override: str = None) -> str:
-    if override in ("4b", "14b"):
-        return "qwen3.5:4b" if override == "4b" else "qwen3.5:4b"
-    # Extract last user message for routing
+    if override == "4b":
+        return MODEL_4B
+    if override == "r1":
+        return MODEL_R1
     last_user = ""
     for m in reversed(messages):
         if m.get("role") == "user":
@@ -34,8 +38,8 @@ def route_model(messages: list, override: str = None) -> str:
     has_vault = any(kw in last_user for kw in VAULT_KEYWORDS)
     word_count = len(last_user.split())
     if has_vault or word_count > 15:
-        return "qwen3.5:4b"
-    return "qwen3.5:4b"
+        return MODEL_4B
+    return MODEL_4B
 RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 8
 
@@ -118,8 +122,11 @@ TOOL_MAP = {
 }
 
 
-def call_ollama(messages, tools=None, think: bool = True):
-    payload = {"model": route_model(messages), "messages": messages, "stream": False, "think": think}
+def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60):
+    model = route_model(messages)
+    if model == MODEL_R1:
+        timeout = 300
+    payload = {"model": model, "messages": messages, "stream": False, "think": think}
     if tools:
         payload["tools"] = tools
     req = urllib.request.Request(
@@ -127,8 +134,14 @@ def call_ollama(messages, tools=None, think: bool = True):
         data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        result = json.loads(resp.read())
+    # Extract thinking trace from R1
+    if model == MODEL_R1:
+        thinking = result.get("message", {}).get("thinking", "")
+        if thinking:
+            result["thinking"] = thinking.strip()
+    return result
 
 
 def run_react(task: str):
