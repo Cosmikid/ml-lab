@@ -27,14 +27,17 @@
 - [x] V1.0 lock-in: FLIP 3-4/5, Perturbation 23-25/30, Quality 17/18, Memory PASS
 - [x] Module retry + guard retry wired into react_agent.py (fixed 0.50, 39; perturbation 26/30)
 - [x] 4B RAG variance documented: ±4/30 run-to-run, stable failures = parametric override
+- [x] Module retry + guard retry wired into react_agent.py (fixed 0.50, 39; perturbation 26/30)
+- [x] R1 8B harness: route_model MODEL_R1, 300s timeout, message.thinking extraction
+- [x] Random forest router: 42 samples, 10 features, router.pkl, wired into route_model
 
-## Next (Dec 21 — where we left off)
+## Next (Dec 22 — where we left off)
 
 | # | What | Effort | Impact |
 |---|------|--------|--------|
-| 1 | Fix module routing: retry without module filter if model says "not found" | 30 min | Catches "I can't find it" when answer exists in vault |
-| 2 | Guard retry: if FLAG → re-prompt with "Answer ONLY from context" | 30 min | Converts FLAG → correct answer on retry |
-| 3 | XGBoost model router (4B vs reasoning model) | 2-3 hrs | Scales to R1 8B without 300s on easy queries |
-| 4 | GitHub repo: clean init, push, tag v1.0 | 30 min | Distribution |
+| 1 | Log routing decisions to CSV (query, model, pass/fail) for RF retraining | 1 hr | Grows training set from 42 → 100+ |
+| 2 | Retrain router.pkl when 100+ samples accumulated | 30 min | Better routing accuracy |
+| 3 | Full 30-pair eval with router active (measure 4B-only vs routed) | 30 min | Proves router improves score |
+| 4 | GitHub repo: push, tag v1.0 | 15 min | Distribution |
 | 5 | Portfolio.md: 30-second version | 30 min | Link from README |
 | 6 | STORY.md: final pass | 1 hr | Narrative |
