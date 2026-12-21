@@ -44,7 +44,9 @@ The decision: build our own local LLM agent on the **AMD Ryzen 7 6800U** (Rembra
 The runtime: **Ollama**, running via **Vulkan** on the 680M. We started with:
 
 - **Qwen 2.5** — the first local model, proving the pipeline worked
-- **Qwen 3.5 / 9B** — the step up, giving us real reasoning capability on 18 GB RAM
+- **Qwen 3.5:4B** — the default. 8.5 tok/s via Vulkan (Dec 13 unlock). The RAG model.
+- **DeepSeek R1:8B** — the reasoning model. 35s per response. Routed by random forest for hard queries.
+- **Qwen 3.5:9B / 14B** — 100% GPU but hit the iGPU compute ceiling (39s / 60s). Parked.
 
 The **TTD** (Time To Decision) we chose as our operating principle: the model should respond fast enough to feel *alive*, not like you're waiting on a server. On the 680M via Vulkan, we hit that threshold.
 
@@ -64,15 +66,14 @@ The **TTD** (Time To Decision) we chose as our operating principle: the model sh
 
 **So we've got roughly 10–12 GB of real headroom.** Here's what that buys us:
 
-| Model We Could Add | RAM Needed | Still Left After |
-|---|---|---|
-| qwen2.5:3b | ~2 GB | ~8 GB |
-| qwen3.5:4b | ~3.4 GB | ~7 GB |
-| qwen2.5:7b | ~4.5 GB | ~5.5 GB |
-| qwen3.5:9b | ~6–7 GB | ~3–4 GB |
-| mistral:7b | ~4.5 GB | ~5.5 GB |
+| Model | RAM | Speed | Role |
+|---|---|---|---|
+| qwen3.5:4b | 3.4 GB | 8.5 tok/s | **Default RAG model** |
+| deepseek-r1:8b | 5.2 GB | ~9 tok/s (35s) | **Reasoning model** (routed) |
+| qwen3.5:9b | 5.6 GB | ~39s | Parked (iGPU compute ceiling) |
+| qwen3:14b | 9.7 GB | ~60s | Parked (iGPU compute ceiling) |
 
-**Bottom line:** we can comfortably run a **7B model** alongside everything else and still have breathing room. A **9B model** is doable but tighter — close heavy browser tabs when running it. Anything bigger (13B+) would start leaning on swap and get slow.
+**Bottom line:** 4B + R1 8B run concurrently on 18 GB. The random forest router picks per query. 9B/14B fit in memory but can't run fast enough — the 16-CU iGPU is the ceiling, not RAM.
 
 For a $329 box, that's a hell of a lot of headroom.
 
@@ -100,7 +101,7 @@ Wiki files → chunk (800 chars, paragraph-aware) → nomic-embed-text (GPU) →
 
 This is the **RAG** (Retrieval-Augmented Generation) pattern. Z3PO doesn't memorize the wiki — it *looks it up* on demand.
 
-**First test:** query `"what is self-attention"` against a single sample wiki chunk returned a relevance score of **0.003** (normalized 0–1 scale, where 1.0 = exact semantic match). Low score, correct result — the chunk was the only one in the collection, so the L2 distance was large relative to a single-item store. As the collection grows, scores will tighten and discrimination between relevant and irrelevant chunks will improve.
+**First test:** query `"what is self-attention"` against a single sample wiki chunk returned a relevance score of **0.003** (normalized 0–1 scale, where 1.0 = exact semantic match). Low score, correct result — the chunk was the only one in the collection, so the L2 distance was large relative to a single-item store. The collection now holds 350 chunks across 61 notes. The reranker (Dec 19) gives a 16-point separation gap between relevant and irrelevant chunks.
 
 ### Phase 7: ML Foundations — Casino Theory & the Greedy Agent
 
@@ -120,7 +121,7 @@ This was the seed. From here, the RL curriculum was built and validated (Modules
 
 ---
 
-### The Reinforcement Learning Curriculum (Completed)
+### The Reinforcement Learning Curriculum (All 10 Modules Complete)
 
 **Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents & Systems)**
 
@@ -138,6 +139,14 @@ We started with **Casino Theory** (expected value, probability under uncertainty
 | **4** | **Temporal-Difference Learning** | Q-Learning, SARSA, Bootstrapping, One-step vs Multi-step | The agent updates its estimates *mid-episode* instead of waiting for the end. Faster, more efficient, the workhorse of RL. |
 | **5** | **Policy Gradients** | REINFORCE, Baselines, Gradients vs Descent, Actor-Critic | The agent stops learning *values* and starts learning *behavior* directly. The policy itself becomes the thing being optimized. |
 | **6** | **PyTorch** | Tensors, Autograd, Training Loops, Custom Modules | The implementation layer. Everything above, written in code that runs on our 680M. |
+| **7** | **LLM Agents** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. |
+| **8** | **Memory** | Rolling Summary, Session Store, Cross-session Retrieval | The agent remembers across conversations. Compress the past, keep the present sharp. |
+| **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. |
+| **10** | **Decision Logging** | detect_decision(), auto_log_decision(), Decisions.md | Decisions survive summarization. |
+| **10b** | **Pinned Facts** | detect_pin(), Pinned.md, always-injected | Structurally immune to summarization. |
+| **10c** | **Reranker** | ms-marco-MiniLM-L6-v2, 62ms CPU | 16-point separation gap. Ranking problem solved. |
+| **10d** | **Confidence Guard** | guard.py, number-grounding check | Catches parametric override post-hoc. |
+| **10e** | **Model Router** | Random forest (router.pkl), 4B vs R1 | New model = new row, not new architecture. |
 
 #### How Each Module Builds on the Last
 
@@ -176,22 +185,28 @@ That's *exactly* what RL is. This isn't abstract math — it's the operating sys
 
 #### Practical Plan (On Our Hardware)
 
-| Module | What We Build | Runs On |
-|--------|--------------|---------|
-| #1 Bandits | Epsilon-greedy + UCB in Python, 10 arms, plot regret | CPU (trivial) |
-| #2 MDP | Gridworld solver, Bellman backup, value iteration | CPU (small state space) |
-| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | CPU |
-| #4 TD | Q-Learning on CartPole (Gymnasium) | CPU / GPU |
-| #5 Policy Gradients | REINFORCE on CartPole, then Pendulum | **GPU (680M)** |
-| #6 PyTorch | Neural network policy, Actor-Critic, PPO | **GPU (680M)** |
-
-By module 5–6, we're training neural network policies on the Radeon 680M via Vulkan. The 12 GB of headroom we mapped out is more than enough for these workloads — CartPole and Pendulum policies are tiny networks (a few hundred parameters to a few thousand).
+| Module | What We Built | Status |
+|--------|--------------|--------|
+| #1 Bandits | Epsilon-greedy + UCB1 + Thompson Sampling | ✅ Done |
+| #2 MDP | Gridworld solver, Bellman backup, value iteration | ✅ Done |
+| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | ✅ Done |
+| #4 TD | Q-Learning on CartPole (Gymnasium) | ✅ Done |
+| #5 Policy Gradients | REINFORCE + A2C + PPO on CartPole | ✅ Done |
+| #6 PyTorch | A2C (SB3), DQN, SAC on Pendulum | ✅ Done |
+| #7 LLM Agents | Tool calling, ReAct loop, PocketFlow graph | ✅ Done |
+| #8 Memory | Rolling summary, ChromaDB session store | ✅ Done |
+| #9 Self-Correction | detect_correction() + auto_log + re-embed | ✅ Done |
+| #10 Decision Logging | detect_decision() + auto_log + re-embed | ✅ Done |
+| #10b Pinned Facts | detect_pin() + Pinned.md + system prompt injection | ✅ Done |
+| #10c Reranker | ms-marco-MiniLM-L6-v2, 62ms CPU | ✅ Done |
+| #10d Confidence Guard | guard.py, number-grounding check | ✅ Done |
+| #10e Model Router | Random forest, 4B vs R1 8B | ✅ Done |
 
 #### The Bigger Picture
 
-This curriculum takes Z3PO from a **retrieval agent** (looks up facts, answers questions) to a **learning agent** (improves its own behavior through experience). The RAG pipeline gives it *knowledge*. RL gives it *skill*.
+This curriculum took Z3PO from a **retrieval agent** to a **self-improving agent** that knows its work, remembers across sessions, corrects itself, routes queries to the right model, and verifies its own answers. The RAG pipeline gives it *knowledge*. RL gives it *skill*. The router gives it *judgment*.
 
-Combined: an agent that knows things **and** gets better at using that knowledge. On a $329 box. No cloud. No subscription.
+Combined: an agent that knows things, gets better at using that knowledge, and picks the right tool per question. On a $329 box. No cloud. No subscription.
 
 ---
 
@@ -207,7 +222,16 @@ Combined: an agent that knows things **and** gets better at using that knowledge
 | Karpathy Wiki | Ground the agent in real knowledge |
 | RAG Pipeline | Memory ≠ context window |
 | Casino Theory → Greedy Agent | Intelligence is decision-making under uncertainty |
-| RL Curriculum (next) | The agent doesn't just know — it *learns* |
+| RL Curriculum (Modules 1-6) | The agent doesn't just know — it *learns* |
+| ReAct loop validated (Dec 7) | The agent decides its own steps |
+| Modules 8-10 built (Dec 7-15) | Memory, self-correction, decision logging. The agent gets better. |
+| **Vulkan GPU unlocked (Dec 13)** | **0.7 → 8.5 tok/s. The silicon was there. The software hadn't caught up.** |
+| **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. Ranking problem solved.** |
+| **Perturbation eval (Dec 19-21)** | **26/30 (±4 variance). RAG is grounded, not memorized.** |
+| **4B parametric override (Dec 20)** | **Bigger models are WORSE at RAG. 4B > 9B > 14B. The model should be a reader, not a writer.** |
+| **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B for lookups (7s), R1 for reasoning (35s). New model = new row.** |
+| **Confidence Guard (Dec 21)** | **Catches parametric override post-hoc. If answer's numbers aren't in context → flag.** |
+| **V1.0 (Dec 21)** | **The architecture is done. Model escalation is a routing problem, not a design problem.** |
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
