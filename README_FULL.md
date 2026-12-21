@@ -1036,6 +1036,7 @@ That's the through-line from Midnight City to today. One box. One agent. No clou
 | `./new-note.sh "Name" "Topic" "Links"` | Create note + bookkeeping |
 | `./vault-status.sh` | Health check |
 | `brief` | Cat all key .md files for context (paste into new conversation) |
+| `python bandits/routing_log.py` | Routing sample count + model split |
 
 > **Note:** `book` is a shell alias in `~/.bashrc`, not a script file.
 
