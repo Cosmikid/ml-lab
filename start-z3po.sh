@@ -19,7 +19,6 @@ if pgrep -x "ollama" > /dev/null 2>&1; then
   echo "      ✓ Already running"
 else
   sudo systemctl start ollama
-  sudo systemctl start ollama
   echo "      ✓ Started (systemd)"
 fi
 
@@ -40,7 +39,7 @@ else
   cd "$LAB"
   source "$LAB/.venv/bin/activate"
   nohup uvicorn app:app --host 0.0.0.0 --port 8000 > /tmp/rag-api.log 2>&1 &
-  echo "      ✓ Started (systemd)"
+  echo "      ✓ Started (nohup)"
   for i in $(seq 1 10); do
     if curl -s http://localhost:8000/docs > /dev/null 2>&1; then
       echo "      ✓ FastAPI ready"
