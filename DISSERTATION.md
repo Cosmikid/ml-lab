@@ -6,7 +6,7 @@ _2026-11-11 → 2026-12-20. One box. One agent. No cloud. Just code and silicon.
 
 ## The Claim
 
-A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, and makes decisions. The architecture is done. The model is the only missing piece, and it is a waiting game, not a design problem.
+A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, and makes decisions. The architecture is done. Model escalation is now a routing problem, not a design problem — a random forest picks the right engine per query, and a new model is a new row, not a new architecture.
 
 ---
 
@@ -40,6 +40,8 @@ These are not limitations to apologize for. They are the design parameters. Ever
 | 10 | Decision Logging | Detects constraints → logs to Decisions.md → re-embeds. Decisions survive summarization. | ✅ |
 | 10c | Cross-Encoder Reranker | ms-marco-MiniLM-L6-v2 reranks top-5 chunks. 62ms CPU. Attacks ranking failure mode. | ✅ |
 | 10b | Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md. Always-injected constraints, structurally immune to summarization. | ✅ |
+| 10d | Confidence Guard | guard.py: number-grounding check. Catches parametric override post-hoc. | ✅ |
+| 10e | Model Router | Random forest (router.pkl): 4B vs R1 8B. 10 features, 42 samples. | ✅ |
 
 The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
 
@@ -92,12 +94,12 @@ fixed cost of ~50–100 tokens. No retrieval needed. No summarization risk.
 
 ### 9. The Verify Tool Is the Safety Net (Dec 14)
 
+
 ### 10. 14B Ignores Retrieved Context (Dec 20)
 
 FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct mutated value in the retrieved chunk and answered with the old value from its own weights. The OBSERVE step shows the mutated text; the THOUGHT step overrides it. Larger models have stronger parametric priors that override retrieved context. For RAG, the model should be a deferential reader, not a confident writer. 4B is the better RAG model because it follows context. This is the opposite of the obvious assumption, and it is the strongest argument in the project for why the architecture is done and the model is not the missing piece.
 
 
-The model proposes, Python disposes. `verify()` checks math claims against sympy and vault facts against a FACTS dict. 4B won't call it reliably (model-size limitation), so the app auto-verifies any answer containing a number in scientific notation. The architecture compensates for the model's weakness.
 
 ---
 
@@ -105,8 +107,8 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 58 |
-| ChromaDB chunks | 351 |
+| Notes in vault | 61 |
+| ChromaDB chunks | 350 |
 | RL experiment scripts | 21 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -114,6 +116,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | 4B inference speed | ~8.5 tok/s (Vulkan, 100% GPU) |
 | 9B inference speed | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B inference speed | ~60s (100% GPU, iGPU compute ceiling) |
+| R1 8B inference speed | ~9 tok/s (35s per response, 100% GPU) |
 | ChromaDB retrieval | 77–158ms |
 | Total RAG (4B) | ~10s |
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
@@ -144,7 +147,8 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 | **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
 | **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
 | **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
-| **Perturbation eval (Dec 19-20)** | **24/30 + 4/5. RAG is grounded, not memorized. One documented failure mode.** |
+| **Perturbation eval (Dec 19-21)** | **26/30 (±4 variance) + 4/5 FLIP. RAG is grounded, not memorized.** |
+| **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in 35s. The architecture now supports model escalation without redesign.** |
 
 ---
 
@@ -154,7 +158,7 @@ The model proposes, Python disposes. `verify()` checks math claims against sympy
 |------|----------------|
 | 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
-| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-20).** 24/30 + 4/5 confirmation. FLIP failure mode: bare numerics in config context. |
+| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. Stable failures: 8.5, summarize (parametric override). |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 
 ---
@@ -166,9 +170,6 @@ You are not building a general-purpose reasoning engine. You are building a **sp
 That is not a consolation. That is the hard part being over.
 
 ---
-
-_One box. One agent. No cloud. No subscription. Just code and silicon._
-
 
 ## Module 10b: Pinned Facts (Dec 15)
 
@@ -204,8 +205,9 @@ Identical queries, identical vault, identical model produce different answers ac
 Measured variance: ±4/30 on the 30-pair perturbation eval over 5 consecutive runs
 (21, 25, 25, 21, 25). FLIP oscillates 3-4/5. Quality oscillates 15-17/18.
 
-Stable failures (every run): 8.5, 39, 0.50, summarize — all parametric-override class
-(model ignores retrieved context, answers from memory).
+Stable failures (every run): 8.5, summarize — parametric-override class.
+0.50 and 39 were fixed by the module-retry mechanism (Dec 21): the model now retries
+without a module filter when it says 'not found,' and finds the correct chunk.
 
 Unstable failures (flip between runs): "2 minutes" vs "2m 30s", "0.0079", "overestimation",
 "compress" vs "summarize", FLIP 5 ("n_bins=5" vs "5 bins").
@@ -233,6 +235,23 @@ full accumulated context. Prints [GUARD OK] or [GUARD FLAG] with confidence scor
 information" when the answer exists in the vault under a different module. That's a
 retrieval routing problem (module filter too restrictive), not a confidence problem.
 
+## Key Discovery 13: The Router Scales Without Changing the Model (Dec 21)
+
+A 10-feature random forest (100 trees, depth 4, 42 training samples) routes each query
+to either 4B (7s) or R1 8B (35s). Features: word count, vault keyword presence,
+reasoning words ("why", "explain", "prove"), comparison words ("vs", "difference"),
+number presence, query length.
+
+**Why this matters:** The parametric-override finding (Key Discovery 10) and the 14B
+failure (0/5 FLIP) proved that bigger models are worse at RAG. But they're better at
+reasoning. The router lets you use each model where it's strong: 4B reads retrieved
+context faithfully, R1 handles multi-step causal reasoning. The architecture now
+supports model escalation without redesign — a new model is a new row in the router,
+not a new architecture.
+
+**Verified:** "What is the 4B inference speed?" → 4B. "Difference between ReAct and
+PocketFlow?" → R1. "Why does SAC use twin Q-networks?" → R1.
+
 ## Dec 21 Session: V1.0 Lock-in
 
 **Bugs fixed:**
@@ -249,7 +268,7 @@ retrieval routing problem (module filter too restrictive), not a confidence prob
 | Test | Score | Notes |
 |------|-------|-------|
 | FLIP | 3-4/5 | FLIP 3 (converged→diverged) = parametric override. FLIP 5 = variance. |
-| Perturbation | 23-25/30 | ±4 run-to-run variance |
+| Perturbation | 26/30 | ±4 run-to-run variance. Module retry fixed 0.50 and 39. |
 | Quality | 17/18 | 3e-4 = known 4B limitation |
 | Memory | PASS | 3-4/4 facts, cross-session OK |
 
@@ -257,5 +276,5 @@ retrieval routing problem (module filter too restrictive), not a confidence prob
 - guard.py: rule-based number-grounding confidence check
 - Wired into react_agent.py: context accumulation + post-answer guard check
 
-**Next:** Fix module routing (retry without filter), guard retry on FLAG, XGBoost model
-router for 4B vs reasoning model scaling.
+**Next:** Log routing decisions to CSV for RF retraining. Retrain router.pkl at 100+ samples.
+Run full 30-pair eval with router active (measure 4B-only vs routed).
