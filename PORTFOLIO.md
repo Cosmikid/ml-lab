@@ -12,7 +12,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 |-----------|-----|
 | Knows your work | RAG over 61 notes, 350 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 4 tools (rag_search, read_file, verify, list_notes) |
-| Routes queries | Keyword heuristic: fast path or full agent loop |
+| Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
 | Logs decisions | Regex detect, auto-log to Decisions.md, re-embed |
@@ -44,9 +44,11 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
 | 9B (qwen3.5:9b) | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
+| R1 8B (deepseek-r1:8b) | ~9 tok/s (35s per response, 100% GPU) |
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
 | 4B RAG variance: ±4/30 run-to-run on identical vault. Single eval run is not a reliable signal. | Empirical discovery |
 | Rule-based confidence guard (number-grounding check) catches parametric override post-hoc | Mechanism |
+| Random forest model router: 42 samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
@@ -72,6 +74,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 10b | Pinned Facts (always-injected, immune to summarization) | Live |
 | 10c | Cross-Encoder Reranker (ms-marco-MiniLM-L6-v2, 62ms CPU) | Live |
 | 10d | Confidence Guard (rule-based number-grounding, guard.py) | Live |
+| 10e | Model Router (random forest, 4B vs R1 8B) | Live |
 
 ---
 
@@ -98,7 +101,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | ChromaDB, not a database | File-based, no server. 77-155 ms queries. |
 | Regex, not LLM classifier | 0 ms vs ~5 s. The LLM is for synthesis, not detection. |
 | ReAct, not fixed graph | 4B does better with free-form loops. |
-| 4B for all paths | All 3 models 100% GPU. 9B/14B hit iGPU compute ceiling. |
+| 4B + R1 8B, random forest routes per query | 4B for lookups (7s), R1 for reasoning (35s). New model = new row in router, not new architecture. |
 | Local, not cloud | Privacy is architecture, not a feature. |
 
 ---
@@ -115,7 +118,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | 23-25/30 (±4 variance) + 3-4/5 FLIP |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 26/30 (±4 variance) + 3-4/5 FLIP |
 
 
 
