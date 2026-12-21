@@ -4,7 +4,7 @@ A private, self-improving AI agent on one AMD mini PC. No cloud. No subscription
 
 ## What it does
 
-Knows your work (RAG over 61 notes), remembers across sessions, corrects
+Knows your work (RAG over 60 notes), remembers across sessions, corrects
 itself, logs your decisions, and picks the right model per query (4B for
 lookups, R1 8B for reasoning) via a random forest router.
 

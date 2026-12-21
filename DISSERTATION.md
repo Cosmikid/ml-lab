@@ -107,9 +107,9 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 61 |
+| Notes in vault | 60 |
 | ChromaDB chunks | 350 |
-| RL experiment scripts | 21 |
+| RL experiment scripts | 33 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
 | 20-turn memory test | Pass (with Module 10) |
@@ -149,6 +149,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
 | **Perturbation eval (Dec 19-21)** | **26/30 (±4 variance) + 4/5 FLIP. RAG is grounded, not memorized.** |
 | **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in 35s. The architecture now supports model escalation without redesign.** |
+| **V1.0 public (Dec 21)** | **MIT licensed, tagged, pushed. The architecture is done and the door is open.** |
+
 
 ---
 
