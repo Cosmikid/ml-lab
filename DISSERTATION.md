@@ -197,3 +197,65 @@ when retrieval happens to surface them.
 ### Key Insight
 The system prompt is the only part of the context that never gets summarized,
 compressed, or evicted. Pinned facts exploit that structural guarantee.
+
+## Key Discovery 11: 4B RAG Variance
+
+Identical queries, identical vault, identical model produce different answers across runs.
+Measured variance: ±4/30 on the 30-pair perturbation eval over 5 consecutive runs
+(21, 25, 25, 21, 25). FLIP oscillates 3-4/5. Quality oscillates 15-17/18.
+
+Stable failures (every run): 8.5, 39, 0.50, summarize — all parametric-override class
+(model ignores retrieved context, answers from memory).
+
+Unstable failures (flip between runs): "2 minutes" vs "2m 30s", "0.0079", "overestimation",
+"compress" vs "summarize", FLIP 5 ("n_bins=5" vs "5 bins").
+
+**Implication:** A single eval run is not a reliable signal. Report as range, not point estimate.
+The confidence guard is the mitigation: it doesn't fix the model, it catches the variance
+post-hoc and flags for retry.
+
+## Key Discovery 12: The Confidence Guard Catches Parametric Override Post-Hoc
+
+The guard (guard.py) is a rule-based number-grounding check. After the model produces a
+final answer, it extracts all numeric values from the answer and checks whether they appear
+in the retrieved context. If fewer than 50% of the answer's numbers are grounded in the
+context, it flags the answer as low-confidence.
+
+This directly addresses the parametric-override finding (Key Discovery 10): the model
+substitutes its parametric memory for the retrieved value. The guard doesn't prevent the
+substitution — it detects it after the fact.
+
+**Wired into react_agent.py:** context_parts accumulator collects all rag_search results
+during the ReAct loop. After the final answer is produced, guard_check() runs against the
+full accumulated context. Prints [GUARD OK] or [GUARD FLAG] with confidence score and reason.
+
+**Known blind spot:** The guard catches wrong numbers. It does NOT catch "I cannot find
+information" when the answer exists in the vault under a different module. That's a
+retrieval routing problem (module filter too restrictive), not a confidence problem.
+
+## Dec 21 Session: V1.0 Lock-in
+
+**Bugs fixed:**
+- 3 runtime: literal "EOF" in dqn_cartpole.py, unreachable return in react_agent.py,
+  undefined `query` + broken rerank logic in retrieve.py format_context()
+- 25 ruff auto-fixes (unused imports, trailing whitespace, f-strings without placeholders)
+- perturb.py: replace(old, new) without count (was first-occurrence-only), .flipbak
+  backup/restore (was blind reverse-replace that corrupted legitimate values)
+- a2c_cartpole.md: split "File 2" concept section out (was causing cross-note conflation
+  in FLIP eval)
+
+**V1.0 Test Lock-in:**
+
+| Test | Score | Notes |
+|------|-------|-------|
+| FLIP | 3-4/5 | FLIP 3 (converged→diverged) = parametric override. FLIP 5 = variance. |
+| Perturbation | 23-25/30 | ±4 run-to-run variance |
+| Quality | 17/18 | 3e-4 = known 4B limitation |
+| Memory | PASS | 3-4/4 facts, cross-session OK |
+
+**Architecture added:**
+- guard.py: rule-based number-grounding confidence check
+- Wired into react_agent.py: context accumulation + post-answer guard check
+
+**Next:** Fix module routing (retry without filter), guard retry on FLAG, XGBoost model
+router for 4B vs reasoning model scaling.

@@ -13,37 +13,27 @@
 - [x] notes/9B_vs_4B_Benchmark.md created
 
 
-## Done (Dec 20)
+## Done (Dec 21)
 
-- [x] FLIP eval 5-mutation confirmation: 4/5 (1 FAIL = cross-note retrieval, documented)
-- [x] Confidence_Guard.md created (0.50 threshold, 3-layer design)
-- [x] Embed_Config.md created (800-char chunks, nomic-embed-text 768-dim)
-- [x] TL;DR lines added: GPU-Issue.md (8.5 tok/s), 9B_vs_4B_Benchmark.md (39s, 14/18)
-- [x] Perturbation_Eval.md updated with Dec 20 confirmation
-- [x] Re-embed: 353 chunks, 58 files
+- [x] Bug sweep: ruff clean (0 F821, 25 auto-fixes), 3 runtime bugs fixed (EOF in dqn_cartpole.py, dead return in react_agent.py, format_context in retrieve.py)
+- [x] .gitignore cleaned (removed EOF, deduped checkpoints/, removed stale .bak/.rerank)
+- [x] perturb.py: replace-all fix, .flipbak backup/restore, FLIP 1 old="1100", FLIP 4 note→ppo_cartpole.md
+- [x] test_perturbation.py: expectations fixed (2 minutes, 48, summarize)
+- [x] test_quality.py: "compress"→"summarize"
+- [x] a2c_cartpole.md: split "File 2" section out (was causing cross-note conflation)
+- [x] Re-embed: 350 chunks, 61 files
+- [x] guard.py: rule-based confidence guard (number-grounding check)
+- [x] guard.py wired into react_agent.py (context_parts accumulator + post-answer check)
+- [x] V1.0 lock-in: FLIP 3-4/5, Perturbation 23-25/30, Quality 17/18, Memory PASS
+- [x] 4B RAG variance documented: ±4/30 run-to-run, stable failures = parametric override
 
-## Next
-
-- [ ] GitHub repo: clean init, push, tag v1.0
-- [ ] Portfolio.md: 30-second version (link from README)
-- [ ] STORY.md: final pass
-- [ ] 14B: wait for Ollama Vulkan tuning or discrete GPU
-EOF   
-- [x] 14B FLIP eval: 0/5. Parametric priors override retrieved context. 14B is worse at RAG than 4B. Reverted to 4B.
-- [x] Key Discovery 10 added to DISSERTATION.md
-- [x] Perturbation_Eval.md updated with 14B result
-- [x] Magnitude hardware profile: independent hardware validation (CPU, RAM, GPU topology confirmed)
-- [ ] DeepSeek R1 8B FLIP eval: **Parked.** Reasoning model needs harness adaptation (300s timeout, thinking trace parsing, R1 tool-call format). 4B=4/5, 14B=0/5 binary is the finding.
-
-## Next (Dec 20 — where we left off)
+## Next (Dec 21 — where we left off)
 
 | # | What | Effort | Impact |
 |---|------|--------|--------|
-| 1 | Re-run full 30-pair eval after TL;DR fixes | 15 min | Proves 6 FLIP failures → 10-12/12 |
-| 2 | Fix FLIP 4 (cross-note retrieval): add disambiguation line to a2c_cartpole.md | 30 min | Closes last 4B FLIP failure → 5/5 |
-| 3 | DeepSeek R1 8B harness adaptation (300s timeout, thinking trace parsing) | 2-3 hrs | One data point. Parked. |
-| 4 | Research.py (Brave Search → vault) | 1-2 hrs | Agent pulls external knowledge |
-| 5 | AMI image + hardware bundle | 4-6 hrs | Distribution. Portfolio multiplier |
-
-**Plan:** Do #1 and #2 next session (45 min). Target: 28-30/30 perturbation + 5/5 FLIP. Zero known failures. Then apply.
-
+| 1 | Fix module routing: retry without module filter if model says "not found" | 30 min | Catches "I can't find it" when answer exists in vault |
+| 2 | Guard retry: if FLAG → re-prompt with "Answer ONLY from context" | 30 min | Converts FLAG → correct answer on retry |
+| 3 | XGBoost model router (4B vs reasoning model) | 2-3 hrs | Scales to R1 8B without 300s on easy queries |
+| 4 | GitHub repo: clean init, push, tag v1.0 | 30 min | Distribution |
+| 5 | Portfolio.md: 30-second version | 30 min | Link from README |
+| 6 | STORY.md: final pass | 1 hr | Narrative |

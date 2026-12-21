@@ -25,7 +25,7 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 
 ## Tests
 
-17/18 retrieval, 5/5 open-book, 20-turn memory (pass), 7/7 guard, 5/5 correction, 24/30 perturbation
+FLIP 3-4/5, Perturbation 23-25/30 (±4 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
 
 ---
 

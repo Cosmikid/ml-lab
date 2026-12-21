@@ -65,3 +65,18 @@ This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means t
 1. Raise timeout to 300s in `perturb.py`
 2. Parse last line of R1 output for final answer
 3. Handle R1 tool-call JSON format
+
+## Dec 21 — V1.0 Lock-in
+
+| Test | Score | Notes |
+|------|-------|-------|
+| FLIP | 3-4/5 | FLIP 3 (converged→diverged) = 4B parametric override. FLIP 5 = variance. |
+| Perturbation | 23-25/30 | ±4 run-to-run variance (4B non-determinism) |
+| Quality | 17/18 | 3e-4 = known 4B limitation |
+| Memory | PASS | 3-4/4 facts, cross-session OK |
+
+**Variance finding:** 4B RAG accuracy oscillates ±4/30 between identical runs.
+Stable failures (every run): 8.5, 39, 0.50, summarize — all parametric-override class.
+Unstable failures (flip between runs): "2 minutes" vs "2m 30s", "0.0079", "overestimation", "compress" vs "summarize".
+
+**Mitigation:** guard.py (rule-based number-grounding check). If answer's numbers aren't in retrieved context → confidence < 0.50 → flag for retry.

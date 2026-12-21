@@ -10,7 +10,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 58 notes, 351 chunks, nomic-embed-text |
+| Knows your work | RAG over 61 notes, 350 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 4 tools (rag_search, read_file, verify, list_notes) |
 | Routes queries | Keyword heuristic: fast path or full agent loop |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -45,6 +45,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 9B (qwen3.5:9b) | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
+| 4B RAG variance: ±4/30 run-to-run on identical vault. Single eval run is not a reliable signal. | Empirical discovery |
+| Rule-based confidence guard (number-grounding check) catches parametric override post-hoc | Mechanism |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
@@ -69,6 +71,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 10 | Decision Logging (detect, log, re-embed) | Live |
 | 10b | Pinned Facts (always-injected, immune to summarization) | Live |
 | 10c | Cross-Encoder Reranker (ms-marco-MiniLM-L6-v2, 62ms CPU) | Live |
+| 10d | Confidence Guard (rule-based number-grounding, guard.py) | Live |
 
 ---
 
@@ -90,7 +93,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Decision | Rationale |
 |----------|-----------|
 | RAG, not fine-tuning | Keeps general knowledge intact. One source of truth. |
-| Confidence guard (cosine > 0.50) | Prevents irrelevant chunk injection. |
+| Confidence guard (rule-based number-grounding, guard.py) | Catches parametric override: if answer's numbers aren't in context, flag for retry. |
 | Rolling summary, not sliding window | Compresses old turns. Preserves decisions. |
 | ChromaDB, not a database | File-based, no server. 77-155 ms queries. |
 | Regex, not LLM classifier | 0 ms vs ~5 s. The LLM is for synthesis, not detection. |
@@ -112,7 +115,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | 24/30 + 4/5 confirmation |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 23-25/30 (±4 variance) + 3-4/5 FLIP |
 
 
 

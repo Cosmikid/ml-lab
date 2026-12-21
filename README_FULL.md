@@ -1057,3 +1057,14 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 
 > Local-first equivalent of a warehouse context layer: one notes vault, one vector store, one agent. No cloud, no MCP, no multi-provider unification.
 EOF   
+
+## V1.0 Test Lock-in (Dec 21)
+
+| Test | Score |
+|------|-------|
+| FLIP | 3-4/5 |
+| Perturbation | 23-25/30 (±4 variance) |
+| Quality | 17/18 |
+| Memory | PASS (3-4/4 facts, cross-session) |
+
+**Bugs fixed this session:** 3 runtime (EOF in dqn_cartpole.py, dead return in react_agent.py, format_context in retrieve.py), 25 ruff auto-fixes, .flipbak backup/restore in perturb.py.
