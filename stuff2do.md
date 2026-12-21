@@ -25,6 +25,7 @@
 - [x] guard.py: rule-based confidence guard (number-grounding check)
 - [x] guard.py wired into react_agent.py (context_parts accumulator + post-answer check)
 - [x] V1.0 lock-in: FLIP 3-4/5, Perturbation 23-25/30, Quality 17/18, Memory PASS
+- [x] Module retry + guard retry wired into react_agent.py (fixed 0.50, 39; perturbation 26/30)
 - [x] 4B RAG variance documented: ±4/30 run-to-run, stable failures = parametric override
 
 ## Next (Dec 21 — where we left off)
