@@ -33,7 +33,7 @@ This was the turning point. We had a working agent, a secure transport, and a cl
 
 With all the research and documentation at my fingertips. The next question was obvious: *Can I build an agent on my own?*
 
-I started experimenting with various LLMs and Agents — cloud-based, API-driven, subscription-locked, compatible software to the hardware and finally the cost related to input/output tokenomics. Each one worked, but each one had the same fundamental problem: your data leaves your machine and cost. For a project built on privacy principles, that was a dealbreaker.
+I started experimenting with various LLMs and agents — cloud-based, API-driven, subscription-locked. Each one worked, but each one had the same fundamental problems: your data leaves your machine, the hardware requirements don't match, and the tokenomics make it expensive to iterate. For a project built on privacy principles, that was a dealbreaker.
 
 The inspiration from the Midnight/Cloudflare setup demonstrates that one could control the transport and control the data path. Thus, leading to the natural next step. **Control the model too!**
 
@@ -79,7 +79,7 @@ For a $329 box, that's a hell of a lot of headroom.
 
 ### Phase 5: The Karpathy Wiki & WebUI
 
-With a local brain running, the next need was **knowledge**. We didn't want Z3PO to just chat — we wanted it to *know things*. Specifically, we wanted it grounded in **Andrej Karpathy's educational materials** — his wiki, his Zero to Hero lectures, his source notes on micrograd, nanoGPT, llm.c, and nanochat.
+With a local brain running, the next need was **knowledge**. We didn't want Z3PO to just chat — we wanted it to *know things*. Specifically, we wanted it grounded in real, verifiable knowledge — starting with Andrej Karpathy's educational materials, then growing into a 60-note vault of our own experiments, decisions, and findings.
 
 This led to building the **WebUI** — a local interface where:
 - Wiki files are dropped in
@@ -101,7 +101,7 @@ Wiki files → chunk (800 chars, paragraph-aware) → nomic-embed-text (GPU) →
 
 This is the **RAG** (Retrieval-Augmented Generation) pattern. Z3PO doesn't memorize the wiki — it *looks it up* on demand.
 
-**First test:** query `"what is self-attention"` against a single sample wiki chunk returned a relevance score of **0.003** (normalized 0–1 scale, where 1.0 = exact semantic match). Low score, correct result — the chunk was the only one in the collection, so the L2 distance was large relative to a single-item store. The collection now holds 350 chunks across 61 notes. The reranker (Dec 19) gives a 16-point separation gap between relevant and irrelevant chunks.
+**The collection now holds 350 chunks across 60 notes.** The reranker (Dec 19) gives a 16-point separation gap between relevant and irrelevant chunks.
 
 ### Phase 7: ML Foundations — Casino Theory & the Greedy Agent
 
@@ -183,25 +183,6 @@ That's *exactly* what RL is. This isn't abstract math — it's the operating sys
 | Learning from past conversations | Experience replay / TD updates |
 | Choosing between responses | Explore vs Exploit |
 
-#### Practical Plan (On Our Hardware)
-
-| Module | What We Built | Status |
-|--------|--------------|--------|
-| #1 Bandits | Epsilon-greedy + UCB1 + Thompson Sampling | ✅ Done |
-| #2 MDP | Gridworld solver, Bellman backup, value iteration | ✅ Done |
-| #3 Monte Carlo | Episode-based policy evaluation on Gridworld | ✅ Done |
-| #4 TD | Q-Learning on CartPole (Gymnasium) | ✅ Done |
-| #5 Policy Gradients | REINFORCE + A2C + PPO on CartPole | ✅ Done |
-| #6 PyTorch | A2C (SB3), DQN, SAC on Pendulum | ✅ Done |
-| #7 LLM Agents | Tool calling, ReAct loop, PocketFlow graph | ✅ Done |
-| #8 Memory | Rolling summary, ChromaDB session store | ✅ Done |
-| #9 Self-Correction | detect_correction() + auto_log + re-embed | ✅ Done |
-| #10 Decision Logging | detect_decision() + auto_log + re-embed | ✅ Done |
-| #10b Pinned Facts | detect_pin() + Pinned.md + system prompt injection | ✅ Done |
-| #10c Reranker | ms-marco-MiniLM-L6-v2, 62ms CPU | ✅ Done |
-| #10d Confidence Guard | guard.py, number-grounding check | ✅ Done |
-| #10e Model Router | Random forest, 4B vs R1 8B | ✅ Done |
-
 #### The Bigger Picture
 
 This curriculum took Z3PO from a **retrieval agent** to a **self-improving agent** that knows its work, remembers across sessions, corrects itself, routes queries to the right model, and verifies its own answers. The RAG pipeline gives it *knowledge*. RL gives it *skill*. The router gives it *judgment*.
@@ -232,6 +213,33 @@ Combined: an agent that knows things, gets better at using that knowledge, and p
 | **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B for lookups (7s), R1 for reasoning (35s). New model = new row.** |
 | **Confidence Guard (Dec 21)** | **Catches parametric override post-hoc. If answer's numbers aren't in context → flag.** |
 | **V1.0 (Dec 21)** | **The architecture is done. Model escalation is a routing problem, not a design problem.** |
+
+### The Honest Framing
+
+You are not building a general-purpose reasoning engine. You are building a
+**specialist that knows your work** and gets better every week. The architecture
+is done. The model is the only missing piece, and it is a waiting game
+(gfx1035) or a RAM game (14B quantized). Everything else — the vault, the
+guard, the memory, the correction loop, the decision logger, the router —
+is already built and already working.
+
+That is not a consolation. That is the hard part being over.
+
+### Bounded Self-Reference
+
+The system is self-referential in four ways: it routes itself, logs its own
+decisions, retrains its own router, and corrects its own answers. Each loop
+is bounded by construction — the router is a 100-tree random forest (not a
+neural net with a drifting objective), the guard is a regex + number check,
+the correction is a file append, and the ReAct loop has a hard MAX_STEPS
+ceiling. No component has an unbounded optimization target.
+
+The "monster" framing undersells the actual design. The real risk would be
+a routing loop or a retrain with no backup. Both are covered: `.pkl.bak`
+before every retrain, `MAX_STEPS` on every ReAct run, the guard flagging
+post-hoc. It's a well-behaved Swiss Army knife, not a golem. The system
+improves because the user corrects it, not because it optimizes itself.
+That distinction is the whole design.
 
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
