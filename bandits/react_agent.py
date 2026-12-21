@@ -7,6 +7,7 @@ from guard import check as guard_check
 """
 
 from pathlib import Path
+from routing_log import log_routing
 import json
 import time
 import urllib.request
@@ -181,6 +182,7 @@ def run_react(task: str):
 
     context_parts = []
 
+    t_start = time.time()
     for step in range(1, MAX_STEPS + 1):
         t0 = time.time()
         resp = call_ollama(messages, tools=None if step == MAX_STEPS else TOOLS, think=(step == MAX_STEPS))
@@ -236,6 +238,14 @@ def run_react(task: str):
                 messages.append({"role": "user", "content": "Your answer contains numbers not in the provided context. Answer ONLY using the retrieved context above. If the exact value is not in the context, say 'not in context.' Do NOT use your general knowledge."})
                 continue
 
+            model_used = route_model([{"role": "user", "content": task}])
+            log_routing(
+                query=task,
+                model=model_used,
+                guard="OK" if (g and g["pass"]) else ("FLAG" if g else "N/A"),
+                steps=step,
+                latency_ms=(time.time() - t_start) * 1000,
+            )
             return answer
 
     print(f"\n[STOP] Max steps ({MAX_STEPS}) reached without final answer.")
