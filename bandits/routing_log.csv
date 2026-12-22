@@ -7,3 +7,4 @@ timestamp,query,model,guard,steps,latency_ms
 2026-12-22T16:30:51.820384,What was PPO wall time?,qwen3.5:4b,OK,7,37114.086627960205
 2026-12-22T16:43:25.955298,What was the A2C wall time?,qwen3.5:4b,OK,8,63523.24891090393
 2026-12-22T16:45:43.956307,What was the A2C wall time?,qwen3.5:4b,OK,2,13149.906873703003
+2026-12-22T16:48:44.317842,What was PPO wall time?,qwen3.5:4b,OK,2,14979.752779006958

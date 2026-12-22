@@ -83,3 +83,6 @@ That's **Module 1 complete**. You now have the three canonical bandit algorithms
 
 - [[EpsilonGreedy]]
 - [[Markov Decision Process]]   
+
+
+Thompson Sampling MAE: 0.0079 (50,000 steps, 5 arms, seed=42).
