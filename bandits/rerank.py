@@ -1,6 +1,7 @@
 """Cross-encoder reranker. Reranks top-5 ChromaDB chunks by relevance."""
-from sentence_transformers import CrossEncoder
 import time
+
+from sentence_transformers import CrossEncoder
 
 _model = None
 

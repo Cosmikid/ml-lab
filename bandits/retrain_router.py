@@ -3,9 +3,10 @@
 Usage: python bandits/retrain_router.py
 """
 import os
-import sys
-import shutil
 import pickle
+import shutil
+import sys
+
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
@@ -51,7 +52,7 @@ def retrain():
     # Backup + save
     if os.path.exists(ROUTER_PATH):
         shutil.copy(ROUTER_PATH, ROUTER_PATH + ".bak")
-        print(f"\nOld router backed up to router.pkl.bak")
+        print("\nOld router backed up to router.pkl.bak")
 
     with open(ROUTER_PATH, "wb") as f:
         pickle.dump(rf, f)

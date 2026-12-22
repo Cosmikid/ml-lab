@@ -5,8 +5,9 @@ perturb.py — FLIP eval for Z3PO RAG pipeline.
 
 import subprocess
 import sys
-import requests
 from pathlib import Path
+
+import requests
 
 ML_LAB = Path.home() / "projects" / "ml-lab"
 NOTES = ML_LAB / "notes"

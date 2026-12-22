@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Quality test: checks for specific values in answers (not just non-empty)."""
 import sys
+
 sys.path.insert(0, 'bandits')
 from react_agent import run_react
 

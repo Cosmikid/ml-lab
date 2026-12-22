@@ -1,5 +1,5 @@
-from stable_baselines3 import DQN
 import gymnasium as gym
+from stable_baselines3 import DQN
 
 env = gym.make('CartPole-v1')
 model = DQN('MlpPolicy', env, verbose=0)
@@ -18,9 +18,9 @@ for i in range(5):
         done = terminated or truncated
     print(f'Episode {i+1}: {steps} steps')
     results.append((i, int(steps)))
-EOF
 
 import csv
+
 with open("dqn_results.csv", "w") as f:
     w = csv.writer(f)
     w.writerow(['episode', 'eval_steps'])

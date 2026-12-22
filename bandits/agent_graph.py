@@ -89,7 +89,7 @@ def call_ollama(messages, tools=None):
         return json.loads(resp.read())
 
 
-def rag_search(query: str, module: int = None) -> str:
+def rag_search(query: str, module: int | None = None) -> str:
     payload = {"query": query, "n_results": 3}
     if module:
         payload["module"] = module

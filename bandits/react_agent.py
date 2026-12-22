@@ -6,11 +6,12 @@ from pathlib import Path
 from guard import check as guard_check
 """
 
-from pathlib import Path
-from routing_log import log_routing
 import json
 import time
 import urllib.request
+from pathlib import Path
+
+from routing_log import log_routing
 
 OLLAMA_URL = "http://localhost:11434"
 VAULT_KEYWORDS = {
@@ -26,7 +27,7 @@ VAULT_KEYWORDS = {
 MODEL_4B = "qwen3.5:4b"
 MODEL_R1 = "deepseek-r1:8b"
 
-def route_model(messages: list, override: str = None) -> str:
+def route_model(messages: list, override: str | None = None) -> str:
     if override == "4b":
         return MODEL_4B
     if override == "r1":
@@ -64,6 +65,7 @@ RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 8
 
 from verify import verify
+
 TOOLS = [
     {
         "type": "function",
@@ -112,7 +114,7 @@ TOOLS = [
 ]
 
 
-def rag_search(query: str, module: int = None) -> str:
+def rag_search(query: str, module: int | None = None) -> str:
     payload = {"query": query, "n_results": 5}
     if module:
         payload["module"] = module
@@ -226,14 +228,14 @@ def run_react(task: str):
             # Retry 1: model said "not found" but answer may exist in other modules
             if any(p in answer.lower() for p in ["cannot find", "not contain", "do not contain", "i cannot"]):
                 if step < MAX_STEPS:
-                    print(f"  [RETRY] Model said 'not found' — retrying without module filter")
+                    print("  [RETRY] Model said 'not found' — retrying without module filter")
                     messages.append(msg)
                     messages.append({"role": "user", "content": "Try again. Search WITHOUT a module filter (omit the module parameter). The answer exists in the vault."})
                     continue
 
             # Retry 2: guard flagged the answer
             if g and not g["pass"] and step < MAX_STEPS:
-                print(f"  [RETRY] Guard flagged answer — re-prompting with strict context-only instruction")
+                print("  [RETRY] Guard flagged answer — re-prompting with strict context-only instruction")
                 messages.append(msg)
                 messages.append({"role": "user", "content": "Your answer contains numbers not in the provided context. Answer ONLY using the retrieved context above. If the exact value is not in the context, say 'not in context.' Do NOT use your general knowledge."})
                 continue

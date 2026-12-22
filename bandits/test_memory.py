@@ -1,7 +1,9 @@
 import sys
+
 sys.path.insert(0, "bandits")
-from memory import MemoryBuffer, save_session, load_sessions
+from memory import MemoryBuffer, load_sessions, save_session
 from react_agent import call_ollama
+
 
 def test_30_turn():
     buf = MemoryBuffer(max_tokens=400, summary_max=200)
@@ -75,7 +77,7 @@ def test_30_turn():
     assert len(found) >= 2, f"FAIL: only {len(found)}/4 facts survived. Context: {context[:200]}"
     print(f"PASS: {len(found)}/4 key facts survived summarization")
 
-    print("")
+    print()
     print("Testing cross-session retrieval...")
     record = buf.to_session_record()
     save_session(record["summary"], metadata={"topic": "PPO CartPole training results"})
@@ -88,7 +90,7 @@ def test_30_turn():
     print(f"  Top result: {str(top)[:100]}...")
     print("PASS: cross-session retrieval returned results")
 
-    print("")
+    print()
     print("=== ALL TESTS PASSED ===")
 
 if __name__ == "__main__":

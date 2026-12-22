@@ -1,6 +1,7 @@
 """Speed test: LLM inference, embeddings, and full RAG pipeline."""
 
 import time
+
 import chromadb
 from ollama import Client
 

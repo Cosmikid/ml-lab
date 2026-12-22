@@ -4,8 +4,9 @@
 import json
 import sys
 import urllib.request
-import chromadb
 from pathlib import Path
+
+import chromadb
 from rerank import rerank
 
 CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"

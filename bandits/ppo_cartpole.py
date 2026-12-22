@@ -1,8 +1,8 @@
 """PPO on CartPole — Clipped Surrogate + GAE (Discrete Actions)."""
 
-import torch
-import torch.nn as nn
 import gymnasium as gym
+import torch
+from torch import nn
 
 # ─── Hyperparameters ───────────────────────────────────────────────
 lr = 3e-4

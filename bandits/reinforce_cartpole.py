@@ -65,6 +65,7 @@ for episode in range(5000):
 print("Done!")
 
 import csv
+
 with open("reinforce_results.csv", "w") as f:
     w = csv.writer(f)
     w.writerow(['episode', 'reward'])

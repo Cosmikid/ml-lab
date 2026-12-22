@@ -1,4 +1,5 @@
 from pathlib import Path
+
 """Z3PO RAG Web UI."""
 
 import os
@@ -8,28 +9,28 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from memory import MemoryBuffer, save_session
 from pydantic import BaseModel
-from memory import MemoryBuffer
-from memory import save_session, load_sessions
 
 buf = MemoryBuffer(max_tokens=3000)
 
 import re
 
-CORRECTION_PATTERNS = re.compile(r"\b(no|wrong|actually|correct me|the correct answer is|it is really|it should be)\b", re.I)
+CORRECTION_PATTERNS = re.compile(r"\b(no|wrong|actually|correct me|the correct answer is|it is really|it should be)\b", re.IGNORECASE)
 
 def detect_correction(msg):
     return bool(CORRECTION_PATTERNS.search(msg))
 
 def auto_log_correction(query, answer):
-    import time, subprocess
+    import subprocess
+    import time
     ts = time.strftime("%Y-%m-%d %H:%M")
     entry = f"- [{ts}] Q: {query} | A: {answer[:100]}\n"
     with open("notes/Corrections.md", "a") as f:
         f.write(entry)
-    subprocess.run(["python3", "bandits/embed.py"], capture_output=True)
+    subprocess.run(["python3", "bandits/embed.py"], check=False, capture_output=True)
     return "Logged. I will use that correction next time."
-from react_agent import run_react, call_ollama
+from react_agent import call_ollama, run_react
 from retrieve import retrieve
 
 app = FastAPI(title="Z3PO RAG")
@@ -80,7 +81,7 @@ def auto_log_decision(query: str):
 
 @app.post("/ask")
 def ask(req: Question):
-    target = route(req.query)
+    route(req.query)
     if detect_decision(req.query):
         auto_log_decision(req.query)
     buf.add_turn("user", req.query)

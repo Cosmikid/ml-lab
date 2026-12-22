@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """RAG ingestion: chunk notes → embed → upsert into ChromaDB with metadata."""
 
-import re
 import json
-import chromadb
+import re
 from pathlib import Path
+
+import chromadb
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"
@@ -97,7 +98,7 @@ def main():
     )
 
     print(f"✓ Upserted {len(all_chunks)} chunks into '{COLLECTION_NAME}'")
-    print(f"  Modules represented: {sorted(set(m['module'] for m in all_metadatas))}")
+    print(f"  Modules represented: {sorted({m['module'] for m in all_metadatas})}")
 
 
 if __name__ == "__main__":

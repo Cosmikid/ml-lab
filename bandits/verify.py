@@ -5,13 +5,13 @@ Z3PO proposes, Python disposes.
 """
 
 import sympy
-from sympy import symbols, simplify, diff
+from sympy import diff, simplify, symbols
 
 # --- Math verification ---
 
 def verify_math(claim: str) -> dict:
     """Verify a mathematical claim using sympy."""
-    x, y = symbols('x y')
+    x, _y = symbols('x y')
 
     # Pattern: "derivative of f(x) is g(x)"
     deriv_patterns = [
