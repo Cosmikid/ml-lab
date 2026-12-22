@@ -1,10 +1,40 @@
-timestamp,query,model,guard,steps,latency_ms
-2026-12-21T13:23:40.502326,What is the capital of France?,qwen3.5:4b,N/A,1,1384.3107223510742
-2026-12-21T13:24:18.467586,What was the empirical MAE for Thompson Sampling?,qwen3.5:4b,OK,2,9225.87776184082
-2026-12-21T13:27:34.069088,Why does SAC use twin Q-networks? Explain the difference from A2C.,deepseek-r1:8b,N/A,1,187903.28764915466
-2026-12-22T16:22:15.248693,What was PPO wall time?,qwen3.5:4b,OK,5,36952.42667198181
-2026-12-22T16:24:31.221573,What was A2C wall time?,qwen3.5:4b,OK,4,135972.2843170166
-2026-12-22T16:30:51.820384,What was PPO wall time?,qwen3.5:4b,OK,7,37114.086627960205
-2026-12-22T16:43:25.955298,What was the A2C wall time?,qwen3.5:4b,OK,8,63523.24891090393
-2026-12-22T16:45:43.956307,What was the A2C wall time?,qwen3.5:4b,OK,2,13149.906873703003
-2026-12-22T16:48:44.317842,What was PPO wall time?,qwen3.5:4b,OK,2,14979.752779006958
+timestamp,query,model,guard,steps,latency_ms,source
+2026-12-21T13:23:40.502326,What is the capital of France?,qwen3.5:4b,N/A,1,1384.3107223510742,real
+2026-12-21T13:24:18.467586,What was the empirical MAE for Thompson Sampling?,qwen3.5:4b,OK,2,9225.87776184082,real
+2026-12-21T13:27:34.069088,Why does SAC use twin Q-networks? Explain the difference from A2C.,deepseek-r1:8b,N/A,1,187903.28764915466,real
+2026-12-22T16:22:15.248693,What was PPO wall time?,qwen3.5:4b,OK,5,36952.42667198181,real
+2026-12-22T16:24:31.221573,What was A2C wall time?,qwen3.5:4b,OK,4,135972.2843170166,real
+2026-12-22T16:30:51.820384,What was PPO wall time?,qwen3.5:4b,OK,7,37114.086627960205,real
+2026-12-22T16:43:25.955298,What was the A2C wall time?,qwen3.5:4b,OK,8,63523.24891090393,real
+2026-12-22T16:45:43.956307,What was the A2C wall time?,qwen3.5:4b,OK,2,13149.906873703003,real
+2026-12-22T16:48:44.317842,What was PPO wall time?,qwen3.5:4b,OK,2,14979.752779006958,real
+2026-12-22T17:04:13.883495,What was the A2C wall time,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.883729,What is the 4B inference speed,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.883872,What episode did PPO first hit 500,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.883975,What is the Thompson Sampling MAE,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884061,What is the ChromaDB retrieval latency,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884147,What model does Z3PO use by default,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884231,What is the gridworld discount factor,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884311,What was the FLIP eval score,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884392,How many chunks are in the vault,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884471,What is the reranker model name,4b,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884551,Why does SAC use twin Q-networks,r1,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884649,Explain the difference between ReAct and PocketFlow,r1,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884750,Why is the PPO clip important for stability,r1,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884833,Compare A2C vs PPO in terms of variance reduction,r1,N/A,0,0.0,synthetic
+2026-12-22T17:04:13.884914,Why does the confidence guard use 50% threshold,r1,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069224,What was the A2C wall time,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069436,What is the 4B inference speed,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069549,What episode did PPO first hit 500,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069673,What is the Thompson Sampling MAE,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069772,What is the ChromaDB retrieval latency,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069865,What model does Z3PO use by default,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.069954,What is the gridworld discount factor,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070048,What was the FLIP eval score,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070132,How many chunks are in the vault,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070214,What is the reranker model name,4b,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070295,Why does SAC use twin Q-networks,r1,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070376,Explain the difference between ReAct and PocketFlow,r1,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070460,Why is the PPO clip important for stability,r1,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070544,Compare A2C vs PPO in terms of variance reduction,r1,N/A,0,0.0,synthetic
+2026-12-22T17:05:16.070643,Why does the confidence guard use 50% threshold,r1,N/A,0,0.0,synthetic

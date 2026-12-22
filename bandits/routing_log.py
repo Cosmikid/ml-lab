@@ -4,10 +4,10 @@ import os
 from datetime import datetime
 
 LOG_PATH = os.path.join(os.path.dirname(__file__), "routing_log.csv")
-FIELDNAMES = ["timestamp", "query", "model", "guard", "steps", "latency_ms"]
+FIELDNAMES = ["timestamp", "query", "model", "guard", "steps", "latency_ms", "source"]
 
 
-def log_routing(query: str, model: str, guard: str = "N/A", steps: int = 0, latency_ms: float = 0.0):
+def log_routing(query: str, model: str, guard: str = "N/A", steps: int = 0, latency_ms: float = 0.0, source: str = "real"):
     """Append one routing decision to the CSV. Call at the end of /ask."""
     new_file = not os.path.exists(LOG_PATH)
     with open(LOG_PATH, "a", newline="") as f:
@@ -21,6 +21,7 @@ def log_routing(query: str, model: str, guard: str = "N/A", steps: int = 0, late
             "guard": guard,
             "steps": steps,
             "latency_ms": latency_ms,
+            "source": source,
         })
 
 
