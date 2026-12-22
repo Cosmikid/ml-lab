@@ -350,3 +350,17 @@ EOF
 - Fixed `NameError: Path not defined` in `bandits/react_agent.py` (indented import → module-level)
 - `/ask` endpoint restored. All 3 endpoints healthy (quick/ask-vault/ask-general)
 - 2 orphan notes identified: 20turn_recall.md, 20turn_test.md (added to index)
+
+## 2026-12-22 — V1.1: 3 Stable Failures Fixed + Cost-Aware Router
+
+- Ruff sweep: 63 → 0 (34 safe auto-fixes, 7 unsafe, 2 EOF removals, 3 suppressed)
+- Fixed stable failure: A2C wall time (added "wall time" phrase to TL;DR chunk, now retrieves top-3)
+- Fixed stable failure: 8.5 tok/s (added "tok/s" abbreviation to GPU-Issue.md TL;DR)
+- Fixed stable failure: 0.0079 MAE (added to Thompson_Sampling.md — was only in README)
+- Cost-aware router: retrained with latency weighting (R1 misroutes cost 28s extra). 14.9s expected latency, 28% R1 split.
+- routing_log.py: added source param (real/synthetic). Synthetic samples weighted 0.3× in retrain.
+- optimize.py: new file (router retrain, guard ROC framework, chunk size sweep, summary length knee)
+- Re-embed: 351 chunks (was 350)
+- .gitignore: added interview-prep/ (nested repo)
+- Known stable failure remaining: "summarize" vs "compress" (parametric override, model limitation)
+EOF   

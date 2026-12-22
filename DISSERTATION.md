@@ -108,7 +108,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | Metric | Value |
 |--------|-------|
 | Notes in vault | 60 |
-| ChromaDB chunks | 350 |
+| ChromaDB chunks | 351 |
 | RL experiment scripts | 33 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -150,6 +150,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Perturbation eval (Dec 19-21)** | **26/30 (±4 variance) + 4/5 FLIP. RAG is grounded, not memorized.** |
 | **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in 35s. The architecture now supports model escalation without redesign.** |
 | **V1.0 public (Dec 21)** | **MIT licensed, tagged, pushed. The architecture is done and the door is open.** |
+| **V1.1 (Dec 22)** | **3 stable failures fixed. Cost-aware router: 14.9s expected latency. The system gets faster without getting dumber.** |
 
 
 ---
@@ -160,7 +161,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 |------|----------------|
 | 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
-| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. Stable failures: 8.5, summarize (parametric override). |
+| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 8.5 tok/s, 0.0079). Remaining: summarize (parametric override). |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 
 ---
@@ -253,6 +254,14 @@ not a new architecture.
 
 **Verified:** "What is the 4B inference speed?" → 4B. "Difference between ReAct and
 PocketFlow?" → R1. "Why does SAC use twin Q-networks?" → R1.
+
+## Key Discovery 14: Cost-Aware Router Minimizes Expected Latency (Dec 22)
+
+The router's objective is expected latency, not just accuracy:
+
+min p·35 + (1−p)·7  s.t. accuracy ≥ 0.85
+
+At 39 samples (9 real + 30 synthetic, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 14.9s expected latency (vs 7.0s 4B-only, 35.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
 
 ## Dec 21 Session: V1.0 Lock-in
 
