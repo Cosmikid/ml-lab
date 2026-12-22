@@ -11,3 +11,4 @@ checkpoints/
 .vscode/
 bandits/*.bak
 bandits/*.rerank
+interview-prep/
