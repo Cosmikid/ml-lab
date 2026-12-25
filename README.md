@@ -17,7 +17,7 @@ _A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
     z3po      # Boot
     z3poff    # Shutdown
 
-| 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
+| 4B (qwen3.5:4b) | ~11.4 tok/s (Vulkan, 100% GPU) |
 
 ## Stack
 

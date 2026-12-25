@@ -15,7 +15,7 @@ A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, 
 | Design Constraint | Architectural Response |
 |-------------------|----------------------|
 | AMD Ryzen 7 6800U, Radeon 680M (gfx1035, 16 CUs, no dedicated VRAM) | 4B model (3.1 GB) is the only interactive size. 9B/14B
-run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 8.5 tok/s). |
+run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 11.4 tok/s). |
 | 18 GB system RAM (shared with iGPU) | Fits 4B comfortably. 9B (5.6 GB) and 14B (9.7 GB) fit in memory but cannot run fast enough for interactive use. |
 | No cloud, no subscription, no API keys | Every component is local: Ollama, ChromaDB, FastAPI, PyTorch. One box. One process. No external dependency. |
 | 4B model (limited reasoning depth) | The architecture compensates: confidence guard (so the model answers from its own weights when the vault is irrelevant), verify tool (Python checks the model math), decision logging (the vault is the persistent memory, not the context window), router (picks the right path per query). |
@@ -55,11 +55,11 @@ The RL curriculum is not just study material. It is the **operating manual** for
 
 ### 1. The Silicon Was There All Along (Dec 13)
 
-Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **8.5 tok/s** (100% GPU). A 12× speedup from a version bump. The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
+Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **11.4 tok/s** (100% GPU). A 12× speedup from a version bump. The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
 
 ### 2. The iGPU Compute Ceiling is the Real Constraint (Dec 15)
 
-All three models (4B, 9B, 14B) run **100% GPU** via Vulkan on gfx1035. Confirmed via `ollama ps`. The constraint is not memory, not runner, not Vulkan support. It is the 16-CU iGPU compute ceiling. 4B (3.1 GB) = 8.5 tok/s (interactive). 9B (5.6 GB) = 0.2 tok/s (39s). 14B (9.7 GB) = 0.1 tok/s (60s). The model size, not the software, determines usability.
+All three models (4B, 9B, 14B) run **100% GPU** via Vulkan on gfx1035. Confirmed via `ollama ps`. The constraint is not memory, not runner, not Vulkan support. It is the 16-CU iGPU compute ceiling. 4B (3.1 GB) = 11.4 tok/s (interactive). 9B (5.6 GB) = 0.2 tok/s (39s). 14B (9.7 GB) = 0.1 tok/s (60s). The model size, not the software, determines usability.
 
 ### 3. 4B Cannot Handle Scientific Notation (Dec 15)
 
@@ -113,7 +113,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
 | 20-turn memory test | Pass (with Module 10) |
-| 4B inference speed | ~8.5 tok/s (Vulkan, 100% GPU) |
+| 4B inference speed | ~11.4 tok/s (Vulkan, 100% GPU) |
 | 9B inference speed | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B inference speed | ~60s (100% GPU, iGPU compute ceiling) |
 | R1 8B inference speed | ~9 tok/s (35s per response, 100% GPU) |
@@ -143,7 +143,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | ReAct loop validated (Dec 7) | The agent decides its own steps |
 | Module 8 built (Dec 7) | Memory is not the context window |
 | Module 9 built (Dec 7) | An agent that corrects itself gets better |
-| **Vulkan GPU unlocked (Dec 13)** | **0.7 → 8.5 tok/s. The 10× unlock changes everything downstream** |
+| **Vulkan GPU unlocked (Dec 13)** | **0.7 → 11.4 tok/s. The 10× unlock changes everything downstream** |
 | **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
 | **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
 | **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
@@ -161,7 +161,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 |------|----------------|
 | 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
-| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 8.5 tok/s, 0.0079). Remaining: summarize (parametric override). |
+| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 
 ---
