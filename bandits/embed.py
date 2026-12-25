@@ -10,7 +10,7 @@ import chromadb
 DATA_DIR = Path(__file__).parent.parent / "data"
 CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"
 ONTOLOGY_PATH = Path(__file__).parent.parent / "ontology.json"
-CHUNK_SIZE = 800
+CHUNK_SIZE = 600
 COLLECTION_NAME = "wiki"
 OLLAMA_URL = "http://localhost:11434"
 

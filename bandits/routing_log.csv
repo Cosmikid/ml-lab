@@ -38,3 +38,13 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-22T17:05:16.070460,Why is the PPO clip important for stability,r1,N/A,0,0.0,synthetic
 2026-12-22T17:05:16.070544,Compare A2C vs PPO in terms of variance reduction,r1,N/A,0,0.0,synthetic
 2026-12-22T17:05:16.070643,Why does the confidence guard use 50% threshold,r1,N/A,0,0.0,synthetic
+2026-12-22T17:27:13.176271,What was the empirical MAE for Thompson Sampling vs UCB1 vs epsilon-greedy in our experiments?,deepseek-r1:8b,N/A,1,266044.75259780884,real
+2026-12-22T17:28:53.110131,How is a bandit a special case of an MDP?,deepseek-r1:8b,N/A,1,99933.53390693665,real
+2026-12-22T17:30:38.343862,What's the difference between first-visit and every-visit Monte Carlo?,deepseek-r1:8b,N/A,1,105233.44707489014,real
+2026-12-22T17:31:18.050398,What's the bias-variance tradeoff between MC and TD(0)?,qwen3.5:4b,OK,2,39703.78541946411,real
+2026-12-22T17:31:43.126603,"In RLHF what is the state, the action, and the reward?",qwen3.5:4b,N/A,1,25073.40145111084,real
+2026-12-22T17:34:42.444413,What's the difference between how the TD error is used in Module 4 vs Module 5?,qwen3.5:4b,OK,8,179317.37089157104,real
+2026-12-22T17:36:41.435262,Why does the critic use a higher learning rate than the actor in A2C?,deepseek-r1:8b,N/A,1,118989.22610282898,real
+2026-12-22T17:39:29.091157,Why did tabular Q-Learning fail on CartPole?,deepseek-r1:8b,N/A,1,167655.264377594,real
+2026-12-22T17:43:11.871092,"At what episode did PPO first hit 500, and what was the wall time?",deepseek-r1:8b,N/A,1,222779.65641021729,real
+2026-12-22T17:44:10.352470,Did our gridworld value iteration converge? What was the stopping criterion?,deepseek-r1:8b,N/A,1,58481.10055923462,real

@@ -10,10 +10,10 @@ DB_DIR = "../checkpoints/vector_db"
 client = Client(host=OLLAMA_URL)
 
 # --- 1. LLM Inference (tokens/sec) ---
-print("=== LLM Inference (qwen3.5:9b) ===")
+print("=== LLM Inference (qwen3.5:4b) ===")
 prompt = "Explain what a Markov Decision Process is in two sentences."
 start = time.perf_counter()
-resp = client.chat(model="qwen3.5:9b", messages=[{"role": "user", "content": prompt}])
+resp = client.chat(model="qwen3.5:4b", messages=[{"role": "user", "content": prompt}])
 elapsed = time.perf_counter() - start
 text = resp["message"]["content"]
 tokens = len(text.split())
@@ -50,7 +50,7 @@ print(f"  Retrieve: {retrieve_time*1000:.1f}ms ({len(results['ids'][0])} chunks)
 start = time.perf_counter()
 context = "\n\n".join(results["documents"][0])
 prompt = f"Context:\n{context}\n\nQuestion: {question}\nAnswer:"
-resp = client.chat(model="qwen3.5:9b", messages=[{"role": "user", "content": prompt}])
+resp = client.chat(model="qwen3.5:4b", messages=[{"role": "user", "content": prompt}])
 generate_time = time.perf_counter() - start
 text = resp["message"]["content"]
 tokens = len(text.split())
