@@ -31,6 +31,15 @@
 - [x] R1 8B harness: route_model MODEL_R1, 300s timeout, message.thinking extraction
 - [x] Random forest router: 42 samples, 10 features, router.pkl, wired into route_model
 
+## Done (Dec 25)
+
+- [x] Linux + AMD package upgrade (Mesa/RADV Vulkan driver, kernel)
+- [x] Ollama 0.40.22 → 0.40.26 (tool-calling parsers, MLX, no gfx1035/Vulkan changes)
+- [x] Vulkan runner confirmed intact post-upgrade (RADV REMBRANDT, 18 GiB iGPU)
+- [x] Speed: 8.5 → 11.4 tok/s (+34%, Mesa/RADV driver improvement)
+- [x] README.md + DISSERTATION.md: 8.5 → 11.4 tok/s (7 replacements, commit a23a81e)
+- [x] System health: clean boot, no CPU fallback, all env vars intact
+
 ## Next (Dec 22 — where we left off)
 
 | # | What | Effort | Impact |
@@ -41,6 +50,6 @@
 | 4 | ~~GitHub repo: push, tag v1.0~~ | ✅ Done | MIT licensed, v1.0 tagged, pushed |
 | 5 | ~~Portfolio.md: 30-second version~~ | ✅ Done | Portfolio.md created |
 | 6 | ~~STORY.md: final pass~~ | ✅ Done | Cleanup + honest framing + bounded self-reference |
-| 7 | Run 5 consecutive perturbation evals (variance range) | 2.5 hrs | Interview number |
+| 7 | ~~Run 5 consecutive perturbation evals (variance range)~~ | ✅ Done | 21, 25, 25, 21, 25 → ±4 documented |
 | 8 | Chunk size experiment (400, 600, 1000) | 45 min | Find optimal precision@5 vs context tokens |
 | 9 | Log 10 real queries/day through OpenWebUI | 5 min/day | Hit 100 samples by ~Dec 30 |
