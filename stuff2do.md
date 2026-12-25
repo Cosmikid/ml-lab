@@ -39,13 +39,18 @@
 - [x] Speed: 8.5 → 11.4 tok/s (+34%, Mesa/RADV driver improvement)
 - [x] README.md + DISSERTATION.md: 8.5 → 11.4 tok/s (7 replacements, commit a23a81e)
 - [x] System health: clean boot, no CPU fallback, all env vars intact
+- [x] R1 tool calling broken: deepseek-r1:8b has no tool-call tokens in chat template (Ollama 0.40.26 exposed it)
+- [x] R1 direct-synthesis path: pre-retrieved context, no ReAct, no tools, think=False (169s → 76s)
+- [x] call_ollama: added model override param
+- [x] run_react: added model param, R1 early-return branch
+- [x] README.md + README_FULL.md + DISSERTATION.md: 11.4 tok/s, R1 ~76s, Key Discovery 15, Mesa/RADV entry
 
 ## Next (Dec 22 — where we left off)
 
 | # | What | Effort | Impact |
 |---|------|--------|--------|
 | 1 | ~~Log routing decisions to CSV~~ | ✅ Done | routing_log.py + 3 samples |
-| 2 | ~~Retrain router.pkl when 100+ samples accumulated~~ | ✅ Done (39 samples, cost-aware) | 14.9s expected latency |
+| 2 | ~~Retrain router.pkl when 100+ samples accumulated~~ | ✅ Done (39 samples, cost-aware) | 23.6s expected latency (R1 direct synthesis ~76s) |
 | 3 | Full 30-pair eval with router active (measure 4B-only vs routed) | 30 min | Proves router improves score |
 | 4 | ~~GitHub repo: push, tag v1.0~~ | ✅ Done | MIT licensed, v1.0 tagged, pushed |
 | 5 | ~~Portfolio.md: 30-second version~~ | ✅ Done | Portfolio.md created |

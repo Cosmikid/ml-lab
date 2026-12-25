@@ -55,6 +55,8 @@ def route_model(messages: list, override: str | None = None) -> str:
             1 if word_count > 12 else 0,
             1 if any(w in last_user for w in ["step", "process", "how does", "how do"]) else 0,
         ]
+        if has_vault and not any(w in last_user for w in ["why", "explain", "prove", "derive", "reason", "difference", "vs", "compare"]):
+            return MODEL_4B
         pred = clf.predict([features])[0]
         return MODEL_R1 if pred == 1 else MODEL_4B
     except Exception:
@@ -144,8 +146,9 @@ TOOL_MAP = {
 }
 
 
-def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60):
-    model = route_model(messages)
+def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60, model: str | None = None):
+    if model is None:
+        model = route_model(messages)
     if model == MODEL_R1:
         timeout = 300
     payload = {"model": model, "messages": messages, "stream": False, "think": think}
@@ -166,7 +169,7 @@ def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60):
     return result
 
 
-def run_react(task: str):
+def run_react(task: str, model: str | None = None):
     messages = [
         {"role": "system", "content": (
             f"{Path('notes/Pinned.md').read_text() if Path('notes/Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
@@ -183,6 +186,27 @@ def run_react(task: str):
     print("=" * 60)
 
     context_parts = []
+
+    # R1 direct-synthesis path (no ReAct, no tools)
+    if model is None:
+        model = route_model([{"role": "user", "content": task}])
+    if model == MODEL_R1:
+        from retrieve import retrieve, format_context
+        chunks = retrieve(task)
+        context = format_context(chunks, task)
+        r1_msgs = [
+            {"role": "system", "content": f"You are Z3PO. Answer using ONLY the context below. If the answer is not in the context, say 'not in context.'\n\n{context}"},
+            {"role": "user", "content": task},
+        ]
+        t0 = time.time()
+        resp = call_ollama(r1_msgs, tools=None, think=False, model=model)
+        elapsed = time.time() - t0
+        answer = resp["message"]["content"]
+        print(f"\n[Step 1] ({elapsed:.1f}s) — R1 direct synthesis (no ReAct)")
+        print(f"FINAL ANSWER:\n{answer}")
+        log_routing(query=task, model=model, guard="N/A", steps=1,
+                    latency_ms=elapsed * 1000)
+        return answer
 
     t_start = time.time()
     for step in range(1, MAX_STEPS + 1):
@@ -256,4 +280,5 @@ def run_react(task: str):
 
 if __name__ == "__main__":
     task = "Compare PPO and A2C. What makes PPO more stable? Use your notes."
-    run_react(task)
+    run_react(task, model=MODEL_R1)  # test R1 path
+    # run_react(task)  # 4B ReAct path

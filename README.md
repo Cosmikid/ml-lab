@@ -18,6 +18,7 @@ _A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
     z3poff    # Shutdown
 
 | 4B (qwen3.5:4b) | ~11.4 tok/s (Vulkan, 100% GPU) |
+| R1 8B (deepseek-r1:8b) | ~9 tok/s (~76s, direct synthesis only, no tool calling) |
 
 ## Stack
 
@@ -25,7 +26,7 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 
 ## Tests
 
-FLIP 3-4/5, Perturbation 23-25/30 (±4 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
+FLIP 3-4/5, Perturbation 26/30 (±4 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
 
 ---
 

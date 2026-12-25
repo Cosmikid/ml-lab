@@ -15,7 +15,7 @@ A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, 
 | Design Constraint | Architectural Response |
 |-------------------|----------------------|
 | AMD Ryzen 7 6800U, Radeon 680M (gfx1035, 16 CUs, no dedicated VRAM) | 4B model (3.1 GB) is the only interactive size. 9B/14B
-run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 11.4 tok/s). |
+run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 11.4 tok/s, Mesa/RADV upgrade Dec 25). |
 | 18 GB system RAM (shared with iGPU) | Fits 4B comfortably. 9B (5.6 GB) and 14B (9.7 GB) fit in memory but cannot run fast enough for interactive use. |
 | No cloud, no subscription, no API keys | Every component is local: Ollama, ChromaDB, FastAPI, PyTorch. One box. One process. No external dependency. |
 | 4B model (limited reasoning depth) | The architecture compensates: confidence guard (so the model answers from its own weights when the vault is irrelevant), verify tool (Python checks the model math), decision logging (the vault is the persistent memory, not the context window), router (picks the right path per query). |
@@ -116,7 +116,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | 4B inference speed | ~11.4 tok/s (Vulkan, 100% GPU) |
 | 9B inference speed | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B inference speed | ~60s (100% GPU, iGPU compute ceiling) |
-| R1 8B inference speed | ~9 tok/s (35s per response, 100% GPU) |
+| R1 8B inference speed | ~9 tok/s (~76s per response, 100% GPU, direct synthesis only) |
 | ChromaDB retrieval | 77–158ms |
 | Total RAG (4B) | ~10s |
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
@@ -148,9 +148,11 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
 | **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
 | **Perturbation eval (Dec 19-21)** | **26/30 (±4 variance) + 4/5 FLIP. RAG is grounded, not memorized.** |
-| **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in 35s. The architecture now supports model escalation without redesign.** |
+| **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). The architecture now supports model escalation without redesign.** |
 | **V1.0 public (Dec 21)** | **MIT licensed, tagged, pushed. The architecture is done and the door is open.** |
-| **V1.1 (Dec 22)** | **3 stable failures fixed. Cost-aware router: 14.9s expected latency. The system gets faster without getting dumber.** |
+| **V1.1 (Dec 22)** | **3 stable failures fixed. Cost-aware router: 23.6s expected latency. The system gets faster without getting dumber.** |
+| **Mesa/RADV driver upgrade (Dec 25)** | **8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up.** |
+| **R1 tool calling broken (Dec 25)** | **deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s.** |
 
 
 ---
@@ -162,6 +164,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
 | ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
+| R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
 | Research.py (Brave Search → raw/*.md) | Not urgent. |
 
 ---
@@ -241,7 +244,7 @@ retrieval routing problem (module filter too restrictive), not a confidence prob
 ## Key Discovery 13: The Router Scales Without Changing the Model (Dec 21)
 
 A 10-feature random forest (100 trees, depth 4, 42 training samples) routes each query
-to either 4B (7s) or R1 8B (35s). Features: word count, vault keyword presence,
+to either 4B (7s) or R1 8B (~76s, direct synthesis only). Features: word count, vault keyword presence,
 reasoning words ("why", "explain", "prove"), comparison words ("vs", "difference"),
 number presence, query length.
 
@@ -259,9 +262,19 @@ PocketFlow?" → R1. "Why does SAC use twin Q-networks?" → R1.
 
 The router's objective is expected latency, not just accuracy:
 
-min p·35 + (1−p)·7  s.t. accuracy ≥ 0.85
+min p·76 + (1−p)·7  s.t. accuracy ≥ 0.85
 
-At 39 samples (9 real + 30 synthetic, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 14.9s expected latency (vs 7.0s 4B-only, 35.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
+At 39 samples (9 real + 30 synthetic, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 23.6s expected latency (vs 7.0s 4B-only, 76.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
+
+## Key Discovery 15: R1 8B Has No Tool Calling (Dec 25)
+
+`deepseek-r1:8b` (the distill) has no tool-call tokens in its chat template. It ignores the `tools` parameter entirely — no `tool_calls` array in the response, ever. The 0.40.22 parser was lenient enough to catch malformed output by accident; 0.40.26's stricter parser exposed the absence.
+
+**The fix:** R1 gets a direct-synthesis path. The agent retrieves chunks first (ChromaDB + reranker), injects them into the system prompt, and calls R1 with `tools=None, think=False`. No ReAct loop, no tool calling, no 150s timeouts. 169s (think=True) → 76s (think=False).
+
+**Why this matters:** The router now has two dimensions — model AND path. 4B gets ReAct (it can call tools). R1 gets direct synthesis (it can't). A new model added to the router needs a path assignment, not just a model name. This is the second instance of "new model = new row, not new architecture."
+
+**Interview framing:** "The distill models in the Ollama registry ship without tool-call templates. The official 671B model has one; the 8B distill doesn't. This is not documented in the Ollama release notes or the model card. It's only visible by sending a tools parameter and observing the response has no tool_calls field."
 
 ## Dec 21 Session: V1.0 Lock-in
 

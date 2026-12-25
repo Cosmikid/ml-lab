@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-21 — V1.0. Random forest router (4B + R1 8B). Guard live. 26/30 perturbation. 3-4/5 FLIP. 17/18 quality._
+_Last updated: 2026-12-25 — V1.0. Random forest router (4B + R1 8B direct synthesis). Mesa/RADV driver: 11.4 tok/s. 26/30 perturbation. 3-4/5 FLIP. 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -23,7 +23,7 @@ A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, R
 | Component | Version | Location |
 |-----------|---------|----------|
 | Python | 3.14 (ml-lab), 3.12 (OpenWebUI) | system |
-| Ollama | 0.40.22 | `~/.ollama` |
+| Ollama | 0.40.26 | `~/.ollama` |
 | OpenWebUI | v0.13.5 | `~/openwebui/` |
 | numpy | latest | `ml-lab/.venv` |
 | gymnasium | latest | `ml-lab/.venv` |
@@ -271,9 +271,9 @@ Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 
 | Metric | Value | Notes |
 |--------|-------|-------|
-| qwen3.5:4b inference | **~8.5 tok/s** | Vulkan, 100% GPU (Dec 13) |
+| qwen3.5:4b inference | **~11.4 tok/s** | Vulkan, 100% GPU (Dec 13, Mesa/RADV upgrade Dec 25) |
 | qwen3.5:9b inference | **~39s** | 100% GPU. iGPU compute ceiling. Parked. |
-| deepseek-r1:8b inference | **~9 tok/s (35s)** | 100% GPU. Routed by random forest for reasoning queries. |
+| deepseek-r1:8b inference | **~9 tok/s (~76s)** | 100% GPU. Direct synthesis only (no tool calling in chat template). Routed by random forest. |
 | nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~10s** | Was ~75s CPU |
@@ -285,9 +285,9 @@ Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 |-----------|--------|
 | Radeon 680M (gfx1035, RDNA 2) | **100% GPU via Vulkan** (Dec 13) |
 | Backend | Vulkan (llamacpp runner) |
-| Ollama version | 0.40.22 (systemd) |
+| Ollama version | 0.40.26 (systemd) |
 | Required env | `OLLAMA_IGPU_ENABLE=1` |
-| Measured speed | ~8.5 tok/s (4B, thinking mode) |
+| Measured speed | ~11.4 tok/s (4B, thinking mode, Mesa/RADV Dec 25) |
 
 See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 
@@ -295,10 +295,10 @@ See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 
 | Model | Speed | Use Case |
 |-------|-------|----------|
-| **qwen3.5:4b** | ~8.5 tok/s | **Default for Z3PO** (interactive) |
+| **qwen3.5:4b** | ~11.4 tok/s | **Default for Z3PO** (interactive) |
 | qwen3.5:9b | ~39s | 100% GPU. iGPU compute ceiling. Parked. |
 | qwen3:14b (4-bit) | **~60s** | 100% GPU. iGPU compute ceiling. Parked. |
-| **deepseek-r1:8b** | **~9 tok/s (35s)** | **Reasoning model. Routed by random forest for hard queries.** |
+| **deepseek-r1:8b** | **~9 tok/s (~76s)** | **Reasoning model. Direct synthesis only (no tool calling). Routed by random forest.** |
 
 ---
 
@@ -838,8 +838,9 @@ _What's novel vs. what's implemented from published work._
 | 4B RAG variance: ±4/30 run-to-run. Single eval run is not a reliable signal. | Empirical discovery | No published RAG benchmark reports run-to-run variance for small models. Report as range, not point estimate. |
 | Rule-based confidence guard (number-grounding) catches parametric override post-hoc | Mechanism | If answer's numbers aren't in retrieved context → flag. Catches the exact failure mode of Key Discovery 10. |
 | Random forest model router: 42 samples, 10 features, 4B vs R1 per query. New model = new row. | Mechanism | Model escalation without architecture redesign. The router is the scaling story. |
+| R1 8B has no tool calling (chat template lacks tool-call tokens). Direct-synthesis path: pre-retrieved context, no ReAct, think=False. | Empirical discovery + mechanism | Ollama 0.40.26 stricter parser exposed it. 169s → 76s with think=False. The router's second dimension: model AND path. |
 
-**Interview framing:** "I didn't invent a new algorithm. I identified three failure modes not documented anywhere — rolling summaries dropping decisions, 4B models garbling scientific notation, and Ollama runner selection silently disabling GPU acceleration — and engineered specific fixes for each under a hardware constraint. The contribution is the failure-mode identification and the mitigation design, not the underlying patterns."
+"I didn't invent a new algorithm. I identified four failure modes not documented anywhere — rolling summaries dropping decisions, 4B models garbling scientific notation, Ollama runner selection silently disabling GPU acceleration, and distill models lacking tool-call tokens in their chat template — and engineered specific fixes for each under a hardware constraint. The contribution is the failure-mode identification and the mitigation design, not the underlying patterns."
 
 ## File Structure
 
@@ -956,7 +957,9 @@ _What's novel vs. what's implemented from published work._
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadnt caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 | Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
 | Perturbation eval (Dec 19-21) | 26/30 (±4 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
-| R1 8B + Random Forest Router (Dec 21) | Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in 35s. New model = new row, not new architecture. |
+| R1 8B + Random Forest Router (Dec 21) | Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). New model = new row, not new architecture. |
+| Mesa/RADV driver upgrade (Dec 25) | 8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up. |
+| R1 tool calling broken (Dec 25) | deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). |
 
 | Module 8 live test (Dec 10) | 20-turn session: rolling summary did NOT preserve planted decisions. Fix: auto-log decisions to vault (Option C). |
 | Open Book Experiment complete (Dec 10) | 5/5 correct + ball & bat with thinking mode = $0.05. 4B math is sound with thinking budget. |
@@ -990,7 +993,7 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 
 | Layer | Z3PO has | Frontier model has | Gap |
 |-------|----------|--------------------|-----|
-| Model | 4B, ~8.5 tok/s (Vulkan) | Frontier, ~100+ tok/s | **~90% of the gap** (speed closed, reasoning remains) |
+| Model | 4B, ~11.4 tok/s (Vulkan) | Frontier, ~100+ tok/s | **~88% of the gap** (speed closed, reasoning remains) |
 | Reasoning depth | Hedges, loses thread past ~6 steps | Holds complex multi-step chains | Model size |
 | Tool use | ReAct + 4 tools (works, but model fumbles) | Native, reliable, multi-tool | Model size |
 | Speed | ~10-15s per answer | ~2s | Model size + GPU |
