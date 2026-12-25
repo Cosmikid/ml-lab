@@ -22,7 +22,7 @@ Three failure modes not documented anywhere, each with a specific fix:
    parametric override post-hoc.
 
 3. **Ollama runner selection silently disables GPU acceleration on gfx1035.**
-   Fix: Vulkan + llamacpp runner. 0.7 → 8.5 tok/s. 12x from a version bump.
+   Fix: Vulkan + llamacpp runner. 0.7 → 11.4 tok/s. 16x from a version bump + Mesa driver update.
 
 ## The counterintuitive finding
 
