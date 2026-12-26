@@ -107,8 +107,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 60 |
-| ChromaDB chunks | 351 |
+| Notes in vault | 58 |
+| ChromaDB chunks | 454 |
 | RL experiment scripts | 33 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -153,6 +153,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **V1.1 (Dec 22)** | **3 stable failures fixed. Cost-aware router: 23.6s expected latency. The system gets faster without getting dumber.** |
 | **Mesa/RADV driver upgrade (Dec 25)** | **8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up.** |
 | **R1 tool calling broken (Dec 25)** | **deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s.** |
+| **Chunk size experiment (Dec 26)** | **400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed.** |
 
 
 ---

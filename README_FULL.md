@@ -101,8 +101,8 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (60 .md files, flat)                 │
-│       │     ├── embed.py (chunk 800 chars, paragraph-aware  │
+│       │     ├── notes/ (58 .md files, flat)                 │
+│       │     ├── embed.py (chunk 600 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
 │       │     ├── retrieve.py (top-5 chunks)                  │
@@ -173,9 +173,9 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (60 files, flat)
-    → embed.py (chunk 800 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 350 chunks)
+notes/*.md (58 files, flat)
+    → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
+    → ChromaDB (persistent, file-based, no server, 454 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -185,7 +185,7 @@ notes/*.md (60 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 350 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 454 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -854,7 +854,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (351 chunks)
-├── notes/                    # Notes vault + RAG source (60 .md files)
+├── notes/                    # Notes vault + RAG source (58 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -974,7 +974,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (60 notes, 350 chunks, RAG retrieval)
+- **Knows your stuff** (60 notes, 454 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1013,7 +1013,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (60 notes, 350 chunks, RAG retrieval)
+- **Knows your stuff** (60 notes, 454 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)

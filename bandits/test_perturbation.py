@@ -17,7 +17,7 @@ tests = [
     ("FLIP", "What is the gridworld terminal reward at (0,0)?", ["-1"]),
     ("FLIP", "What is the gridworld terminal reward at (3,3)?", ["+1"]),
     ("FLIP", "What is the confidence guard threshold?", ["0.50"]),
-    ("FLIP", "What is the ChromaDB chunk size?", ["800"]),
+    ("FLIP", "What is the ChromaDB chunk size?", ["600"]),
     ("HOLD", "At what episode did PPO first hit 500?", ["1100"]),
     ("HOLD", "When did PPO first reach the max reward of 500?", ["1100"]),
     ("HOLD", "Did our gridworld value iteration converge?", ["converged"]),

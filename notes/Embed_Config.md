@@ -1,6 +1,6 @@
 # Embed Config
 
-> **TL;DR:** We chunk at 800 characters, paragraph-aware. Embeddings are nomic-embed-text (768-dim, 274 MB). Stored in ChromaDB, file-based, no server. 345 chunks across 58 notes as of Dec 20.
+> **TL;DR:** We chunk at 600 characters, paragraph-aware. Embeddings are nomic-embed-text (768-dim, 274 MB). Stored in ChromaDB, file-based, no server. 345 chunks across 58 notes as of Dec 20.
 
 ## Chunking
 
