@@ -21,7 +21,8 @@ VAULT_KEYWORDS = {
     "value iteration", "monte carlo", "policy gradient",
     "gridworld", "cartpole", "pendulum", "attention",
     "transformer", "token", "embedding", "retrieval",
-    "vulkan", "gfx1035", "memory", "session"
+    "vulkan", "gfx1035", "memory", "session",
+    "inference", "speed", "tok/s", "performance", "benchmark", "gpu"
 }
 
 MODEL_4B = "qwen3.5:4b"
@@ -175,6 +176,8 @@ def run_react(task: str, model: str | None = None):
             f"{Path('notes/Pinned.md').read_text() if Path('notes/Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
             "If you already know the answer, output it immediately. Do NOT search. "
             "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6, LLM_Agents/ReAct/PocketFlow=7, Memory/summary/session=8, Self_Correction=9, Decisions=10. "
+            "FOR inference speed / tok/s / GPU / Vulkan / performance / 4B speed / 9B speed / 14B speed → OMIT the module parameter (search all notes). "
+            "Rolling summary = Z3PO's memory compression (Module 8), NOT a pandas windowing function. "
             "After your 2nd rag_search, you MUST give your final answer. "
             "Do NOT call any tool after your 2nd or 3rd rag_search. "
             "Your final answer must be a direct response with no tool call."

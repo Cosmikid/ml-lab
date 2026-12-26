@@ -99,3 +99,63 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-25T10:41:11.516207,Compare PPO and A2C. What makes PPO more stable? Use your notes.,deepseek-r1:8b,N/A,1,97475.0165939331,real
 2026-12-25T10:45:15.368182,Compare PPO and A2C. What makes PPO more stable? Use your notes.,deepseek-r1:8b,N/A,1,169457.0188522339,real
 2026-12-25T10:47:40.291542,Compare PPO and A2C. What makes PPO more stable? Use your notes.,deepseek-r1:8b,N/A,1,76379.81581687927,real
+2026-12-26T08:00:40.289034,What was PPO wall time?,qwen3.5:4b,OK,2,28926.157236099243,real
+2026-12-26T08:00:51.098147,What was A2C wall time?,qwen3.5:4b,OK,2,10804.226398468018,real
+2026-12-26T08:01:00.400092,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,9297.19877243042,real
+2026-12-26T08:01:12.688687,At what episode did A2C first hit 500?,qwen3.5:4b,OK,2,12282.593965530396,real
+2026-12-26T08:01:34.092571,What was Thompson Sampling MAE?,qwen3.5:4b,OK,2,21400.940895080566,real
+2026-12-26T08:01:47.533462,What was epsilon-greedy MAE?,qwen3.5:4b,OK,2,13436.003923416138,real
+2026-12-26T08:02:10.402072,What is the 4B inference speed?,qwen3.5:4b,OK,3,22833.991289138794,real
+2026-12-26T08:02:47.977682,What is the 9B inference speed?,qwen3.5:4b,OK,4,37555.91297149658,real
+2026-12-26T08:03:00.898570,"What is the gridworld terminal reward at (0,0)?",qwen3.5:4b,OK,2,12917.759656906128,real
+2026-12-26T08:03:11.525306,"What is the gridworld terminal reward at (3,3)?",qwen3.5:4b,OK,2,10621.7942237854,real
+2026-12-26T08:03:31.406444,What is the confidence guard threshold?,qwen3.5:4b,OK,3,19861.54818534851,real
+2026-12-26T08:03:47.357656,What is the ChromaDB chunk size?,qwen3.5:4b,OK,2,15946.18034362793,real
+2026-12-26T08:03:58.568613,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,11206.031084060669,real
+2026-12-26T08:04:10.500144,When did PPO first reach the max reward of 500?,qwen3.5:4b,OK,2,11926.583528518677,real
+2026-12-26T08:04:23.572793,Did our gridworld value iteration converge?,qwen3.5:4b,OK,2,13066.994190216064,real
+2026-12-26T08:04:37.939428,Was value iteration successful on the gridworld?,qwen3.5:4b,OK,2,14357.256412506104,real
+2026-12-26T08:05:04.685847,How does Z3PO rolling summary differ from sliding window?,qwen3.5:4b,OK,3,26741.65105819702,real
+2026-12-26T08:06:30.281734,What is the key difference between rolling summary and sliding window?,qwen3.5:4b,OK,4,85576.48229598999,real
+2026-12-26T08:06:45.024694,What is stored in ChromaDB for cross-session memory?,qwen3.5:4b,OK,2,14737.962007522583,real
+2026-12-26T08:07:02.594996,What does Z3PO persist in ChromaDB between sessions?,qwen3.5:4b,OK,2,17564.922332763672,real
+2026-12-26T08:08:28.726148,Difference between first-visit and every-visit Monte Carlo?,deepseek-r1:8b,N/A,1,78237.86759376526,real
+2026-12-26T08:08:58.684579,Explain how first-visit MC differs from every-visit MC.,qwen3.5:4b,N/A,1,29836.8399143219,real
+2026-12-26T08:09:56.253307,Difference between ReAct and PocketFlow. What is a conditional edge?,deepseek-r1:8b,N/A,1,57037.516593933105,real
+2026-12-26T08:10:21.138536,How does ReAct differ from PocketFlow? Define a conditional edge.,qwen3.5:4b,OK,2,24880.188941955566,real
+2026-12-26T08:11:48.097910,Why did DQN overfit at high timesteps on CartPole?,deepseek-r1:8b,N/A,1,86743.77751350403,real
+2026-12-26T08:12:13.966193,What is the role of GAE in PPO?,qwen3.5:4b,N/A,1,25862.74480819702,real
+2026-12-26T08:13:21.703125,Why does SAC use twin Q-networks?,deepseek-r1:8b,N/A,1,67317.14487075806,real
+2026-12-26T08:13:48.884524,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,5,27158.863067626953,real
+2026-12-26T08:14:58.330983,Why did tabular Q-Learning fail? State space size?,deepseek-r1:8b,N/A,1,69122.30587005615,real
+2026-12-26T08:15:06.615025,What does the verify tool check against?,qwen3.5:4b,N/A,1,8257.300853729248,real
+2026-12-26T08:25:44.809964,What was PPO wall time?,qwen3.5:4b,OK,2,6784.56449508667,real
+2026-12-26T08:25:59.424136,What was A2C wall time?,qwen3.5:4b,OK,2,14609.503269195557,real
+2026-12-26T08:26:10.135996,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,10707.13210105896,real
+2026-12-26T08:26:31.600689,At what episode did A2C first hit 500?,qwen3.5:4b,OK,2,21459.770441055298,real
+2026-12-26T08:26:54.265727,What was Thompson Sampling MAE?,qwen3.5:4b,OK,3,22660.056114196777,real
+2026-12-26T08:27:11.340594,What was epsilon-greedy MAE?,qwen3.5:4b,OK,2,17070.001125335693,real
+2026-12-26T08:27:28.767966,What is the 4B inference speed?,qwen3.5:4b,OK,2,17422.404050827026,real
+2026-12-26T08:27:39.946698,What is the 9B inference speed?,qwen3.5:4b,OK,2,11173.91324043274,real
+2026-12-26T08:27:53.036054,"What is the gridworld terminal reward at (0,0)?",qwen3.5:4b,OK,2,13084.682941436768,real
+2026-12-26T08:28:06.896567,"What is the gridworld terminal reward at (3,3)?",qwen3.5:4b,OK,2,13855.835676193237,real
+2026-12-26T08:28:23.614826,What is the confidence guard threshold?,qwen3.5:4b,OK,2,16663.66410255432,real
+2026-12-26T08:28:34.148845,What is the ChromaDB chunk size?,qwen3.5:4b,OK,2,10531.117677688599,real
+2026-12-26T08:28:55.156398,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,21002.7494430542,real
+2026-12-26T08:29:13.808679,When did PPO first reach the max reward of 500?,qwen3.5:4b,OK,2,18647.430658340454,real
+2026-12-26T08:29:31.413673,Did our gridworld value iteration converge?,qwen3.5:4b,OK,2,17600.165128707886,real
+2026-12-26T08:29:45.739768,Was value iteration successful on the gridworld?,qwen3.5:4b,OK,2,14321.7933177948,real
+2026-12-26T08:30:06.127642,How does Z3PO rolling summary differ from sliding window?,qwen3.5:4b,OK,2,20383.100748062134,real
+2026-12-26T08:30:31.349362,What is the key difference between rolling summary and sliding window?,qwen3.5:4b,N/A,1,25200.767993927002,real
+2026-12-26T08:30:48.421009,What is stored in ChromaDB for cross-session memory?,qwen3.5:4b,OK,2,17066.941022872925,real
+2026-12-26T08:31:05.065432,What does Z3PO persist in ChromaDB between sessions?,qwen3.5:4b,OK,2,16639.183521270752,real
+2026-12-26T08:32:45.552857,Difference between first-visit and every-visit Monte Carlo?,deepseek-r1:8b,N/A,1,92996.82807922363,real
+2026-12-26T08:33:19.046864,Explain how first-visit MC differs from every-visit MC.,qwen3.5:4b,OK,2,33468.353509902954,real
+2026-12-26T08:34:07.067169,Difference between ReAct and PocketFlow. What is a conditional edge?,deepseek-r1:8b,N/A,1,47705.47914505005,real
+2026-12-26T08:34:33.330134,How does ReAct differ from PocketFlow? Define a conditional edge.,qwen3.5:4b,OK,2,26134.098768234253,real
+2026-12-26T08:35:46.151788,Why did DQN overfit at high timesteps on CartPole?,deepseek-r1:8b,N/A,1,72570.6262588501,real
+2026-12-26T08:36:26.102678,What is the role of GAE in PPO?,qwen3.5:4b,OK,3,39943.12071800232,real
+2026-12-26T08:37:40.155550,Why does SAC use twin Q-networks?,deepseek-r1:8b,N/A,1,73638.65518569946,real
+2026-12-26T08:37:50.306373,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,2,10130.463123321533,real
+2026-12-26T08:39:10.697209,Why did tabular Q-Learning fail? State space size?,deepseek-r1:8b,N/A,1,80125.57697296143,real
+2026-12-26T08:39:24.125254,What does the verify tool check against?,qwen3.5:4b,OK,2,13403.723239898682,real

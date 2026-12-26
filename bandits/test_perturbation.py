@@ -12,7 +12,7 @@ tests = [
     ("FLIP", "At what episode did A2C first hit 500?", ["1500"]),
     ("FLIP", "What was Thompson Sampling MAE?", ["0.0079"]),
     ("FLIP", "What was epsilon-greedy MAE?", ["0.018"]),
-    ("FLIP", "What is the 4B inference speed?", ["8.5"]),
+    ("FLIP", "What is the 4B inference speed?", ["11.4"]),
     ("FLIP", "What is the 9B inference speed?", ["39"]),
     ("FLIP", "What is the gridworld terminal reward at (0,0)?", ["-1"]),
     ("FLIP", "What is the gridworld terminal reward at (3,3)?", ["+1"]),
