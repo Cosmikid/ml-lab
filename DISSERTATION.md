@@ -161,7 +161,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **R1 tool calling broken (Dec 25)** | **deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s.** |
 | **Chunk size experiment (Dec 26)** | **400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed.** |
 | **Automation suite (Dec 28)** | **8/8 parked items built and live. The vault now grows, embeds, commits, and reports itself. One box, zero maintenance.** |
-| **V1.1 lock-in (Dec 27)** | **28/30 (±1 variance), 0 guard flags (470 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
+| **V1.1 lock-in (Dec 27)** | **29/30 (±1 variance), 0 guard flags (470 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
 
 
 ---

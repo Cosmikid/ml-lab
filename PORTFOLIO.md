@@ -16,7 +16,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Capability | How |
 |-----------|-----|
 | Knows your work | RAG over 74 notes, 679 chunks, nomic-embed-text |
-| Decides its own steps | ReAct loop, 5 tools (rag_search, list_notes, verify, search_papers, add_to_vault) |
+| Decides its own steps | ReAct loop, 6 tools (rag_search, list_notes, verify, search_papers, add_to_vault, update_note) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
@@ -124,7 +124,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | 28/30 (±1 variance) + 3-4/5 FLIP |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 29/30 (±1 variance) + 3-4/5 FLIP |
 
 
 

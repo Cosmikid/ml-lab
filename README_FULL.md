@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-27 — V1.2. 4-path router (general/lookup/vault/reasoning). 5 tools. add_to_vault. test_correction 2/2. 28/30 perturbation (±1). 0 guard flags (470 samples). 17/18 quality._
+_Last updated: 2026-12-27 — V1.2. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (470 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 

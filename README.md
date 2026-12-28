@@ -29,7 +29,7 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 
 ## Tests
 
-FLIP 3-4/5, Perturbation 28/30 (±1 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
+FLIP 3-4/5, Perturbation 29/30 (±1 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
 
 ---
 
