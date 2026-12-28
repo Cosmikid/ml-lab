@@ -86,3 +86,4 @@ EOF
 EOF   
 - [Z3PO Self-Description](Z3PO_Self_Description.md) — Agent self-description, vault-grounded (Dec 28)
 | LinUCB | Contextual bandit (Module 1 extension) | → Thompson_Sampling, Markov Decision Process |
+| EXP3 | Adversarial bandit (Module 1 extension) | → Thompson_Sampling, UCB1 |
