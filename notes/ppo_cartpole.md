@@ -1,6 +1,6 @@
 # PPO on CartPole
 
-> TL;DR: Custom PPO (clipped surrogate, GAE lambda=0.95) hit 500 at episode 1100, wall time 2m 30s. Final eval: 500x5. The clip is what makes PPO proximal.
+> TL;DR: Custom PPO (clipped surrogate, GAE lambda=0.95) hit 500 at episode 1100, wall time 2m 30s. Final eval: 500x5. The clip is what makes PPO proximal. Original paper: "Proximal Policy Optimization Algorithms" by Schulman et al., 2017 (arXiv:1707.06347). GAE paper: "High-Dimensional Continuous Control Using Generalized Advantage Estimation" by Schulman, Wolski, Dhariwal, Radford, Klimov, 2015 (arXiv:1506.02438, ICLR 2016).
 
 ## TL;DR
 

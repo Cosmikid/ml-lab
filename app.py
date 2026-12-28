@@ -61,8 +61,9 @@ def pre_route(query: str) -> str:
     if has_reasoning:
         return 'reasoning'
     # Simple lookup: short query, no reasoning words → direct synthesis
+    is_paper_question = any(w in q for w in ['paper', 'original', 'published', 'author', 'arxiv'])
     word_count = len(query.split())
-    if word_count <= 10:
+    if word_count <= 10 and not is_paper_question:
         return 'lookup'
     # Complex vault query → full ReAct
     try:
@@ -116,6 +117,24 @@ def ask(req: Question):
     if pin:
         auto_log_pin(pin)
         return {"answer": f"Pinned: {pin}"}
+
+    # Handle "y" / "yes" for save-to-vault prompt
+    if req.query.lower().strip() in ('y', 'yes'):
+        import re as _re2
+        last_assistant = buf.last_assistant() if hasattr(buf, 'last_assistant') else ''
+        # Search memory buffer for arXiv ID
+        arxiv_match = None
+        for turn in buf.turns:
+            if turn[0] == 'assistant':
+                m = _re2.search(r'arXiv:(\d{4}\.\d{4,5})', turn[1])
+                if m:
+                    arxiv_match = m.group(1)
+        if arxiv_match:
+            from add_to_vault import add_to_vault
+            result = add_to_vault(arxiv_match)
+            buf.add_turn('assistant', result)
+            return {"answer": result}
+        return {"answer": "I don't have a paper ID to save. Try asking about a paper first."}
     if buf.needs_summary():
         buf.summarize(call_ollama)
 
@@ -135,6 +154,9 @@ def ask(req: Question):
         ]
         resp = call_ollama(msgs, tools=None, think=False, model="qwen3.5:4b", temperature=0)
         answer = resp["message"]["content"]
+        # Fallback: if not in vault, use full ReAct (has search_papers)
+        if answer.lower().strip() == "not in context.":
+            answer = run_react(req.query) or answer
 
     elif path == 'reasoning':
         chunks = retrieve(req.query)

@@ -461,3 +461,6 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-27T21:51:30.509625,What does the verify tool check against?,qwen3.5:4b,N/A,1,11630.771160125732,real
 2026-12-27T22:18:34.618660,What was PPO wall time?,qwen3.5:4b,OK,2,21575.342893600464,real
 2026-12-27T22:30:31.044130,What paper introduced multi-head attention?,qwen3.5:4b,OK,2,17798.37965965271,real
+2026-12-27T22:58:31.586429,What is the original PPO paper by Schulman?,qwen3.5:4b,OK,4,48096.84133529663,real
+2026-12-27T23:01:44.259413,What is the original PPO paper by Schulman?,qwen3.5:4b,OK,4,45440.42754173279,real
+2026-12-27T23:03:39.706030,What is the original PPO paper by Schulman?,qwen3.5:4b,OK,3,46335.75129508972,real
