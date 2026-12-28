@@ -57,6 +57,8 @@ The RL curriculum is not just study material. It is the **operating manual** for
 
 Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **11.4 tok/s** (100% GPU). A 12× speedup from a version bump. The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
 
+**Independent validation (Dec 28):** Meganeura (Malyshau, 2026, arXiv:2608.01563) confirms the same pattern on the Radeon 780M (RDNA 3, 20 CUs) — one generation newer than Z3PO's 680M (RDNA 2, 16 CUs). Vulkan on AMD APU iGPU reaches near-parity with ROCm PyTorch for transformer workloads. Z3PO's 11.4 tok/s on the older, weaker 680M is the harder proof.
+
 ### 2. The iGPU Compute Ceiling is the Real Constraint (Dec 15)
 
 All three models (4B, 9B, 14B) run **100% GPU** via Vulkan on gfx1035. Confirmed via `ollama ps`. The constraint is not memory, not runner, not Vulkan support. It is the 16-CU iGPU compute ceiling. 4B (3.1 GB) = 11.4 tok/s (interactive). 9B (5.6 GB) = 0.2 tok/s (39s). 14B (9.7 GB) = 0.1 tok/s (60s). The model size, not the software, determines usability.
