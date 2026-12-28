@@ -49,6 +49,18 @@ _Last updated: Dec 27, 2026_
 | Memory | PASS | PASS |
 
 ## Done (Dec 28)
+- [x] update_note tool (6th tool, source-fix + re-embed)
+- [x] Correction → update_note wiring (system prompt instruction)
+- [x] LinUCB.py + EXP3.py (contextual + adversarial bandits)
+- [x] LinUCB.md + EXP3.md vault notes
+- [x] book: eval removed (embed + commit + push only)
+- [x] Router retrained on 540 samples (acc=0.99)
+- [x] 9B TL;DR fix (FLIP Q8: tok/s vs seconds disambiguation)
+- [x] Query tip in system prompt (DQN TRANSFER fix)
+- [x] Key Discovery 22 (guard as router reward function)
+- [x] Threat model paragraph (BridgeHammer, arXiv:2611.34684)
+- [x] V1.3 tagged
+
 
 - [x] Session resumption prompt at boot (#42)
 - [x] Thermal watchdog — GPU temp, auto-pause at 90°C (#40)
@@ -73,9 +85,6 @@ _Last updated: Dec 27, 2026_
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
-| 45 | Check overnight arXiv harvest | 2 min | ✅ Done (Dec 28) — 63→74 notes |
-| 46 | Close TRANSFER failure | 30 min | ✅ Done (Dec 28) — query tip + TL;DR fix |
-| 47 | Read Bridgehammer | 20 min | ✅ Done (Dec 28) — threat model paragraph |
 
 
 
@@ -113,8 +122,8 @@ _Last updated: Dec 27, 2026_
 
 | Metric | Value |
 |--------|-------|
-| Notes | 63 |
-| Chunks | 656 |
+| Notes | 76 |
+| Chunks | ~700 |
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
 | Router | router.pkl (540 real samples, 457 4B / 83 R1) |
@@ -123,7 +132,7 @@ _Last updated: Dec 27, 2026_
 | FLIP | 3-4/5 |
 | Memory | PASS |
 | Guard | 0 flags / 540 samples |
-| Tools | rag_search, list_notes, verify, search_papers, add_to_vault |
+| Tools | rag_search, list_notes, verify, search_papers, add_to_vault, update_note |
 | Git | 8977492, pushed |
 
 
