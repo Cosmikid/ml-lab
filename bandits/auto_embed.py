@@ -72,19 +72,20 @@ def main():
         if changed:
             if pending_since is None:
                 pending_since = time.time()
+                pending_files = changed[:]
                 log(f"Change detected: {changed} — debouncing {DEBOUNCE_S}s")
-            # Reset timer on new changes (debounce)
             else:
                 pending_since = time.time()
+                pending_files.extend([f for f in changed if f not in pending_files])
         else:
             if pending_since is not None:
                 elapsed = time.time() - pending_since
                 if elapsed >= DEBOUNCE_S:
-                    log(f"Debounce complete. Embedding {len(changed)} file(s).")
+                    log(f"Debounce complete. Embedding {len(pending_files)} file(s): {pending_files}")
                     run_embed()
-                    run_git_commit(f"vault: auto-embed {len(changed)} changed note(s)")
+                    run_git_commit(f"vault: auto-embed {len(pending_files)} changed note(s)")
                     pending_since = None
-                    changed = []
+                    pending_files = []
 
         prev = curr
 
