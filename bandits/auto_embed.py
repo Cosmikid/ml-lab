@@ -23,7 +23,7 @@ def get_mtime(path):
 
 def scan():
     """Return dict of {filename: mtime} for all .md files in notes/."""
-    return {f.name: get_mtime(f) for f in NOTES_DIR.glob("*.md")}
+    return {f.name: get_mtime(f) for f in NOTES_DIR.glob("*.md") if f.name != "Weekly.md"}
 
 def run_embed():
     log("Running embed.py...")
