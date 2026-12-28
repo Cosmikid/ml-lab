@@ -37,7 +37,8 @@ def retrain():
 
     # Train
     rf = RandomForestClassifier(n_estimators=100, max_depth=4, random_state=42)
-    rf.fit(X, y)
+    weights = pd.Series(3.0 if g == "FLAG" else 1.0 for g in df["guard"])
+    rf.fit(X, y, sample_weight=weights.values)
     train_acc = rf.score(X, y)
     print(f"Training accuracy: {train_acc:.2f}")
 
