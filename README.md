@@ -2,7 +2,7 @@
 
 _A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
 
-**Read the [PORTFOLIO](PORTFOLIO.md) for the 30-second version.**
+**Read the [PORTFOLIO](PORTFOLIO.md) for the full version.**
 
 **Read the [DISSERTATION](DISSERTATION.md) for the full story (Nov 11 to Dec 20).**
 

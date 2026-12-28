@@ -1,6 +1,6 @@
 # Z3PO — Local-First AI Agent
 
-_A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No cloud. 10 modules. The default model is 4B. 9B/14B run on the same GPU but hit the iGPU compute ceiling. The architecture compensates. I identified three failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint._
+_A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No cloud. 10 modules. The default model is 4B. 9B/14B run on the same GPU but hit the iGPU compute ceiling. The architecture compensates. I identified four failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint._
 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
@@ -10,8 +10,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 61 notes, 350 chunks, nomic-embed-text |
-| Decides its own steps | ReAct loop, 4 tools (rag_search, read_file, verify, list_notes) |
+| Knows your work | RAG over 62 notes, 480 chunks, nomic-embed-text |
+| Decides its own steps | ReAct loop, 4 tools (rag_search, list_notes, verify, search_papers) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
@@ -41,14 +41,14 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Metric | Value |
 |--------|-------|
-| 4B (qwen3.5:4b) | ~8.5 tok/s (Vulkan, 100% GPU) |
+| 4B (qwen3.5:4b) | ~11.4 tok/s (Vulkan, 100% GPU, Mesa/RADV Dec 25) |
 | 9B (qwen3.5:9b) | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
-| R1 8B (deepseek-r1:8b) | ~9 tok/s (35s per response, 100% GPU) |
+| R1 8B (deepseek-r1:8b) | ~9 tok/s (76s per response, 100% GPU, direct synthesis only) |
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
 | 4B RAG variance: ±4/30 run-to-run on identical vault. Single eval run is not a reliable signal. | Empirical discovery |
 | Rule-based confidence guard (number-grounding check) catches parametric override post-hoc | Mechanism |
-| Random forest model router: 42 samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
+| Random forest model router: 424 real samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /quick (direct) | ~8-12 s |
@@ -118,7 +118,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | 26/30 (±4 variance) + 3-4/5 FLIP |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 28/30 (±1 variance) + 3-4/5 FLIP |
 
 
 
@@ -170,7 +170,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Full Record
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
-- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 20
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 27
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
