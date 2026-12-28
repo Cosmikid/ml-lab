@@ -403,9 +403,14 @@ Turn 3: "What was the A2C wall time?" → "48 seconds" (correct)
 **Next:** Log routing decisions to CSV for RF retraining. Retrain router.pkl at 100+ samples.
 Run full 30-pair eval with router active (measure 4B-only vs routed).
 
+
+## Key Discovery 22: The Guard Is the Router's Reward Function (Dec 28)
+
+The guard flag is a free, labeled training sample for the router. Before: logged to routing_log.csv but unweighted during retrain. After: 3x sample_weight on guard-flagged rows in rf.fit(). The router learns from confirmed errors at 3x the rate of normal samples. The loop is closed: query → route → answer → guard check → FLAG → weighted retrain → sharper router. No new architecture. One line in retrain_router.py.
+
 ### Bounded Self-Reference
 
-The system is self-referential in four ways: it routes itself, logs its own
+The system is self-referential in four ways: it routes itself, weights its own failures, logs its own
 decisions, retrains its own router, and corrects its own answers. Each loop
 is bounded by construction — the router is a 100-tree random forest (not a
 neural net with a drifting objective), the guard is a regex + number check,
