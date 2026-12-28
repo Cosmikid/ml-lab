@@ -85,6 +85,15 @@ _Last updated: Dec 27, 2026_
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
+| 48 | z3po-diff alias (git diff v1.2..HEAD -- notes/) | 5 min | "What Z3PO learned" as a visible git diff | Open |
+| 49 | Confidence score in /ask JSON response | 15 min | Epistemic honesty as a number, not a hedge. 0ms cost. | Open |
+| 50 | Self-directed arXiv watcher (failure topics → dynamic watcher) | 30 min | Agent reads papers about its own failure modes overnight | Open |
+| 51 | "The vault IS the weight update" table in dissertation | 20 min | ML concept → Z3PO equivalent. "I fine-tuned the vault, not the model." | Open |
+| 52 | Test correction → update_note in live /ask (end-to-end) | 30 min | Proves the full loop via the API | Open |
+
+
+| # | What | Effort | Impact | Status |
+|---|------|--------|--------|--------|
 
 
 
