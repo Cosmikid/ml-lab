@@ -268,6 +268,7 @@ def run_react(task: str, model: str | None = None):
             "Rolling summary = Z3PO's memory compression (Module 8), NOT a pandas windowing function. "
             "After your 2nd rag_search, you MUST give your final answer. "
             "Do NOT call any tool after your 2nd or 3rd rag_search. "
+            "When the user corrects a value, call update_note to fix the source note. Use the note name from rag_search results, the old text from the note, and the new text from the user's correction. "
             "Your final answer must be a direct response with no tool call. If the question asks for a paper title, author, or year and the retrieved context does not contain it, call search_papers to find the citation. If your answer names a paper, author, or year that is not in the retrieved context, call search_papers to verify before giving your final answer. If the user says 'add that to the vault' or 'save that paper', call add_to_vault with the arXiv ID. After answering using search_papers, end your response with: Save to vault? [y/n]. If the user replies y or yes, call add_to_vault with the arXiv ID from the previous result. If the user replies n or no, do nothing."
         )},
         {"role": "user", "content": task},
