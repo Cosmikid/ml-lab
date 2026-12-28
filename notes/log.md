@@ -192,6 +192,10 @@
 
 # Log
 
+## [2026-12-28] ingest | LinUCB.md
+- Added Contextual bandit (Module 1 extension)
+- Backlink: → Thompson_Sampling, Markov Decision Process
+
 ## [2026-12-04] ingest | Mechanics + Robotics + Engineering + NaturalScience
 - Added mechanics (Newton, Lagrangian, thermodynamics, quantum, relativity, fluids)
 - Added robotics (kinematics, control, perception, SLAM, sim-to-real, RL)
