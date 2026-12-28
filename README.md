@@ -4,7 +4,7 @@ _A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
 
 **Read the [PORTFOLIO](PORTFOLIO.md) for the full version.**
 
-**Read the [DISSERTATION](DISSERTATION.md) for the full story (Nov 11 to Dec 20).**
+**Read the [DISSERTATION](DISSERTATION.md) for the full story (Nov 11 to Dec 27).**
 
 **Full project record (experiments, debugging logs, all numbers): [README_FULL.md](README_FULL.md).**
 
@@ -26,7 +26,7 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 
 ## Tests
 
-FLIP 3-4/5, Perturbation 26/30 (±4 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
+FLIP 3-4/5, Perturbation 28/30 (±1 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
 
 ---
 

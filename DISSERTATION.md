@@ -94,6 +94,7 @@ fixed cost of ~50–100 tokens. No retrieval needed. No summarization risk.
 
 ### 9. The Verify Tool Is the Safety Net (Dec 14)
 
+`verify.py` checks the model's math claims symbolically (sympy) and its vault facts against a known-correct dict. If the model says "Bellman delta = 1.76e-07" but the vault says "converged," the verify tool flags the mismatch before the answer reaches the user. It is the first line of defense; the confidence guard (Key Discovery 12) is the second.
 
 ### 10. 14B Ignores Retrieved Context (Dec 20)
 
@@ -154,6 +155,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Mesa/RADV driver upgrade (Dec 25)** | **8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up.** |
 | **R1 tool calling broken (Dec 25)** | **deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s.** |
 | **Chunk size experiment (Dec 26)** | **400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed.** |
+| **V1.1 lock-in (Dec 27)** | **28/30 (±1 variance), 0 guard flags (470 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
 
 
 ---
@@ -166,7 +168,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
 | ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
 | R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
-| search_papers (arXiv API) | **Done (Dec 27).** 4th tool. Peer-reviewed citations. |
+
 
 ---
 
@@ -291,6 +293,20 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 
 | Test | V1.0 Score |
 |------|------------|
+| FLIP | 3-4/5 |
+| Perturbation | 26/30 (±4 variance) |
+| Quality | 17/18 |
+| Memory | PASS (3-4/4 facts, cross-session) |
+
+## V1.1 Test Lock-in (Dec 27)
+
+| Test | V1.0 (Dec 21) | V1.1 (Dec 27) |
+|------|---------------|---------------|
+| FLIP | 3-4/5 | 3-4/5 |
+| Perturbation | 26/30 (±4 variance) | **28/30 (±1 variance)** |
+| Quality | 17/18 | 17/18 |
+| Memory | PASS | PASS |
+| Guard flags | Regular | **0 / 470 samples** |
 | Perturbation | 26/30 (±4 variance) |
 | Guard | Regular flags |
 

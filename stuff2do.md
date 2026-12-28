@@ -36,8 +36,6 @@ _Last updated: Dec 27, 2026_
 - [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
 - [x] PPO + GAE citations in ppo_cartpole.md TL;DR
 - [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
-
-
 ---
 
 ## V1.1 Test Lock-in (Dec 27)
@@ -54,38 +52,14 @@ _Last updated: Dec 27, 2026_
 - FLIP "11.4" — model sometimes reads latency column instead of tok/s
 - TRANSFER "DQN overfit" — R1 says "not in context" when answer is in chunks
 
-- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
-- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
-- [x] is_paper_question routing (paper questions skip lookup → ReAct)
-- [x] Lookup fallback: "not in context" → run_react (has search_papers)
-- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
-- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
-- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
-- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
-- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
-- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
 
 
 ---
 
 ## Next
 
-| # | What | Effort | Impact | Status |
-|---|------|--------|--------|--------|
-| 28 | Latency breakdown per query | 30 min | Revealed 16.4s step-1 waste → lookup path | ✅ Done |
-| 29 | add_to_vault tool (5th tool) | 45 min | Vault self-expansion, loop proven | ✅ Done |
-| 30 | Multi-turn correction eval | 60 min | 2/2 PASS. Module 9 proven. | ✅ Done |
+_Nothing pending. All items through #30 complete. See Parked for long-term._
 
-- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
-- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
-- [x] is_paper_question routing (paper questions skip lookup → ReAct)
-- [x] Lookup fallback: "not in context" → run_react (has search_papers)
-- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
-- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
-- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
-- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
-- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
-- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
 
 
 ---
@@ -188,16 +162,6 @@ Opening in existing browser session.
 | 43 | **Auto-extend vault from repeated search_papers** — if the model calls search_papers 3+ times on the same topic across sessions, auto-add a TL;DR note | 30 min | The vault learns what you keep asking about. Self-curating. | After 37 |
 | 44 | **Performance regression alert** — nightly speed_test.py. If tok/s drops >10% from baseline, log warning + check driver version. | 20 min | Catches Mesa/RADV regressions before you notice. Same pattern as the Dec 25 driver upgrade. | After 40 |
 
-- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
-- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
-- [x] is_paper_question routing (paper questions skip lookup → ReAct)
-- [x] Lookup fallback: "not in context" → run_react (has search_papers)
-- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
-- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
-- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
-- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
-- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
-- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
 
 
 ---
@@ -219,16 +183,6 @@ Opening in existing browser session.
 | Tools | rag_search, list_notes, verify, search_papers, add_to_vault |
 | Git | 8977492, pushed |
 
-- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
-- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
-- [x] is_paper_question routing (paper questions skip lookup → ReAct)
-- [x] Lookup fallback: "not in context" → run_react (has search_papers)
-- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
-- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
-- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
-- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
-- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
-- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
 
 
 ---
