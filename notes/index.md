@@ -84,3 +84,4 @@ EOF
 - [MultihopRagBenchmarkingRetrievalAugmente](MultihopRagBenchmarkingRetrievalAugmente.md) — RAG, benchmarking (arXiv)
 - [Weekly](Weekly.md) — Weekly digest (auto-generated)
 EOF   
+- [Z3PO Self-Description](Z3PO_Self_Description.md) — Agent self-description, vault-grounded (Dec 28)
