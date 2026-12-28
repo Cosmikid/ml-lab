@@ -155,10 +155,32 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Mesa/RADV driver upgrade (Dec 25)** | **8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up.** |
 | **R1 tool calling broken (Dec 25)** | **deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s.** |
 | **Chunk size experiment (Dec 26)** | **400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed.** |
+| **Automation suite (Dec 28)** | **8/8 parked items built and live. The vault now grows, embeds, commits, and reports itself. One box, zero maintenance.** |
 | **V1.1 lock-in (Dec 27)** | **28/30 (±1 variance), 0 guard flags (470 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
 
 
 ---
+
+## The Automation Session (Dec 28)
+
+The architecture was done. The next question was: does it maintain itself?
+
+Eight automation modules, built and tested in one morning:
+
+| Module | What it does |
+|--------|-------------|
+| Session resumption | Boot prints "Here's where we left off" (last decisions, corrections, session summary) |
+| Thermal watchdog | Polls GPU temp every 30s. Warns at 85°C, pauses inference at 90°C, resumes at 70°C |
+| Auto-embed | Watches `notes/` for changes, debounces 30s, re-embeds + commits. No manual `book` needed |
+| Auto-retrain router | Checks routing_log.csv at boot. Retrains `router.pkl` at 750 samples. Self-scaling |
+| Weekly digest | Sunday boot: new notes, corrections, decisions, routing stats. Writes to `notes/Weekly.md` |
+| Performance alert | Sunday boot: runs speed_test, flags >10% tok/s drop vs baseline. Catches driver regressions |
+| Auto-extend vault | If `search_papers` hits the same topic 3+ times, creates a TL;DR stub note |
+| Nightly arXiv watcher | Cron at 2 AM: checks 3 topics, adds new papers as TL;DR notes. First harvest: 9 notes |
+
+The loop: arXiv watcher and `search_papers` create notes → auto-embed detects them → re-embeds into ChromaDB → commits. Weekly digest reports what happened. Thermal watchdog protects the hardware. Performance alert catches the next Mesa/RADV regression before you notice.
+
+The vault is now self-maintaining. You show up, it's already grown.
 
 ## What's Left
 
