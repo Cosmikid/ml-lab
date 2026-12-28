@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Weekly digest — Sunday night: new notes, corrections, decisions, routing stats, eval score."""
+import pathlib, datetime, subprocess, csv
+
+PROJECT = pathlib.Path("~/projects/ml-lab").expanduser()
+NOTES   = PROJECT / "notes"
+LOG     = pathlib.Path("/tmp/weekly_digest.log")
+
+def log(msg):
+    ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    line = f"[{ts}] {msg}"
+    print(line, flush=True)
+    with open(LOG, "a") as f:
+        f.write(line + "\n")
+
+def last_week_files():
+    """Notes modified in the last 7 days."""
+    cutoff = datetime.datetime.now().timestamp() - 7 * 86400
+    recent = []
+    for f in NOTES.glob("*.md"):
+        if f.stat().st_mtime > cutoff:
+            recent.append(f.name)
+    return sorted(recent)
+
+def count_lines(path, prefix):
+    if not path.exists():
+        return 0
+    return sum(1 for l in path.read_text().splitlines() if l.strip().startswith(prefix))
+
+def routing_stats():
+    log_file = PROJECT / "bandits" / "routing_log.csv"
+    if not log_file.exists():
+        return "no routing data"
+    with open(log_file) as f:
+        rows = list(csv.reader(f))
+    total = len(rows) - 1
+    if total == 0:
+        return "0 samples"
+    # Count by model (assume last column is model)
+    from collections import Counter
+    models = Counter(row[-1] for row in rows[1:] if row)
+    parts = [f"{k}: {v}" for k, v in models.most_common()]
+    return f"{total} samples ({', '.join(parts)})"
+
+def eval_score():
+    """Read latest eval CSV if it exists."""
+    eval_dir = PROJECT / "bandits" / "eval_results"
+    if not eval_dir.exists():
+        return "no eval runs"
+    csvs = sorted(eval_dir.glob("*.csv"))
+    if not csvs:
+        return "no eval runs"
+    return f"latest: {csvs[-1].name}"
+
+def main():
+    print()
+    print("╔══════════════════════════════════════════════════╗")
+    print("║           Z3PO WEEKLY DIGEST                     ║")
+    print("╚══════════════════════════════════════════════════╝")
+
+    week = last_week_files()
+    print(f"\n  New/updated notes ({len(week)}):")
+    for w in week[:10]:
+        print(f"    • {w}")
+    if len(week) > 10:
+        print(f"    … and {len(week)-10} more")
+
+    corrections = count_lines(NOTES / "Corrections.md", "-")
+    decisions   = count_lines(NOTES / "Decisions.md", "-")
+    pins        = count_lines(NOTES / "Pinned.md", "-")
+    print(f"\n  Vault state:")
+    print(f"    Corrections: {corrections} logged")
+    print(f"    Decisions:   {decisions} logged")
+    print(f"    Pinned:      {pins} active")
+
+    print(f"\n  Router:  {routing_stats()}")
+    print(f"  Eval:    {eval_score()}")
+
+    # Write to notes/Weekly.md
+    digest_path = NOTES / "Weekly.md"
+    ts = datetime.datetime.now().strftime("%Y-%m-%d")
+    entry = f"\n## {ts}\n\n- Notes updated: {len(week)}\n- Corrections: {corrections}\n- Decisions: {decisions}\n- Pinned: {pins}\n- Router: {routing_stats()}\n- Eval: {eval_score()}\n"
+    with open(digest_path, "a") as f:
+        f.write(entry)
+    print(f"\n  Written to notes/Weekly.md")
+    print()
+    print("╚══════════════════════════════════════════════════╝")
+    print()
+    log(f"Digest complete. {len(week)} notes, {corrections} corrections, {decisions} decisions.")
+
+if __name__ == "__main__":
+    main()
