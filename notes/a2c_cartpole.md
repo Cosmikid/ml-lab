@@ -1,4 +1,4 @@
-> **TL;DR:** First 500 at ep 1500, ~3 min. Shared trunk (2×128 ReLU), lr=0.0003, clip_norm=0.5. 6 debugging attempts. Still wobbly (500→60→500) — single update per episode is inherently noisy. SB3 A2C: 500 × 5, wall time 48 sec Wall time: 48 seconds.
+> **TL;DR:** First 500 at ep 1500, 48 seconds. Shared trunk (2×128 ReLU), lr=0.0003, clip_norm=0.5. 6 debugging attempts. Still wobbly (500→60→500) — single update per episode is inherently noisy. SB3 A2C: 500 × 5, wall time 48 sec Wall time: 48 seconds.
 
 > TL;DR: Custom A2C (shared trunk, 2x128 ReLU) hit 500 at episode 1500 but wobbles. SB3 A2C: 500x5 in 48s at 50k timesteps. GAE + multiple updates per rollout = stability.
 
