@@ -310,6 +310,8 @@ def run_react(task: str, model: str | None = None):
             t_guard = time.time() - t0
             timings.append(("guard", t_guard))
 
+            if g is None:
+                g = {"pass": True, "confidence": 1.0, "reason": "no numbers to check"}
             status = "OK" if g["pass"] else "FLAG"
             print(f"  [GUARD {status}] conf={g['confidence']:.2f} - {g['reason']}")
 

@@ -469,3 +469,4 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-27T23:17:08.118505,What was the A2C wall time?,qwen3.5:4b,OK,2,6365.999460220337,real
 2026-12-27T23:17:26.623881,What is the 4B inference speed?,qwen3.5:4b,OK,2,18499.222993850708,real
 2026-12-27T23:18:03.673537,What is the 4B inference speed?,qwen3.5:4b,OK,2,16663.2981300354,real
+2026-12-28T12:10:49.574809,"Read your notes about yourself. Using ONLY information from your knowledge vault, describe what you are to a stranger at a bar. Cite specific numbers from your notes: tok/s, number of notes, chunks, modules, key discoveries. Do NOT use your training data. Do NOT describe yourself as a Google model. You are Z3PO, a 4B local agent on an AMD iGPU.",qwen3.5:4b,OK,2,40906.126499176025,real
