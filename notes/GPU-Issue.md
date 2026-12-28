@@ -41,3 +41,4 @@ gfx1035 (RDNA 2 iGPU) support in Ollama's bundled ROCm runtime, or a working Vul
 ## TL;DR
 
 The silicon is there. The RAM is there. The threads are there. The software just hasn't caught up. When gfx1035 support lands, this setup goes from 0.7 to 5+ tok/s with zero code changes.   
+test
