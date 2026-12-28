@@ -73,9 +73,9 @@ _Last updated: Dec 27, 2026_
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
-| 45 | Check overnight arXiv harvest (first real 2 AM run) | 2 min | Confirms cron + auto_embed loop works unattended | Open |
-| 46 | Close TRANSFER failure — ReAct search query hint (include algorithm + metric name) | 30 min | 0 remaining failures. Clean 30/30. | Open |
-| 47 | Read Bridgehammer (arXiv:2611.34684) — iGPU backdoor attack. One paragraph in dissertation Constraints. | 20 min | "Local-first = no network attack surface." Threat model closed. | Open |
+| 45 | Check overnight arXiv harvest | 2 min | ✅ Done (Dec 28) — 63→74 notes |
+| 46 | Close TRANSFER failure | 30 min | ✅ Done (Dec 28) — query tip + TL;DR fix |
+| 47 | Read Bridgehammer | 20 min | ✅ Done (Dec 28) — threat model paragraph |
 
 
 
@@ -86,7 +86,7 @@ _Last updated: Dec 27, 2026_
 | # | What | Why | When |
 |---|------|-----|------|
 | 24 | 14B quantized (Q4_K_M) on 18 GB | Would fit in RAM. Test when Mesa/RADV improves. | When Ollama ships better gfx1035 14B support |
-| 45 | Tag V1.2 | Automation suite is a meaningful milestone. Lock it in. | When you're satisfied with the 8 modules |
+| 45 | Tag V1.2 | 1 min | ✅ Done (Dec 28) |
 | 25 | Fine-tune router with real usage data | 424 samples now (330 4B, 64 R1). Well past 100 threshold. | Next session |
 | 26 | Multi-model: add 1B for trivial lookups | Single-fact lookups in 2s. | When curious |
 | 27 | DuckDB analysis pipeline | Query routing_log.csv: latency by model, pass rate by module. | When 500+ samples |
@@ -117,12 +117,12 @@ _Last updated: Dec 27, 2026_
 | Chunks | 656 |
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
-| Router | router.pkl (465 real samples, 363 4B / 72 R1) |
+| Router | router.pkl (540 real samples, 457 4B / 83 R1) |
 | Perturbation | 28/30 (±1 variance) |
 | Quality | 17/18 |
 | FLIP | 3-4/5 |
 | Memory | PASS |
-| Guard | 0 flags / 465 samples |
+| Guard | 0 flags / 540 samples |
 | Tools | rag_search, list_notes, verify, search_papers, add_to_vault |
 | Git | 8977492, pushed |
 
@@ -137,5 +137,5 @@ _Last updated: Dec 27, 2026_
 - **Three-path router live.** General questions skip ReAct entirely (~5s vs ~15s).
 - **Guard is a fixer now.** correction_hint tells the model which numbers are wrong.
 - **Temperature=0 on final answer.** Biggest single variance fix.
-- **Next session:** router retrain (465 samples), 1B model for trivial lookups, DuckDB analysis pipeline.
+- **Next session:** router retrain (540 samples), 1B model for trivial lookups, DuckDB analysis pipeline.
 - **Router retrain ready.** 424 real samples, well past the 100 threshold.
