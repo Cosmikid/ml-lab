@@ -48,6 +48,19 @@ _Last updated: Dec 27, 2026_
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
 
+## Done (Dec 28)
+
+- [x] Session resumption prompt at boot (#42)
+- [x] Thermal watchdog — GPU temp, auto-pause at 90°C (#40)
+- [x] Auto-embed on vault edit, debounced 30s (#41)
+- [x] Auto-retrain router at 750 samples (#38)
+- [x] Weekly digest — Sunday boot summary (#39)
+- [x] Performance regression alert — weekly speed check (#44)
+- [x] Auto-extend vault from repeated search_papers (#43)
+- [x] Nightly arXiv watcher — 3 topics, first harvest: 9 notes (#37)
+- [x] Weekly.md excluded from auto-embed (no RAG pollution)
+- [x] Dissertation: Automation Session section added
+
 **Remaining 2 failures (4B ceiling):**
 - FLIP "11.4" — model sometimes reads latency column instead of tok/s
 - TRANSFER "DQN overfit" — R1 says "not in context" when answer is in chunks
@@ -58,7 +71,7 @@ _Last updated: Dec 27, 2026_
 
 ## Next
 
-_Nothing pending. All items through #30 complete. See Parked for long-term._
+_Nothing pending. All items through #44 complete._
 
 
 
@@ -69,6 +82,7 @@ _Nothing pending. All items through #30 complete. See Parked for long-term._
 | # | What | Why | When |
 |---|------|-----|------|
 | 24 | 14B quantized (Q4_K_M) on 18 GB | Would fit in RAM. Test when Mesa/RADV improves. | When Ollama ships better gfx1035 14B support |
+| 45 | Tag V1.2 | Automation suite is a meaningful milestone. Lock it in. | When you're satisfied with the 8 modules |
 | 25 | Fine-tune router with real usage data | 424 samples now (330 4B, 64 R1). Well past 100 threshold. | Next session |
 | 26 | Multi-model: add 1B for trivial lookups | Single-fact lookups in 2s. | When curious |
 | 27 | DuckDB analysis pipeline | Query routing_log.csv: latency by model, pass rate by module. | When 500+ samples |
