@@ -1,5 +1,7 @@
 # Physics: State of the Field (2026)
 
+> TL;DR: Physics study notes. 2026 curriculum.
+
 The frontier as of December 2026. Connected to your vault via
 quantum computing (post-quantum crypto), condensed matter (topology),
 and the math that underpins it all.

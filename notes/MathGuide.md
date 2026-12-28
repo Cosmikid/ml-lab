@@ -1,5 +1,7 @@
 # Math Guide: 1+1 to the Frontier
 
+> TL;DR: Math study guide. Core concepts and references.
+
 The full progression from counting to the open problems that
 define modern mathematics. Each section builds on the one before.
 

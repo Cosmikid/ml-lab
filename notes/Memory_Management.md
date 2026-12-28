@@ -1,5 +1,7 @@
 > **TL;DR:** Two-buffer rolling summary. Summarization triggers at 20 turns. ChromaDB sessions: write on end, retrieve top-3 at start.
 
+> TL;DR: Two-buffer rolling summary summarizes old turns into 300 tokens. ChromaDB session store enables cross-session retrieval. Decisions auto-logged to vault survive summarization.
+
 # Memory & Context Management
 
 ## Problem

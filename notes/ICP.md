@@ -1,5 +1,7 @@
 # ICP (Internet Computer Protocol)
 
+> TL;DR: Internet Computer Protocol (ICP). Decentralized blockchain for smart contracts and canisters.
+
 Built by DFINITY Foundation (Dominik Schiavi, 2016).
 "Serverless cloud on a blockchain." Canisters (smart contracts) hold state,
 serve HTTP, and run for hours per call.

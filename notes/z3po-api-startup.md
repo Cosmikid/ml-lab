@@ -1,4 +1,6 @@
 ```
+
+> TL;DR: Z3PO API startup sequence. Ollama, OpenWebUI, FastAPI. Systemd for Ollama. Port 8000 for agent, 8080 for WebUI.
 \#\# Starting the Z3PO RAG Server — Troubleshooting  
   
 \#\#\# The Problem  

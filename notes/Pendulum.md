@@ -1,5 +1,7 @@
 # Pendulum-v1: Continuous Control
 
+> TL;DR: Pendulum-v1 requires continuous actions. A2C scores -650 to -1000. SAC scores -120 to -242. SAC wins: deterministic policy + entropy bonus + twin Q-networks.
+
 ## Why This Environment Is Different
 
 CartPole: action = 2 choices (left/right). Pendulum: action = **any number from -1.0 to +1.0** (torque). No Q-table, no DQN, no argmax. Only policy gradients work.

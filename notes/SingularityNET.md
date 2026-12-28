@@ -1,5 +1,7 @@
 # SingularityNET
 
+> TL;DR: SingularityNET. Decentralized AI marketplace. Predictive market for AGI timelines.
+
 Decentralized AI marketplace. Founded by Dr. Ben Goertzel.
 Migrated from Ethereum to Cardano (2020-2021). Now part of the ASI Alliance.
 

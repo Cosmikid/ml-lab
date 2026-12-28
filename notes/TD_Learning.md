@@ -1,5 +1,7 @@
 
 
+> TL;DR: TD learning bootstraps from its own estimates. Q-learning is off-policy, SARSA is on-policy. TD(0) has lower variance than MC but adds bias.
+
 ```
 \# Module 4: Temporal-Difference Learning  
   

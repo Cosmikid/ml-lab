@@ -1,5 +1,7 @@
 # Module 2: Markov Decision Processes
 
+> TL;DR: 4x4 stochastic gridworld. Value iteration converged (delta = 0.00000176). Optimal policy moves toward (3,3). A bandit is a degenerate MDP with one state.
+
 ## The Problem with Bandits
 
 In a bandit, every pull is **independent**. Pulling arm 3 today doesn't change what arm 3 gives you tomorrow. There are no *states* — the world doesn't change based on your actions.

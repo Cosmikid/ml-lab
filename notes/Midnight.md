@@ -1,5 +1,7 @@
 # Midnight
 
+> TL;DR: Midnight City. Origin story. Privacy as architecture. The through-line from blockchain to local ML.
+
 Privacy-focused **partner chain** of Cardano. Built by IOG.
 Mainnet launched **March 30, 2026**. Permissionless smart contract deployment: **October 2, 2026**.
 

@@ -1,4 +1,6 @@
 --- Turn 1 (35.2s) ---
+
+> TL;DR: 20-turn memory test harness. Verifies that planted facts survive summarization. Failed before Module 10, passes after.
 Q: Hey Z3PO, quick question — what is the Bellman delta for our gridworld?
 A: Based on the documents retrieved, particularly `gridworld_value_iteration.md`, the Bellman delta (or convergence value) for the 4x4 gridworld is **0.9**.
 

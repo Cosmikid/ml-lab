@@ -1,5 +1,7 @@
 
 
+> TL;DR: PyTorch tensors, autograd, training loops. The implementation layer for all RL experiments. Learning rate 0.0003 for actor, 0.001 for critic in custom A2C.
+
 ```
   
 \# Module 6: PyTorch — The Implementation Layer  
@@ -69,7 +71,7 @@ class ValueNet(nn.Module):
 ### Training Loop Pattern
 
 ```
-optimizer = torch.optim.Adam(policy\_net.parameters(), lr=3e-4)  
+optimizer = torch.optim.Adam(policy\_net.parameters(), lr=0.0003)  
   
 for episode in range(10000):  
     state = env.reset()  
@@ -148,7 +150,7 @@ class Policy(nn.Module):
   
 env = gym.make("CartPole-v1")  
 policy = Policy(4, 2)  
-optimizer = torch.optim.Adam(policy.parameters(), lr=1e-3)  
+optimizer = torch.optim.Adam(policy.parameters(), lr=0.001)  
 gamma = 0.99  
 device = torch.device("cpu")  
   
@@ -174,7 +176,7 @@ for episode in range(5000):
         returns.insert(0, G)  
   
     returns = torch.tensor(returns, dtype=torch.float32, device=device)  
-    returns = (returns - returns.mean()) / (returns.std() + 1e-8)  
+    returns = (returns - returns.mean()) / (returns.std() + 0.00000001)  
   
     loss = 0  
     for lp, ret in zip(log\_probs, returns):  

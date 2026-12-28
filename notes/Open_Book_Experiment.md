@@ -1,5 +1,7 @@
 # Open Book Experiment
 
+> TL;DR: Open book test: 5/5 correct. Ball and bat with thinking mode = 0.05. 4B math is sound with thinking budget. Format deliberation is a model-size limitation.
+
 ## Purpose
 
 Test Z3PO general knowledge WITHOUT vault grounding. Measure the 4B ceiling. When wrong, correct via Module 9 (self-correction). Re-ask to verify retrieval picks up the fix.

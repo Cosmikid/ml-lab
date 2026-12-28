@@ -1,5 +1,7 @@
 # Agents Schema (Fivetran) — Local-First Parallel
 
+> TL;DR: Fivetran Agents Schema pattern: self-documenting entry point (index.md) for agent discovery. Local-first equivalent: one notes vault, one vector store, one agent.
+
 ## What It Is
 
 Open-source standard for storing data context in a warehouse so AI agents can discover and interpret data. Think of it as a self-documenting knowledge graph that agents query via SQL.
@@ -10,7 +12,7 @@ Open-source standard for storing data context in a warehouse so AI agents can di
 |----------|------|
 | `AGENTS.ROOT` (entry point) | `index.md` + `list_notes()` |
 | Search indexes (semantic) | ChromaDB + nomic-embed-text |
-| Concepts / Entities / Edges | `[[wikilinks]]` between notes |
+| Concepts / Entities / Edges | `wikilinks` between notes |
 | "Query ROOT, then drill down" | ReAct: `list_notes()` → `rag_search()` |
 
 Same architecture, independently arrived at.

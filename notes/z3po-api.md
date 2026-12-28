@@ -1,5 +1,7 @@
 > **TL;DR:** POST /ask takes {"query": "..."}, runs the ReAct agent loop (rag_search, list_notes, verify), returns {"answer": "..."}. GET /quick is direct Ollama, no RAG.
 
+> TL;DR: FastAPI agent server on port 8000. Endpoints: /ask (ReAct), /quick (direct), /retrieve (raw chunks), /session (save), / (chat UI).
+
 ```
 \#\# Invoking the Z3PO RAG FastAPI App  
   

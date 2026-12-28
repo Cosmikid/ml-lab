@@ -1,5 +1,7 @@
 # Embed Config
 
+> TL;DR: ms-marco-MiniLM-L6-v2 cross-encoder. 62ms CPU. 16-point separation gap between relevant and irrelevant chunks. Wired into retrieve.py.
+
 > **TL;DR:** We chunk at 600 characters, paragraph-aware. Embeddings are nomic-embed-text (768-dim, 274 MB). Stored in ChromaDB, file-based, no server. 345 chunks across 58 notes as of Dec 20.
 
 ## Chunking

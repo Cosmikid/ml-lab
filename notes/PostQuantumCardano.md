@@ -1,5 +1,7 @@
 # Post-Quantum Cardano
 
+> TL;DR: Post-quantum cryptography on Cardano. Lattice-based signatures. Resistant to Shors algorithm.
+
 Hoskinson's migration roadmap (Dec 3, 2026). How Cardano moves to
 post-quantum signatures while preserving existing transaction history.
 

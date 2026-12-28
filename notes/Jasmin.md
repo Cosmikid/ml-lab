@@ -1,5 +1,7 @@
 # Jasmin
 
+> TL;DR: Jasmin. Personal project / identity anchor.
+
 Verified compiler from a high-level IR to **constant-time** assembly (x86-64, ARM).
 Used by Silverfire (Hoskinson) and the original Ethereum Foundation secp256k1 implementation.
 

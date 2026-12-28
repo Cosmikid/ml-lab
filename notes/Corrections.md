@@ -1,5 +1,7 @@
 # Corrections
 
+> TL;DR: Auto-logged corrections. Format: timestamp, question, answer. Triggers re-embed so next retrieval pulls the fix.
+
 Log of user corrections to Z3PO's answers. Each entry is a fact that
 overrides or refines something in the existing vault.
 

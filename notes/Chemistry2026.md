@@ -1,5 +1,7 @@
 # Chemistry: State of the Field (2026)
 
+> TL;DR: Chemistry study notes. 2026 curriculum.
+
 The frontier as of December 2026. Dominated by battery chemistry
 and the convergence of AI + materials science.
 

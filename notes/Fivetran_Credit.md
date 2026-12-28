@@ -1,5 +1,7 @@
 # Fivetran Credit & Outreach
 
+> TL;DR: Fivetran credit / context layer documentation. Reference for the agents schema pattern used in Z3PO.
+
 ## What we did
 
 Independently implemented the same pattern as Fivetran AGENTS.ROOT:

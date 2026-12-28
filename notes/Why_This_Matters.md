@@ -45,7 +45,7 @@ One box. One agent. No cloud. No subscription. Just code and silicon.
 
 ## Links
 
-- [[STORY]] - the full narrative from Midnight City to today
+- STORY.md - the full narrative from Midnight City to today
 - [[Self_AI_Business]] - five defensible self claims, distribution plan
 - [[LLM_Agents]] - ReAct, PocketFlow, Verify Tool
 - [[Self_Correction]] - the correction loop

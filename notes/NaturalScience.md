@@ -1,5 +1,7 @@
 # Natural Science
 
+> TL;DR: Natural science study notes. 2026 curriculum.
+
 The study of the physical world: biology, ecology, evolution, neuroscience,
 and the patterns that connect them.
 

@@ -1,4 +1,6 @@
 --- Recall 1 (24.7s) ---
+
+> TL;DR: 20-turn memory recall test. Planted 5 constraints in turns 5-15. Rolling summary compressed them away. Proved the need for Module 10 (decision logging to vault).
 Q: OK now the real test. What are the three constraints I set for the Pi deployment?
 A: Based on my search results, I can see references to a "Constraints first" principle, but the specific three constraints for the Pi deployment are not clearly listed in the available documents. The search results mention general principles like:
 

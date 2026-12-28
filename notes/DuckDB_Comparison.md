@@ -1,5 +1,7 @@
 # DuckDB Cross-Algorithm Comparison
 
+> TL;DR: DuckDB for cross-algorithm RL comparison. CSV to SQL to DataFrame. Local analytics without a server.
+
 _Generated: 2026-12-15. All 100% GPU (Vulkan, gfx1035)._
 
 | Algo | First 500 | Avg | Best |

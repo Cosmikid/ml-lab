@@ -1,5 +1,7 @@
 # LLM Agents & Tool Use
 
+> TL;DR: Tool calling, ReAct loop (think-act-observe), PocketFlow graph. A pipeline plus one conditional edge equals an agent. ReAct chosen over PocketFlow for 4B.
+
 ## Core Abstraction
 
 An agent is a **loop** (ReAct) or a **graph** (PocketFlow):
@@ -109,7 +111,7 @@ EOF
 
 **Lesson:** The graph is the spine. The model is the brain. A 4B brain can follow a 6-node graph but cannot audit its own work. The Verify Tool (Module 7.4, Dec 14) externalizes that audit step — Python checks, not the model.
 
-**Links:** [[react_agent]], [[verify]], [[z3po-api]]
+**Links:** react_agent.py, verify.py, [[z3po-api]]
 
 ## Validation (Dec 7)
 

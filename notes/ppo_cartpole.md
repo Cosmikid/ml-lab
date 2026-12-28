@@ -1,8 +1,10 @@
 # PPO on CartPole
 
+> TL;DR: Custom PPO (clipped surrogate, GAE lambda=0.95) hit 500 at episode 1100, wall time 2m 30s. Final eval: 500x5. The clip is what makes PPO proximal.
+
 ## TL;DR
 
-PPO hit 500 at episode 1100 (vs A2C at 1500). Final eval: 500 x 5 clean (A2C wobbled 500->60->500). Wall time: 2m 30s. Key mechanism: clipped surrogate (clip=0.2, 4 epochs) bounds policy shift to 1+/-0.2. GAE(lambda=0.95) reduces advantage variance. Shared trunk 2x128 Tanh, lr=3e-4, rollout=512.
+PPO hit 500 at episode 1100 (vs A2C at 1500). Final eval: 500 x 5 clean (A2C wobbled 500->60->500). Wall time: 2m 30s. Key mechanism: clipped surrogate (clip=0.2, 4 epochs) bounds policy shift to 1+/-0.2. GAE(lambda=0.95) reduces advantage variance. Shared trunk 2x128 Tanh, lr=0.0003, rollout=512.
 
 
 
@@ -18,7 +20,7 @@ Custom PPO implementation (clipped surrogate + GAE) on CartPole-v1, CPU-only. Di
 
 | Param | Value |
 | - | - |
-| lr | 3e-4 |
+| lr | 0.0003 |
 | gamma | 0.99 |
 | gae\_lambda | 0.95 |
 | clip\_eps | 0.2 |

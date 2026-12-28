@@ -1,4 +1,6 @@
 # Ollama gfx1035 (RDNA 2 iGPU) — Not Supported
+
+> TL;DR: Vulkan on gfx1035: 0.7 to 11.4 tok/s (12x). Mesa/RADV driver upgrade Dec 25: 8.5 to 11.4 (+34%). The silicon was there, software had not caught up.
 n> **TL;DR:** 4B runs at 8.5 tokens per second (8.5 tok/s) on the Radeon 680M via Vulkan. That is 12x faster than the CPU-only path (0.7 tok/s). The silicon was there; Ollama just had not caught up.
 
 

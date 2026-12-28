@@ -1,5 +1,7 @@
 
 
+> TL;DR: First-visit MC on 4x4 gridworld. Converged by 3000 episodes. MAE vs value iteration: 0.077. Model-free but high-variance.
+
 ```
 \# Module 3: Monte Carlo Learning  
   

@@ -1,5 +1,7 @@
 # Ouroboros
 
+> TL;DR: Ouroboros. Personal project / identity anchor. Self-referential system design.
+
 Cardano's proof-of-stake consensus protocol. First provably secure PoS protocol
 with a formal security proof (2016, Kiayias et al., 5 academic institutions).
 

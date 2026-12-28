@@ -1,5 +1,7 @@
 # Engineering
 
+> TL;DR: Engineering study notes. 2026 curriculum.
+
 Applied math and science to build things that work.
 The bridge between "this is true" (physics) and "this works" (a bridge, a chip, a rocket).
 

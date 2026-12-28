@@ -1,5 +1,7 @@
 # Self-Correction
 
+> TL;DR: Regex detects corrections (no, wrong, actually, correct me). Auto-logs to Corrections.md, re-embeds. 5/5 detection tests passing.
+
 ## Problem
 
 Z3PO only learns when the user manually runs learn.sh. The model itself never adapts. When a user says no, that is wrong, it is actually X, the correction is lost unless the user remembers to log it.

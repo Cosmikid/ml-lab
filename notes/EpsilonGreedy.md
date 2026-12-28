@@ -1,5 +1,7 @@
 # Epsilon-Greedy Multi-Armed Bandit
 
+> TL;DR: Epsilon-greedy (eps=0.1) achieves MAE 0.018 over 50k steps. Optimal arm identified. Regret O(eps*T).
+
 > **TL;DR:** 5 arms, 50k steps, ε=0.1 → MAE 0.018, best arm identified. Fixed ε leaks O(εT) regret; 1/√t schedule recovers near-optimal. Z3PO's confidence guard (threshold 0.50) is the same explore/exploit pattern.
 
 ## Implementation

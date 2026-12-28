@@ -1,5 +1,7 @@
 # Pyth
 
+> TL;DR: Pyth Network. Oracle protocol for real-time market data on-chain.
+
 Decentralized oracle network. First oracle selected by the US Department of
 Commerce to publish official federal data (GDP, CPI, PPI) on-chain.
 Integrated into Cardano as a "Critical Integration" (Pentad, Dec 2025).

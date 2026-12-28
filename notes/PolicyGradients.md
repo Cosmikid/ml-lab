@@ -1,5 +1,7 @@
 
 
+> TL;DR: Policy gradients optimize behavior directly. REINFORCE is high-variance. A2C uses TD error as advantage. PPO adds a clip (1 plus/minus 0.2) to bound updates.
+
 ```
 \# Module 5: Policy Gradients  
   

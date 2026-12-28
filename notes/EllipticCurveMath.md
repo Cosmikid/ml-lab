@@ -1,5 +1,7 @@
 # Elliptic Curve Math
 
+> TL;DR: Elliptic curve math foundations. Points on a curve form a group. Basis for post-quantum and classical cryptography.
+
 The math behind secp256k1, P-256, and every ECDSA signature you've ever verified.
 Without this, "sign with a private key" is a magic spell. With this, it's arithmetic.
 

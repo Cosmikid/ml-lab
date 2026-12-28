@@ -1,5 +1,7 @@
 # Robotics
 
+> TL;DR: Robotics study notes. Control systems, kinematics, actuation.
+
 The study of building machines that perceive, decide, and act in the physical world.
 The intersection of mechanics, control theory, computer vision, and AI.
 

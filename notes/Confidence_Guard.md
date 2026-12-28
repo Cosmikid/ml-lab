@@ -1,5 +1,7 @@
 # Confidence Guard
 
+> TL;DR: Confidence guard: top-5 distance above 0.50 means skip retrieval (Layer 1). Gray zone 0.44-0.50: pass chunks, system prompt says ignore irrelevant ones (Layer 2).
+
 > **TL;DR:** The confidence guard threshold is 0.50 cosine distance. Below 0.50, chunks are injected into context. Above 0.50, the model answers from its own weights. Gray zone (0.44 to 0.50) passes chunks but tells the model to ignore irrelevant ones.
 
 ## Design

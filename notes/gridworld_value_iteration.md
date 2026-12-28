@@ -22,7 +22,7 @@
 | γ (gamma) | 0.9 |
 | Step reward | -0.04 |
 | Transition noise | 80% intended, 10% each perpendicular |
-| Convergence ε | 1e-6 |
+| Convergence ε | 0.000001 |
 | Terminal states | (0,0) = -1, (3,3) = +1 |
 
 

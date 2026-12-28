@@ -1,5 +1,7 @@
 # Chunk Size Experiment
 
+> TL;DR: 600 chars is the sweet spot. 400=25, 600=26, 800=26, 1000=25. Locked at CHUNK_SIZE=600.
+
 > **TL;DR:** Tested 400/600/800/1000. 600 is the sweet spot for a 58-note vault. 400 splits facts across boundaries; 1000 dilutes retrieval precision.
 
 ## Results (Dec 26)

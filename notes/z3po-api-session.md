@@ -1,5 +1,7 @@
 1. **Created two new vault notes.**
 
+> TL;DR: Z3PO API session management. /session endpoint saves rolling summary to ChromaDB. Cross-session retrieval at next session start.
+
    - `notes/z3po-api.md` — endpoint reference (Swagger, curl, Python)
 
    - `notes/z3po-api-startup.md` — troubleshooting (venv activation, uvicorn startup)

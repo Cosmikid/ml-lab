@@ -1,4 +1,6 @@
-> **TL;DR:** First 500 at ep 1500, ~3 min. Shared trunk (2×128 ReLU), lr=3e-4, clip_norm=0.5. 6 debugging attempts. Still wobbly (500→60→500) — single update per episode is inherently noisy. SB3 A2C: 500 × 5, wall time 48 sec Wall time: 48 seconds.
+> **TL;DR:** First 500 at ep 1500, ~3 min. Shared trunk (2×128 ReLU), lr=0.0003, clip_norm=0.5. 6 debugging attempts. Still wobbly (500→60→500) — single update per episode is inherently noisy. SB3 A2C: 500 × 5, wall time 48 sec Wall time: 48 seconds.
+
+> TL;DR: Custom A2C (shared trunk, 2x128 ReLU) hit 500 at episode 1500 but wobbles. SB3 A2C: 500x5 in 48s at 50k timesteps. GAE + multiple updates per rollout = stability.
 
 A2C wall time: 48 seconds (SB3 A2C, 50k timesteps, CPU).
 
@@ -39,8 +41,8 @@ class Critic(nn.Module):
   
 def train(  
     episodes=3000,  
-    lr\_actor=3e-4,  
-    lr\_critic=1e-3,  
+    lr\_actor=0.0003,  
+    lr\_critic=0.001,  
     gamma=0.99,  
     print\_every=100,  
 ):  
@@ -90,7 +92,7 @@ def train(
   
         \# Normalize advantages (baseline)  
         adv = torch.tensor(advantages, dtype=torch.float32, device=device)  
-        adv = (adv - adv.mean()) / (adv.std() + 1e-8)  
+        adv = (adv - adv.mean()) / (adv.std() + 0.00000001)  
   
         \# Update actor  
         actor\_loss = -(  

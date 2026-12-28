@@ -1,5 +1,7 @@
 # Rust
 
+> TL;DR: Rust study notes. Memory safety without garbage collection. Ownership model, lifetimes, cargo.
+
 Memory-safe, statically typed, compiled language. No garbage collector.
 First stable release 2015. Dominant in Solana, Polkadot/Substrate, and systems programming.
 

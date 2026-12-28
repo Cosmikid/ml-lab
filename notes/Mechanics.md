@@ -1,5 +1,7 @@
 # Mechanics
 
+> TL;DR: Classical mechanics. Newton, Lagrangian, Hamiltonian formulations. 2026 curriculum.
+
 The study of motion, forces, and energy. From a falling apple to a
 quantum particle. The math behind your CartPole and Pendulum experiments.
 

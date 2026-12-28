@@ -69,3 +69,5 @@
 - [9B_vs_4B_Benchmark](9B_vs_4B_Benchmark.md) — A/B test: 9B=14/18 vs 4B=17/18. 5x slower, 3 worse. Model size is not the fix. Links: [[Perturbation_Eval]]
 - [Perturbation_Eval](Perturbation_Eval.md) — 30-pair FLIP/HOLD/TRANSFER eval. 26/30 (±4 variance), 3-4/5 FLIP. Stable failures = parametric override. Links: [[9B_vs_4B_Benchmark]]
 EOF   
+| Chunk_Size_Experiment | Chunk size A/B test (400/600/800/1000) | [[Embed_Config]] |
+| KVBits | 2KB int4 KV cache compression (parked, NVIDIA-only) | [[GPU-Issue]] |

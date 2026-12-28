@@ -1,5 +1,7 @@
 # Haskell
 
+> TL;DR: Haskell study notes. Purely functional programming. Immutability and type-driven design.
+
 Purely functional, lazily evaluated, strongly statically typed language.
 First released 1990. Used in Cardano's smart contract toolchain (Plutarch, Plutus Tx/Plinth).
 

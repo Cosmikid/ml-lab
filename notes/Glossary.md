@@ -1,5 +1,7 @@
 # Glossary
 
+> TL;DR: Glossary of terms used across the vault. Cross-references for Z3PO and human readers.
+
 Domain-specific definitions. How THIS vault uses each term.
 Not a general dictionary — a precision reference for Z3PO's answers.
 

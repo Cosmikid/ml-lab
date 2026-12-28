@@ -1,5 +1,7 @@
 ## Dec 15
 
+> TL;DR: Changelog for the ml-lab project. Newest first. Tracks all module additions and architectural changes.
+
 - Router live in app.py: route() picks quick vs ask per query
 - MAX_STEPS raised 6→8
 - react_agent.py: all model refs switched qwen3:14b → qwen3.5:4b (ggml runner = CPU on gfx1035)

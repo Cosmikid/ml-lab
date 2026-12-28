@@ -1,5 +1,7 @@
 # Cardano
 
+> TL;DR: Cardano blockchain. Privacy is architecture not feature. Control the transport, control the data. Post-quantum resistant (see PostQuantumCardano).
+
 Decentralized smart contract platform. Founded by Charles Hoskinson (2015).
 Research-first: peer-reviewed papers before implementation.
 

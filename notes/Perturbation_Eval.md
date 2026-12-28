@@ -1,5 +1,7 @@
 # Perturbation Eval — FLIP / HOLD / TRANSFER
 
+> TL;DR: 30-pair perturbation eval. 26/30 (plus/minus 4 variance). FLIP 3-4/5. Stable failures: summarize vocabulary, Thompson MAE parametric override.
+
 _2026-12-19 (30-pair eval). 2026-12-20 (5-FLIP confirmation: 4/5, same failure mode). 30 pairs (12 FLIP, 12 HOLD, 6 TRANSFER). 4B, reranker active, n_results=5, truncation=800._
 
 ## Results
@@ -39,7 +41,7 @@ _2026-12-19 (30-pair eval). 2026-12-20 (5-FLIP confirmation: 4/5, same failure m
 
 ## Opinion
 
-This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means the system is not pattern-matching to the 18 quality test questions. It generalizes to paraphrases and to questions it was never explicitly tested on. The FLIP failures are all the same narrow failure mode (bare numerics in config context), not a general reasoning gap. The architecture is doing its job. The model is the I/O layer, and it is a good reader of narrative text. The one fix that would close the gap is writing the vault for the model — same principle as converged instead of 1.76e-07, applied to infrastructure notes. This is a 30-minute editing pass, not an architecture change.
+This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means the system is not pattern-matching to the 18 quality test questions. It generalizes to paraphrases and to questions it was never explicitly tested on. The FLIP failures are all the same narrow failure mode (bare numerics in config context), not a general reasoning gap. The architecture is doing its job. The model is the I/O layer, and it is a good reader of narrative text. The one fix that would close the gap is writing the vault for the model — same principle as converged instead of 0.000000176, applied to infrastructure notes. This is a 30-minute editing pass, not an architecture change.
 
 ## 14B FLIP Result (Dec 20)
 
@@ -72,7 +74,7 @@ This is the strongest result in the project. HOLD 12/12 and TRANSFER 6/6 means t
 |------|-------|-------|
 | FLIP | 3-4/5 | FLIP 3 (converged→diverged) = 4B parametric override. FLIP 5 = variance. |
 | Perturbation | 23-25/30 | ±4 run-to-run variance (4B non-determinism) |
-| Quality | 17/18 | 3e-4 = known 4B limitation |
+| Quality | 17/18 | 0.0003 = known 4B limitation |
 | Memory | PASS | 3-4/4 facts, cross-session OK |
 
 **Variance finding:** 4B RAG accuracy oscillates ±4/30 between identical runs.
