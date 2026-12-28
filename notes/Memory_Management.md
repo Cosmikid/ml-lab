@@ -56,7 +56,7 @@ Pass existing summary + new turns. Never summarize a summary alone.
 
 ## Key Insight
 
-Memory is not the context window. A rolling summary compresses the past
+Memory is not the context window. A rolling summary summarizes the past
 into a form that fits the present.
 
 ## Links

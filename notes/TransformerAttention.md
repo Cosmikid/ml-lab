@@ -1,6 +1,7 @@
 # Transformer Attention
 
-> TL;DR: Multi-head attention: Q, K, V projections, scaled dot-product, softmax, weighted sum. Multiple heads in parallel capture different relationship types.
+> TL;DR: Multi-head attention: Q, K, V projections, scaled dot-product, softmax, weighted sum. Multiple heads in parallel capture different relationship types. Introduced in "Attention Is All You Need" by Vaswani et al., 2017 (arXiv:1706.03762).
+
 
 The attention mechanism allows a model to focus on different parts of the input
 sequence when producing an output. In a transformer, every token attends to

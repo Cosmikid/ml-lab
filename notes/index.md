@@ -71,3 +71,4 @@
 EOF   
 | Chunk_Size_Experiment | Chunk size A/B test (400/600/800/1000) | [[Embed_Config]] |
 | KVBits | 2KB int4 KV cache compression (parked, NVIDIA-only) | [[GPU-Issue]] |
+| Feynman | Open-source research agent (parked, different domain) | [[LLM_Agents]] |
