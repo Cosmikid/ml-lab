@@ -71,7 +71,11 @@ _Last updated: Dec 27, 2026_
 
 ## Next
 
-_Nothing pending. All items through #44 complete._
+| # | What | Effort | Impact | Status |
+|---|------|--------|--------|--------|
+| 45 | Check overnight arXiv harvest (first real 2 AM run) | 2 min | Confirms cron + auto_embed loop works unattended | Open |
+| 46 | Close TRANSFER failure — ReAct search query hint (include algorithm + metric name) | 30 min | 0 remaining failures. Clean 30/30. | Open |
+| 47 | Read Bridgehammer (arXiv:2611.34684) — iGPU backdoor attack. One paragraph in dissertation Constraints. | 20 min | "Local-first = no network attack surface." Threat model closed. | Open |
 
 
 
