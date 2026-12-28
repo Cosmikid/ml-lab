@@ -142,6 +142,37 @@ TOOLS = [
                 "required": ["arxiv_id"]
             }
         }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "update_note",
+            "description": "Edit an existing vault note. Replaces old_text with new_text in the named note, then re-embeds. Use when a correction applies to a specific note.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "note_name": {"type": "string", "description": "Note filename (e.g. a2c_cartpole.md)"},
+                    "old_text": {"type": "string", "description": "Exact text to find in the note"},
+                    "new_text": {"type": "string", "description": "Replacement text"}
+                },
+                "required": ["note_name", "old_text", "new_text"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "description": "Edit an existing vault note. Replaces old_text with new_text in the named note, then re-embeds. Use when a correction applies to a specific note.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "note_name": {"type": "string", "description": "Note filename (e.g. a2c_cartpole.md)"},
+                    "old_text": {"type": "string", "description": "Exact text to find in the note"},
+                    "new_text": {"type": "string", "description": "Replacement text"}
+                },
+                "required": ["note_name", "old_text", "new_text"]
+            }
+        }
     }
 ]
 
@@ -169,12 +200,36 @@ def list_notes() -> str:
     return index.read_text()
 
 
+
+
+def update_note(note_name: str, old_text: str, new_text: str) -> str:
+    """Replace old_text with new_text in a vault note, then re-embed."""
+    import subprocess
+    note_path = Path(__file__).parent.parent / "notes" / note_name
+    if not note_path.exists():
+        return f"ERROR: {note_name} not found in notes/"
+    content = note_path.read_text()
+    if old_text not in content:
+        return f"ERROR: '{old_text[:50]}' not found in {note_name}"
+    content = content.replace(old_text, new_text, 1)
+    note_path.write_text(content)
+    # Re-embed
+    subprocess.run(
+        ["python", "bandits/embed.py"],
+        cwd=Path(__file__).parent.parent,
+        capture_output=True, text=True
+    )
+    return f"OK: replaced '{old_text[:40]}' with '{new_text[:40]}' in {note_name}. Re-embedded."
+
+
+
 TOOL_MAP = {
     "rag_search": rag_search,
     "list_notes": list_notes,
     "verify": verify,
     "search_papers": search_papers,
     "add_to_vault": add_to_vault,
+    "update_note": update_note,
 }
 
 
@@ -279,6 +334,9 @@ def run_react(task: str, model: str | None = None):
             t_tool = time.time() - t0
             if name == "rag_search":
                 context_parts.append(result)
+            if name == "update_note":
+                print("  [VAULT UPDATE] Note edited and re-embedded.")
+                print("  [VAULT UPDATE] Note edited and re-embedded.")
 
             print(f"\n[Step {step}] ({t_ollama:.1f}s ollama, {t_tool:.1f}s tool)")
             print(f"  THOUGHT: {msg.get('content', '(no text)')[:100]}")
