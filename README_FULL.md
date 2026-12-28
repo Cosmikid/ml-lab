@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-27 — V1.1. Three-path router, search_papers tool, temperature=0, TL;DRs, guard fixer. 28/30 perturbation (±1 variance). 0 guard flags (424 samples). 17/18 quality._
+_Last updated: 2026-12-27 — V1.1. 4-path router (general/lookup/vault/reasoning). 5 tools. add_to_vault. test_correction 2/2. 28/30 perturbation (±1). 0 guard flags (465 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (62 .md files, flat)                 │
+│       │     ├── notes/ (63 .md files, flat)                 │
 │       │     ├── embed.py (chunk 600 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -160,7 +160,9 @@ python reinforce_cartpole.py
 │       ├── embed.py (RAG ingestion)                          │
 │       ├── retrieve.py (RAG retrieval)                       │
 │       ├── generate.py (RAG generation)                      │
-│       ├── tool_call.py (Module 7.1: tool call)              │
+│       ├── tool_call.py (Module 7.1: tool call)
+│       ├── search_papers.py (arXiv API, peer-reviewed sources)
+│       └── add_to_vault.py (arXiv ID → note → embed)              │
 │       ├── react_agent.py (Module 7.2: ReAct loop)           │
 │       └── agent_graph.py (Module 7.3: PocketFlow)           │ 
 │                                                             │
@@ -173,9 +175,9 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (62 files, flat)
+notes/*.md (63 files, flat)
     → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 480 chunks)
+    → ChromaDB (persistent, file-based, no server, 656 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -185,7 +187,7 @@ notes/*.md (62 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 480 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 656 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -195,7 +197,7 @@ Why the system is shaped the way it is. The reasoning behind each architectural 
 
 ### Why RAG and not fine-tuning
 
-The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 62 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 63 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
 
 ### Why a confidence guard
 
@@ -203,7 +205,7 @@ Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant M
 
 The fix: if top-5 chunk similarity is below threshold (0.50), skip context injection (Layer 1). Gray zone (0.44–0.50): pass chunks, system prompt tells model to ignore irrelevant ones (Layer 2). The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
 
-Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 62-note vault on 11.4 tok/s GPU.
+Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 63-note vault on 11.4 tok/s GPU.
 
 ### Guard Test Results (Dec 7)
 
@@ -278,6 +280,7 @@ Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~10s** | Was ~75s CPU |
 | Total agent /ask (4B) | **~10–15s** | ReAct loop, 5–6 steps, GPU |
+| Total lookup (4B, direct synthesis) | **~6.5s** | No ReAct. Pre-retrieved context, single call. |
 
 ### GPU Status
 
@@ -819,6 +822,8 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 
 **17/18 passing as of 2026-12-27.** (3e-4 = known 4B limitation)
 
+**Multi-turn correction eval: 2/2 PASS.** (Dec 27) Correction → log → re-embed → re-ask → right answer. Module 9 proven end-to-end.
+
 ---
 
 
@@ -854,7 +859,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (351 chunks)
-├── notes/                    # Notes vault + RAG source (62 .md files)
+├── notes/                    # Notes vault + RAG source (63 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -974,7 +979,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (60 notes, 480 chunks, RAG retrieval)
+- **Knows your stuff** (60 notes, 656 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1013,7 +1018,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (60 notes, 480 chunks, RAG retrieval)
+- **Knows your stuff** (60 notes, 656 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
