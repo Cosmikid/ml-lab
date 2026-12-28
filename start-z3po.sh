@@ -82,5 +82,7 @@ echo ""
 echo "╔══════════════════════════════════════╗"
 echo "║  Z3PO is online. 🤙                 ║"
 
+source .venv/bin/activate && python bandits/session_resumption.py 2>/dev/null
+
 z3po-status
 echo "╚══════════════════════════════════════╝"
