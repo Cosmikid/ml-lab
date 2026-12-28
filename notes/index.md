@@ -73,3 +73,14 @@ EOF
 | KVBits | 2KB int4 KV cache compression (parked, NVIDIA-only) | [[GPU-Issue]] |
 | Feynman | Open-source research agent (parked, different domain) | [[LLM_Agents]] |
 | Attention_Is_All_You_Need | Attention Is All You Need | [[LLM_Agents]] |
+- [ValueBonusesUsingEnsembleErrorsForExplor](ValueBonusesUsingEnsembleErrorsForExplor.md) — RL, ensemble exploration (arXiv)
+- [TheOpenAntARobotPlatformForReinforcement](TheOpenAntARobotPlatformForReinforcement.md) — RL, robotics platform (arXiv)
+- [SwsSelfAwareWeaknessDrivenProblemSynthes](SwsSelfAwareWeaknessDrivenProblemSynthes.md) — LLM, self-awareness (arXiv)
+- [MeganeuraPortableGpuTrainingAndInference](MeganeuraPortableGpuTrainingAndInference.md) — iGPU, portable inference (arXiv)
+- [BridgehammerDnnBackdoorAttackViaCpuIgpuS](BridgehammerDnnBackdoorAttackViaCpuIgpuS.md) — iGPU, security (arXiv)
+- [DoubleRobustSemiSupervisedInferenceForTh](DoubleRobustSemiSupervisedInferenceForTh.md) — ML, semi-supervised (arXiv)
+- [RagSystemForSupportingJapaneseLitigation](RagSystemForSupportingJapaneseLitigation.md) — RAG, domain-specific (arXiv)
+- [FromRagToAgenticRagForFaithfulIslamicQue](FromRagToAgenticRagForFaithfulIslamicQue.md) — RAG, agentic (arXiv)
+- [MultihopRagBenchmarkingRetrievalAugmente](MultihopRagBenchmarkingRetrievalAugmente.md) — RAG, benchmarking (arXiv)
+- [Weekly](Weekly.md) — Weekly digest (auto-generated)
+EOF   
