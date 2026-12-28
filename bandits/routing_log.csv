@@ -534,3 +534,8 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-28T15:41:57.270008,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,2,12312.780380249023,real
 2026-12-28T15:43:37.651387,Why did tabular Q-Learning fail? State space size?,deepseek-r1:8b,N/A,1,100353.13510894775,real
 2026-12-28T15:43:45.972200,What does the verify tool check against?,qwen3.5:4b,OK,1,8274.320840835571,real
+2026-12-28T15:49:54.091590,What was PPO wall time?,qwen3.5:4b,OK,2,13337.355852127075,real
+2026-12-28T15:50:09.005477,What was A2C wall time?,qwen3.5:4b,OK,2,14904.609680175781,real
+2026-12-28T15:50:26.178073,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,17162.344932556152,real
+2026-12-28T15:50:43.131550,At what episode did A2C first hit 500?,qwen3.5:4b,OK,2,16943.517208099365,real
+2026-12-28T15:51:23.755162,What is the 9B inference speed?,qwen3.5:4b,OK,2,11605.730056762695,real
