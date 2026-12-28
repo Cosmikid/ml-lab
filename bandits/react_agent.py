@@ -127,7 +127,7 @@ TOOLS = [
                 "required": ["query"]
             }
         }
-    },
+    }
 ]
 
 
@@ -206,26 +206,36 @@ def run_react(task: str, model: str | None = None):
     print("=" * 60)
 
     context_parts = []
+    timings = []  # [(label, seconds), ...]
 
     # R1 direct-synthesis path (no ReAct, no tools)
     if model is None:
         model = route_model([{"role": "user", "content": task}])
     if model == MODEL_R1:
+        t0 = time.time()
         from retrieve import retrieve, format_context
         chunks = retrieve(task)
+        t_retrieve = time.time() - t0
+
+        t0 = time.time()
         context = format_context(chunks, task)
+        t_rerank = time.time() - t0
+
         r1_msgs = [
             {"role": "system", "content": f"You are Z3PO. Answer using ONLY the context below. If the answer is not in the context, say 'not in context.'\n\n{context}"},
             {"role": "user", "content": task},
         ]
         t0 = time.time()
         resp = call_ollama(r1_msgs, tools=None, think=False, model=model, temperature=0)
-        elapsed = time.time() - t0
+        t_ollama = time.time() - t0
+
         answer = resp["message"]["content"]
-        print(f"\n[Step 1] ({elapsed:.1f}s) — R1 direct synthesis (no ReAct)")
+        total = t_retrieve + t_rerank + t_ollama
+        print(f"\n[Step 1] ({t_ollama:.1f}s) — R1 direct synthesis (no ReAct)")
         print(f"FINAL ANSWER:\n{answer}")
+        print(f"\n[TIMING] retrieve: {t_retrieve:.1f}s | rerank: {t_rerank:.2f}s | ollama: {t_ollama:.1f}s | TOTAL: {total:.1f}s")
         log_routing(query=task, model=model, guard="N/A", steps=1,
-                    latency_ms=elapsed * 1000)
+                    latency_ms=total * 1000)
         return answer
 
     t_start = time.time()
@@ -239,7 +249,7 @@ def run_react(task: str, model: str | None = None):
             temperature=0 if is_final_step else None,
         )
         msg = resp["message"]
-        elapsed = time.time() - t0
+        t_ollama = time.time() - t0
 
         if msg.get("tool_calls"):
             tc = msg["tool_calls"][0]
@@ -248,32 +258,44 @@ def run_react(task: str, model: str | None = None):
             if isinstance(args, str):
                 args = json.loads(args)
 
-            print(f"\n[Step {step}] ({elapsed:.1f}s)")
-            print(f"  THOUGHT: {msg.get('content', '(no text)')[:100]}")
-            print(f"  ACTION:  {name}({json.dumps(args)})")
-
+            t0 = time.time()
             result = TOOL_MAP[name](**args)
+            t_tool = time.time() - t0
             if name == "rag_search":
                 context_parts.append(result)
+
+            print(f"\n[Step {step}] ({t_ollama:.1f}s ollama, {t_tool:.1f}s tool)")
+            print(f"  THOUGHT: {msg.get('content', '(no text)')[:100]}")
+            print(f"  ACTION:  {name}({json.dumps(args)})")
             print(f"  OBSERVE: {result[:150]}...")
+
+            timings.append((f"step{step} ollama", t_ollama))
+            timings.append((f"step{step} {name}", t_tool))
 
             messages.append(msg)
             messages.append({"role": "tool", "content": result, "name": name})
         else:
-            print(f"\n[Step {step}] ({elapsed:.1f}s)")
+            t_ollama_final = t_ollama
+            print(f"\n[Step {step}] ({t_ollama:.1f}s)")
             print(f"  THOUGHT: {msg.get('content', '')[:100]}")
             print(f"\n{'=' * 60}")
             print(f"FINAL ANSWER:\n{msg['content']}")
+
+            timings.append((f"step{step} final", t_ollama))
 
             # Confidence guard
             from guard import check as guard_check
             answer = msg["content"]
             g = None
+            t0 = time.time()
             if context_parts:
                 full_context = "\n\n".join(context_parts)
                 g = guard_check(answer, full_context)
-                status = "OK" if g["pass"] else "FLAG"
-                print(f"  [GUARD {status}] conf={g['confidence']:.2f} - {g['reason']}")
+            t_guard = time.time() - t0
+            timings.append(("guard", t_guard))
+
+            status = "OK" if g["pass"] else "FLAG"
+            print(f"  [GUARD {status}] conf={g['confidence']:.2f} - {g['reason']}")
 
             # Retry 1: model said "not found" but answer may exist in other modules
             if any(p in answer.lower() for p in ["cannot find", "not contain", "do not contain", "i cannot"]):
@@ -294,13 +316,19 @@ def run_react(task: str, model: str | None = None):
                 messages.append({"role": "user", "content": prompt})
                 continue
 
+            # Print timing breakdown
+            total = time.time() - t_start
+            print(f"\n[TIMING] ", end="")
+            parts = [f"{label}: {secs:.1f}s" for label, secs in timings]
+            print(" | ".join(parts) + f" | TOTAL: {total:.1f}s")
+
             model_used = route_model([{"role": "user", "content": task}])
             log_routing(
                 query=task,
                 model=model_used,
                 guard="OK" if (g and g["pass"]) else ("FLAG" if g else "N/A"),
                 steps=step,
-                latency_ms=(time.time() - t_start) * 1000,
+                latency_ms=total * 1000,
             )
             return answer
 
@@ -310,5 +338,4 @@ def run_react(task: str, model: str | None = None):
 
 if __name__ == "__main__":
     task = "Compare PPO and A2C. What makes PPO more stable? Use your notes."
-    run_react(task, model=MODEL_R1)  # test R1 path
-    # run_react(task)  # 4B ReAct path
+    run_react(task)

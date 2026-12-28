@@ -3,6 +3,7 @@
 
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 
@@ -41,7 +42,7 @@ class Question(BaseModel):
 
 
 def pre_route(query: str) -> str:
-    """Three-path routing: general | vault | reasoning."""
+    """Four-path routing: general | lookup | vault | reasoning."""
     q = query.lower()
     has_vault = any(kw in q for kw in [
         'ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient',
@@ -51,6 +52,7 @@ def pre_route(query: str) -> str:
         'endpoint', 'api', 'chunk', 'retrieval', 'chromadb', 'reinforce',
         'reward', 'episode', 'inference', 'tok/s', 'vulkan', 'gpu',
         'memory', 'session', 'rolling summary', 'pinned',
+        'transformer', 'attention', 'wall time', 'episode',
     ])
     has_reasoning = any(w in q for w in ['why', 'explain', 'prove', 'derive', 'compare', 'difference', 'vs'])
 
@@ -58,7 +60,11 @@ def pre_route(query: str) -> str:
         return 'general'
     if has_reasoning:
         return 'reasoning'
-    # Vault lookup — check distance to confirm relevance
+    # Simple lookup: short query, no reasoning words → direct synthesis
+    word_count = len(query.split())
+    if word_count <= 10:
+        return 'lookup'
+    # Complex vault query → full ReAct
     try:
         results = retrieve(query, n_results=1)
         if results and results[0]["distance"] > 0.50:
@@ -119,6 +125,17 @@ def ask(req: Question):
         resp = call_ollama([{"role": "user", "content": req.query}], think=False, temperature=0.7)
         answer = resp["message"]["content"]
 
+    elif path == 'lookup':
+        # Direct synthesis: retrieve → inject context → single 4B call
+        chunks = retrieve(req.query)
+        context = format_context(chunks, req.query) if chunks else ""
+        msgs = [
+            {"role": "system", "content": f"You are Z3PO. Answer using ONLY the context below. If the answer is not in the context, say 'not in context.'\n\n{context}"},
+            {"role": "user", "content": req.query},
+        ]
+        resp = call_ollama(msgs, tools=None, think=False, model="qwen3.5:4b", temperature=0)
+        answer = resp["message"]["content"]
+
     elif path == 'reasoning':
         chunks = retrieve(req.query)
         context = format_context(chunks, req.query) if chunks else ""
@@ -129,7 +146,7 @@ def ask(req: Question):
         resp = call_ollama(r1_msgs, tools=None, think=False, model=MODEL_R1, temperature=0)
         answer = resp["message"]["content"]
 
-    else:  # 'vault'
+    else:  # 'vault' (complex, needs ReAct)
         answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
 
     buf.add_turn("assistant", answer)
@@ -237,8 +254,6 @@ def auto_log_pin(fact: str):
 def get_pinned() -> str:
     p = Path("notes/Pinned.md")
     return p.read_text() if p.exists() else ""
-
-from pathlib import Path
 
 if __name__ == "__main__":
     import uvicorn
