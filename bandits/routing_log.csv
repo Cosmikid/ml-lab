@@ -464,3 +464,8 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-27T22:58:31.586429,What is the original PPO paper by Schulman?,qwen3.5:4b,OK,4,48096.84133529663,real
 2026-12-27T23:01:44.259413,What is the original PPO paper by Schulman?,qwen3.5:4b,OK,4,45440.42754173279,real
 2026-12-27T23:03:39.706030,What is the original PPO paper by Schulman?,qwen3.5:4b,OK,3,46335.75129508972,real
+2026-12-27T23:14:04.537774,What was the A2C wall time?,qwen3.5:4b,OK,2,19716.912984848022,real
+2026-12-27T23:16:41.311510,What was the A2C wall time?,qwen3.5:4b,OK,2,16380.482196807861,real
+2026-12-27T23:17:08.118505,What was the A2C wall time?,qwen3.5:4b,OK,2,6365.999460220337,real
+2026-12-27T23:17:26.623881,What is the 4B inference speed?,qwen3.5:4b,OK,2,18499.222993850708,real
+2026-12-27T23:18:03.673537,What is the 4B inference speed?,qwen3.5:4b,OK,2,16663.2981300354,real

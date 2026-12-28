@@ -21,3 +21,5 @@ EOF
 - [2026-12-15 01:52] Q: Actually never mind, keep the name. But do add a comment at the top saying Module 2 do not rename referenced in 4 places. | A: (correction logged)
 - [2026-12-15 01:53] Q: OK here is another constraint: for the Pi build, NO thinking mode. We need responses under 5 seconds. So think false in all Ollama calls. | A: (correction logged)
 - [2026-12-15 02:31] Q: For the Pi, top-3 retrieval, no thinking mode, 8 GB RAM, 32 GB SD card ext4 | A: (correction logged)
+- [2026-12-27 23:16] Q: What was the A2C wall time? | A: No, that's wrong. The A2C wall time was actually 48 seconds, not what you said.
+- [2026-12-27 23:17] Q: What is the 4B inference speed? | A: Actually, the 4B inference speed is 11.4 tokens per second.
