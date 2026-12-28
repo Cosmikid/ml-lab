@@ -22,6 +22,9 @@ run 100% GPU but hit the compute ceiling. Vulkan unlocked 12x speedup (0.7 to 11
 
 These are not limitations to apologize for. They are the design parameters. Every module exists because of one of these four constraints.
 
+**Threat model (Dec 28):** Local-first = no network attack surface. BridgeHammer (Wang, Roy, Fei, 2026, arXiv:2611.34684) demonstrates a Rowhammer-based DNN backdoor on CPU-iGPU shared DRAM (88.9% ASR, Intel SoC, OpenVINO). The attack requires local code execution — it is not a network vector. Z3PO's single-box architecture eliminates the network surface entirely. The remaining attack surface is the OS + Mesa/RADV driver stack, updated via standard distro channels. The privacy claim is not "no attack is possible" — it is "the attack surface is the same as any local desktop, not a cloud provider's."
+
+
 ---
 
 ## The Architecture (10 Modules)
