@@ -187,7 +187,7 @@ notes/*.md (63 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 656 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 679 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -859,7 +859,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (351 chunks)
-├── notes/                    # Notes vault + RAG source (63 .md files)
+├── notes/                    # Notes vault + RAG source (74 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
