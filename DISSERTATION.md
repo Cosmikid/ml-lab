@@ -1,12 +1,12 @@
 # The Z3PO Dissertation
 
-_2026-11-11 → 2026-12-20. One box. One agent. No cloud. Just code and silicon._
+_2026-11-11 → 2026-12-27. One box. One agent. No cloud. Just code and silicon._
 
 ---
 
 ## The Claim
 
-A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, and makes decisions. The architecture is done. Model escalation is now a routing problem, not a design problem — a random forest picks the right engine per query, and a new model is a new row, not a new architecture.
+A single person, on a single AMD Rembrandt mini PC, with no cloud dependencies, can build a **private, self-improving agent** that knows their work, remembers across sessions, corrects itself, makes decisions, and reaches outward for peer-reviewed sources when the vault is insufficient. The architecture is done. Model escalation is now a routing problem, not a design problem — a random forest picks the right engine per query, and a new model is a new row, not a new architecture.
 
 ---
 
@@ -107,8 +107,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 58 |
-| ChromaDB chunks | 454 |
+| Notes in vault | 62 |
+| ChromaDB chunks | 480 |
 | RL experiment scripts | 33 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -166,7 +166,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
 | ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
 | R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
-| Research.py (Brave Search → raw/*.md) | Not urgent. |
+| search_papers (arXiv API) | **Done (Dec 27).** 4th tool. Peer-reviewed citations. |
 
 ---
 
@@ -277,7 +277,33 @@ At 39 samples (9 real + 30 synthetic, weighted 0.3×), the cost-aware retrain pr
 
 **Interview framing:** "The distill models in the Ollama registry ship without tool-call templates. The official 671B model has one; the 8B distill doesn't. This is not documented in the Ollama release notes or the model card. It's only visible by sending a tools parameter and observing the response has no tool_calls field."
 
-## Dec 21 Session: V1.0 Lock-in
+## Key Discovery 16: Temperature=0 Tightens RAG Variance (Dec 27)
+
+Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) reduced perturbation variance from ±4 to ±1 across 5 consecutive runs. The model was sampling different phrasings of the same grounded answer; at temperature=0 it picks the highest-probability token sequence, which is the one that matches the vault text. Cost: zero. The vault is the source of truth — there is no benefit to sampling diversity on a retrieval-grounded answer.
+
+**Combined with TL;DR lines** (one-line anchors at the top of each note), the model grounds on the key value in step 1 instead of searching for it across 3-4 chunks. This is why the "11.4" FLIP and "summarize" HOLD failures became unstable (flip between runs) instead of stable (fail every run).
+
+**Guard fixer:** The confidence guard now returns a correction_hint when it flags an answer. The hint names the specific ungrounded number and lists the correct values from context. Injected into the retry prompt, it converts "answer only from context" (generic) into "you said 8.5 but context says 11.4" (specific). Result: 0 guard flags across 424 real routing samples.
+
+## V1.0 Test Lock-in (Dec 21)
+
+| Test | V1.0 Score |
+|------|------------|
+| Perturbation | 26/30 (±4 variance) |
+| Guard | Regular flags |
+
+## V1.1 Test Lock-in (Dec 27)
+
+| Test | V1.0 | V1.1 |
+|------|------|------|
+| Perturbation | 26/30 (±4) | **28/30 (±1)** |
+| Guard | Regular flags | **0 / 424 samples** |
+| FLIP | 3-4/5 | 3-4/5 |
+| Quality | 17/18 | 17/18 |
+| Memory | PASS | PASS |
+| Tools | 3 | **4** (+search_papers) |
+
+## Dec 21 Session: V1.0 Lock-in (original)
 
 **Bugs fixed:**
 - 3 runtime: literal "EOF" in dqn_cartpole.py, unreachable return in react_agent.py,
