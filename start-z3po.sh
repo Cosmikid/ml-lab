@@ -85,6 +85,7 @@ echo "║  Z3PO is online. 🤙                 ║"
 source .venv/bin/activate && python bandits/session_resumption.py 2>/dev/null
 nohup python bandits/thermal_watchdog.py >> /tmp/thermal_watchdog.log 2>&1 &
 nohup python bandits/auto_embed.py >> /tmp/auto_embed.log 2>&1 &
+python bandits/auto_retrain.py 2>/dev/null
 
 z3po-status
 echo "╚══════════════════════════════════════╝"
