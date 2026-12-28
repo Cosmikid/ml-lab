@@ -85,6 +85,20 @@ def retrieve(query: str, n_results: int = 5, module: int | None = None,
     return formatted
 
 
+def format_context(results: list[dict], query: str) -> str:
+    """Format retrieved chunks into a context string for the LLM."""
+    if not results:
+        return ""
+    parts = [r['text'] for r in results]
+    reranked = rerank(query, parts, top_k=5)
+    # Map chunk text back to correct source_file (reranking reorders)
+    text_to_file = {r['text']: r['source_file'] for r in results}
+    return "\n\n".join(
+        f"({text_to_file.get(chunk, 'unknown')})\n{chunk}"
+        for chunk, score in reranked
+    )
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python retrieve.py \"question\" [module] [--prereqs]")
@@ -116,13 +130,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-def format_context(results: list[dict], query: str) -> str:
-    """Format retrieved chunks into a context string for the LLM."""
-    if not results:
-        return ""
-    parts = [r['text'] for r in results]
-    reranked = rerank(query, parts, top_k=5)
-    chunks = [chunk for chunk, score in reranked]
-    return "\n\n".join(f"({r['source_file']})\n{c}" for r, c in zip(results, chunks))

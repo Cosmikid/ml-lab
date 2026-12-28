@@ -27,6 +27,11 @@ AHEAD=$(git rev-list --count origin/main..main 2>/dev/null || echo 0)
 echo "Uncommitted changes: $DIRTY"
 echo "Unpushed commits: $AHEAD"
 
+# Lint
+echo ""
+echo "=== Vault lint ==="
+python "$LAB/bandits/lint_vault.py" 2>/dev/null || true
+
 # Check for orphan notes (in notes/ but not in index.md)
 echo ""
 echo "=== Orphan check (in notes/ but missing from index.md) ==="

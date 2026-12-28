@@ -81,4 +81,6 @@ echo "      ✓ http://localhost:8000 (Chat UI)
 echo ""
 echo "╔══════════════════════════════════════╗"
 echo "║  Z3PO is online. 🤙                 ║"
+
+z3po-status
 echo "╚══════════════════════════════════════╝"

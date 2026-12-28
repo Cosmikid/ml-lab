@@ -2,8 +2,6 @@
 """
 Experiment 7.2: ReAct Loop (Reasoning + Acting)
 Thought → Action → Observation → Thought → ... → Final Answer
-from pathlib import Path
-from guard import check as guard_check
 """
 
 import json
@@ -64,10 +62,12 @@ def route_model(messages: list, override: str | None = None) -> str:
         if has_vault or word_count > 15:
             return MODEL_4B
         return MODEL_4B
+
 RAG_URL = "http://localhost:8000/retrieve"
 MAX_STEPS = 8
 
 from verify import verify
+from search_papers import search_papers
 
 TOOLS = [
     {
@@ -113,7 +113,21 @@ TOOLS = [
                 "required": ["claim"]
             }
         }
-    }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_papers",
+            "description": "Search arXiv for peer-reviewed papers. Use when the answer is not in the vault and requires a scientific source. Returns title, authors, abstract, URL.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Search query (topic, method, or paper title)"}
+                },
+                "required": ["query"]
+            }
+        }
+    },
 ]
 
 
@@ -144,15 +158,19 @@ TOOL_MAP = {
     "rag_search": rag_search,
     "list_notes": list_notes,
     "verify": verify,
+    "search_papers": search_papers,
 }
 
 
-def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60, model: str | None = None):
+def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60,
+                model: str | None = None, temperature: float | None = None):
     if model is None:
         model = route_model(messages)
     if model == MODEL_R1:
         timeout = 300
     payload = {"model": model, "messages": messages, "stream": False, "think": think}
+    if temperature is not None:
+        payload["temperature"] = temperature
     if tools:
         payload["tools"] = tools
     req = urllib.request.Request(
@@ -162,7 +180,6 @@ def call_ollama(messages, tools=None, think: bool = True, timeout: int = 60, mod
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         result = json.loads(resp.read())
-    # Extract thinking trace from R1
     if model == MODEL_R1:
         thinking = result.get("message", {}).get("thinking", "")
         if thinking:
@@ -176,11 +193,11 @@ def run_react(task: str, model: str | None = None):
             f"{Path('notes/Pinned.md').read_text() if Path('notes/Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
             "If you already know the answer, output it immediately. Do NOT search. "
             "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6, LLM_Agents/ReAct/PocketFlow=7, Memory/summary/session=8, Self_Correction=9, Decisions=10. "
-            "FOR inference speed / tok/s / GPU / Vulkan / performance / 4B speed / 9B speed / 14B speed → OMIT the module parameter (search all notes). "
+            "FOR inference speed / tok/s / GPU / Vulkan / performance / 4B speed / 9B speed / 14B speed / transformer / attention → OMIT the module parameter (search all notes). "
             "Rolling summary = Z3PO's memory compression (Module 8), NOT a pandas windowing function. "
             "After your 2nd rag_search, you MUST give your final answer. "
             "Do NOT call any tool after your 2nd or 3rd rag_search. "
-            "Your final answer must be a direct response with no tool call."
+            "Your final answer must be a direct response with no tool call. If your answer names a paper, author, or year that is not in the retrieved context, call search_papers to verify before giving your final answer."
         )},
         {"role": "user", "content": task},
     ]
@@ -202,7 +219,7 @@ def run_react(task: str, model: str | None = None):
             {"role": "user", "content": task},
         ]
         t0 = time.time()
-        resp = call_ollama(r1_msgs, tools=None, think=False, model=model)
+        resp = call_ollama(r1_msgs, tools=None, think=False, model=model, temperature=0)
         elapsed = time.time() - t0
         answer = resp["message"]["content"]
         print(f"\n[Step 1] ({elapsed:.1f}s) — R1 direct synthesis (no ReAct)")
@@ -214,7 +231,13 @@ def run_react(task: str, model: str | None = None):
     t_start = time.time()
     for step in range(1, MAX_STEPS + 1):
         t0 = time.time()
-        resp = call_ollama(messages, tools=None if step == MAX_STEPS else TOOLS, think=(step == MAX_STEPS))
+        is_final_step = (step == MAX_STEPS)
+        resp = call_ollama(
+            messages,
+            tools=None if is_final_step else TOOLS,
+            think=is_final_step,
+            temperature=0 if is_final_step else None,
+        )
         msg = resp["message"]
         elapsed = time.time() - t0
 
@@ -262,9 +285,13 @@ def run_react(task: str, model: str | None = None):
 
             # Retry 2: guard flagged the answer
             if g and not g["pass"] and step < MAX_STEPS:
-                print("  [RETRY] Guard flagged answer — re-prompting with strict context-only instruction")
+                hint = g.get("correction_hint", "")
+                prompt = "Your answer contains numbers not in the provided context. Answer ONLY using the retrieved context above. If the exact value is not in the context, say 'not in context.' Do NOT use your general knowledge."
+                if hint:
+                    prompt += f"\n\n{hint}"
+                print(f"  [RETRY] Guard flagged — re-prompting with correction hint")
                 messages.append(msg)
-                messages.append({"role": "user", "content": "Your answer contains numbers not in the provided context. Answer ONLY using the retrieved context above. If the exact value is not in the context, say 'not in context.' Do NOT use your general knowledge."})
+                messages.append({"role": "user", "content": prompt})
                 continue
 
             model_used = route_model([{"role": "user", "content": task}])

@@ -1,5 +1,4 @@
-from pathlib import Path
-
+#!/usr/bin/env python3
 """Z3PO RAG Web UI."""
 
 import os
@@ -30,8 +29,9 @@ def auto_log_correction(query, answer):
         f.write(entry)
     subprocess.run(["python3", "bandits/embed.py"], check=False, capture_output=True)
     return "Logged. I will use that correction next time."
-from react_agent import call_ollama, run_react
-from retrieve import retrieve
+
+from react_agent import call_ollama, run_react, MODEL_R1
+from retrieve import retrieve, format_context
 
 app = FastAPI(title="Z3PO RAG")
 
@@ -40,13 +40,33 @@ class Question(BaseModel):
     query: str
 
 
-def route(query: str) -> str:
-    hard_signals = [
-        len(query.split()) > 12,
-        any(w in query.lower() for w in ['why', 'compare', 'explain', 'derive', 'prove']),
-        any(w in query.lower() for w in ['ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient', 'thompson', 'sampling', 'mae', 'epsilon', 'ucb', 'cartpole', 'pendulum', 'dqn', 'sac', 'q-learning', 'monte carlo', 'value iteration', 'gridworld', 'z3po', 'module', 'vault', 'endpoint', 'api', 'z3po-api', 'chunk', 'retrieval', 'chromadb', 'reinforce', 'reward', 'episode']),
-    ]
-    return 'ask' if sum(hard_signals) >= 1 else 'quick'
+def pre_route(query: str) -> str:
+    """Three-path routing: general | vault | reasoning."""
+    q = query.lower()
+    has_vault = any(kw in q for kw in [
+        'ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient',
+        'thompson', 'sampling', 'mae', 'epsilon', 'ucb', 'cartpole',
+        'pendulum', 'dqn', 'sac', 'q-learning', 'monte carlo',
+        'value iteration', 'gridworld', 'z3po', 'module', 'vault',
+        'endpoint', 'api', 'chunk', 'retrieval', 'chromadb', 'reinforce',
+        'reward', 'episode', 'inference', 'tok/s', 'vulkan', 'gpu',
+        'memory', 'session', 'rolling summary', 'pinned',
+    ])
+    has_reasoning = any(w in q for w in ['why', 'explain', 'prove', 'derive', 'compare', 'difference', 'vs'])
+
+    if not has_vault:
+        return 'general'
+    if has_reasoning:
+        return 'reasoning'
+    # Vault lookup — check distance to confirm relevance
+    try:
+        results = retrieve(query, n_results=1)
+        if results and results[0]["distance"] > 0.50:
+            return 'general'
+    except Exception:
+        pass
+    return 'vault'
+
 
 import re as _re
 
@@ -81,7 +101,6 @@ def auto_log_decision(query: str):
 
 @app.post("/ask")
 def ask(req: Question):
-    route(req.query)
     if detect_decision(req.query):
         auto_log_decision(req.query)
     buf.add_turn("user", req.query)
@@ -90,20 +109,29 @@ def ask(req: Question):
     pin = detect_pin(req.query)
     if pin:
         auto_log_pin(pin)
-        return {"answer": f"Pinned: {pin}"}   
-
-    # Pinned Facts
-    pin = detect_pin(req.query)
-    if pin:
-        auto_log_pin(pin)
+        return {"answer": f"Pinned: {pin}"}
     if buf.needs_summary():
         buf.summarize(call_ollama)
-    r = route(req.query)
-    if r == 'quick':
-        resp = call_ollama([{"role": "user", "content": req.query}], think=False)
+
+    path = pre_route(req.query)
+
+    if path == 'general':
+        resp = call_ollama([{"role": "user", "content": req.query}], think=False, temperature=0.7)
         answer = resp["message"]["content"]
-    else:
+
+    elif path == 'reasoning':
+        chunks = retrieve(req.query)
+        context = format_context(chunks, req.query) if chunks else ""
+        r1_msgs = [
+            {"role": "system", "content": f"You are Z3PO. Answer using ONLY the context below. If the answer is not in the context, say 'not in context.'\n\n{context}"},
+            {"role": "user", "content": req.query},
+        ]
+        resp = call_ollama(r1_msgs, tools=None, think=False, model=MODEL_R1, temperature=0)
+        answer = resp["message"]["content"]
+
+    else:  # 'vault'
         answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
+
     buf.add_turn("assistant", answer)
     return {"answer": answer}
 
@@ -151,7 +179,7 @@ def index():
             });
             const data = await r.json();
             document.getElementById('loading').innerHTML =
-            `<b>Z3PO:</b> ${data.answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}`;   
+            `<b>Z3PO:</b> ${data.answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}`;
           } catch (e) {
             document.getElementById('loading').innerHTML = '<i>Error: ' + e.message + '</i>';
           }
@@ -161,12 +189,6 @@ def index():
     </body>
     </html>
     """
-
-
-if __name__ == "__main__":
-    import uvicorn
-
-    uvicorn.run(app, host="0.0.0.0", port=8000)
 
 
 @app.post("/quick")
@@ -207,11 +229,17 @@ def detect_pin(text: str) -> str | None:
     return None
 
 def auto_log_pin(fact: str):
-    path = Path("Pinned.md")
+    path = Path("notes/Pinned.md")
     existing = path.read_text() if path.exists() else "# Pinned Facts\n\n"
     if fact not in existing:
         path.write_text(existing + f"- {fact}\n")
 
 def get_pinned() -> str:
-    p = Path("Pinned.md")
+    p = Path("notes/Pinned.md")
     return p.read_text() if p.exists() else ""
+
+from pathlib import Path
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
