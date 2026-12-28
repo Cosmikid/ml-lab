@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""add_to_vault: take an arXiv ID, fetch metadata, write a vault note, re-embed."""
+import json
+import re
+import subprocess
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ARXIV_API = "http://export.arxiv.org/api/query"
+NS = {"atom": "http://www.w3.org/2005/Atom"}
+NOTES = Path(__file__).parent.parent / "notes"
+INDEX = NOTES / "index.md"
+
+
+def fetch_arxiv(arxiv_id: str) -> dict | None:
+    """Fetch paper metadata from arXiv by ID (e.g. '1706.03762')."""
+    url = f"{ARXIV_API}?id_list={arxiv_id}&max_results=1"
+    req = urllib.request.Request(url, headers={"User-Agent": "Z3PO/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            xml_data = resp.read()
+    except Exception as e:
+        return {"error": str(e)}
+
+    root = ET.fromstring(xml_data)
+    entry = root.find("atom:entry", NS)
+    if entry is None:
+        return None
+
+    title = entry.find("atom:title", NS).text.strip().replace("\n", " ")
+    authors = [a.find("atom:name", NS).text for a in entry.findall("atom:author", NS)]
+    abstract = entry.find("atom:summary", NS).text.strip().replace("\n", " ")
+    link = entry.find("atom:id", NS).text.strip()
+    published = entry.find("atom:published", NS).text[:10]
+
+    return {
+        "title": title,
+        "authors": authors,
+        "abstract": abstract,
+        "url": link,
+        "date": published,
+    }
+
+
+def add_to_vault(arxiv_id: str) -> str:
+    """Fetch paper, write note, add to index, re-embed. Returns confirmation."""
+    paper = fetch_arxiv(arxiv_id)
+    if not paper:
+        return f"Error: no results for arXiv ID '{arxiv_id}'"
+    if "error" in paper:
+        return f"Error: {paper['error']}"
+
+    title = paper["title"]
+    # Sanitize filename
+    safe_name = re.sub(r'[^a-zA-Z0-9_\- ]', '', title)[:60].strip().replace(' ', '_')
+    note_path = NOTES / f"{safe_name}.md"
+
+    if note_path.exists():
+        return f"Already in vault: {note_path.name}"
+
+    # Format the note
+    authors_str = ", ".join(paper["authors"][:5])
+    if len(paper["authors"]) > 5:
+        authors_str += " et al."
+
+    note = f"""# {title}
+
+> TL;DR: {paper['abstract'][:200]}...
+
+## Metadata
+
+- **Authors:** {authors_str}
+- **Date:** {paper['date']}
+- **arXiv:** {paper['url']}
+
+## Abstract
+
+{paper['abstract']}
+"""
+    note_path.write_text(note)
+
+    # Add to index.md
+    index_line = f"| {safe_name} | {title[:50]} | [[LLM_Agents]] |\n"
+    with open(INDEX, "a") as f:
+        f.write(index_line)
+
+    # Re-embed
+    try:
+        subprocess.run(
+            ["python", str(Path(__file__).parent / "embed.py")],
+            capture_output=True, timeout=120,
+        )
+        embed_msg = "Re-embedded."
+    except Exception as e:
+        embed_msg = f"Note written but re-embed failed: {e}"
+
+    return f"Added to vault: {note_path.name}. {embed_msg} Z3PO can now retrieve this paper."
+
+
+if __name__ == "__main__":
+    import sys
+    q = sys.argv[1] if len(sys.argv) > 1 else "1706.03762"
+    print(add_to_vault(q))

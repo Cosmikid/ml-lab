@@ -68,6 +68,7 @@ MAX_STEPS = 8
 
 from verify import verify
 from search_papers import search_papers
+from add_to_vault import add_to_vault
 
 TOOLS = [
     {
@@ -127,6 +128,20 @@ TOOLS = [
                 "required": ["query"]
             }
         }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "add_to_vault",
+            "description": "Add a paper to the vault by arXiv ID. Use when the user says 'add that to the vault' or 'save that paper'. Writes a note, updates index, re-embeds.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "arxiv_id": {"type": "string", "description": "arXiv paper ID (e.g. 1706.03762)"}
+                },
+                "required": ["arxiv_id"]
+            }
+        }
     }
 ]
 
@@ -159,6 +174,7 @@ TOOL_MAP = {
     "list_notes": list_notes,
     "verify": verify,
     "search_papers": search_papers,
+    "add_to_vault": add_to_vault,
 }
 
 
@@ -197,7 +213,7 @@ def run_react(task: str, model: str | None = None):
             "Rolling summary = Z3PO's memory compression (Module 8), NOT a pandas windowing function. "
             "After your 2nd rag_search, you MUST give your final answer. "
             "Do NOT call any tool after your 2nd or 3rd rag_search. "
-            "Your final answer must be a direct response with no tool call. If your answer names a paper, author, or year that is not in the retrieved context, call search_papers to verify before giving your final answer."
+            "Your final answer must be a direct response with no tool call. If your answer names a paper, author, or year that is not in the retrieved context, call search_papers to verify before giving your final answer. If the user says 'add that to the vault' or 'save that paper', call add_to_vault with the arXiv ID."
         )},
         {"role": "user", "content": task},
     ]

@@ -459,3 +459,5 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-27T21:50:11.985549,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,2,12382.815837860107,real
 2026-12-27T21:51:18.865190,Why did tabular Q-Learning fail? State space size?,deepseek-r1:8b,N/A,1,66580.23476600647,real
 2026-12-27T21:51:30.509625,What does the verify tool check against?,qwen3.5:4b,N/A,1,11630.771160125732,real
+2026-12-27T22:18:34.618660,What was PPO wall time?,qwen3.5:4b,OK,2,21575.342893600464,real
+2026-12-27T22:30:31.044130,What paper introduced multi-head attention?,qwen3.5:4b,OK,2,17798.37965965271,real
