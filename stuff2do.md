@@ -26,6 +26,18 @@ _Last updated: Dec 27, 2026_
 - [x] Feynman.md parked note (Companion research agent, different domain)
 - [x] V1.1 lock-in: 28/30, guard 0 flags (424 samples), variance 25-28
 
+- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
+- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
+- [x] is_paper_question routing (paper questions skip lookup → ReAct)
+- [x] Lookup fallback: "not in context" → run_react (has search_papers)
+- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
+- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
+- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
+- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
+- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
+- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
+
+
 ---
 
 ## V1.1 Test Lock-in (Dec 27)
@@ -42,15 +54,39 @@ _Last updated: Dec 27, 2026_
 - FLIP "11.4" — model sometimes reads latency column instead of tok/s
 - TRANSFER "DQN overfit" — R1 says "not in context" when answer is in chunks
 
+- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
+- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
+- [x] is_paper_question routing (paper questions skip lookup → ReAct)
+- [x] Lookup fallback: "not in context" → run_react (has search_papers)
+- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
+- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
+- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
+- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
+- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
+- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
+
+
 ---
 
 ## Next
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
-| 28 | Latency breakdown per query (time.time() in run_react) | 30 min | Find wasted steps, optimize | **Next** |
-| 29 | add_to_vault tool (arXiv ID → note → embed) | 45 min | Vault self-expansion | After 28 |
-| 30 | Multi-turn correction eval (5-turn script) | 60 min | Prove Module 9 end-to-end | After 29 |
+| 28 | Latency breakdown per query | 30 min | Revealed 16.4s step-1 waste → lookup path | ✅ Done |
+| 29 | add_to_vault tool (5th tool) | 45 min | Vault self-expansion, loop proven | ✅ Done |
+| 30 | Multi-turn correction eval | 60 min | 2/2 PASS. Module 9 proven. | ✅ Done |
+
+- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
+- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
+- [x] is_paper_question routing (paper questions skip lookup → ReAct)
+- [x] Lookup fallback: "not in context" → run_react (has search_papers)
+- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
+- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
+- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
+- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
+- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
+- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
+
 
 ---
 
@@ -65,24 +101,48 @@ _Last updated: Dec 27, 2026_
 | KVBits | 2KB int4 KV cache (NVIDIA-only) | Solves serving throughput, not single-stream iGPU compute. | When 9B+ or batch serving |
 | Feynman | Companion research agent | Different domain. search_papers covers the citation use case. | When multi-step lit review needed |
 
+- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
+- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
+- [x] is_paper_question routing (paper questions skip lookup → ReAct)
+- [x] Lookup fallback: "not in context" → run_react (has search_papers)
+- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
+- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
+- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
+- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
+- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
+- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
+
+
 ---
 
 ## Vault Status (Dec 27)
 
 | Metric | Value |
 |--------|-------|
-| Notes | 62 |
-| Chunks | 480 |
+| Notes | 63 |
+| Chunks | 656 |
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
-| Router | router.pkl (424 real samples, 330 4B / 64 R1) |
+| Router | router.pkl (465 real samples, 363 4B / 72 R1) |
 | Perturbation | 28/30 (±1 variance) |
 | Quality | 17/18 |
 | FLIP | 3-4/5 |
 | Memory | PASS |
-| Guard | 0 flags / 424 samples |
-| Tools | rag_search, list_notes, verify, search_papers |
+| Guard | 0 flags / 465 samples |
+| Tools | rag_search, list_notes, verify, search_papers, add_to_vault |
 | Git | 8977492, pushed |
+
+- [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
+- [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
+- [x] is_paper_question routing (paper questions skip lookup → ReAct)
+- [x] Lookup fallback: "not in context" → run_react (has search_papers)
+- [x] add_to_vault tool (5th tool, arXiv ID → note → index → embed)
+- [x] Proactive save prompt: "Save to vault? [y/n]" after search_papers
+- [x] y/yes handler in app.py (buf.turns → arXiv ID → add_to_vault)
+- [x] Attention_Is_All_You_Need.md (first paper added via add_to_vault)
+- [x] PPO + GAE citations in ppo_cartpole.md TL;DR
+- [x] test_correction.py: 2/2 PASS (Module 9 proven end-to-end)
+
 
 ---
 
@@ -93,5 +153,5 @@ _Last updated: Dec 27, 2026_
 - **Three-path router live.** General questions skip ReAct entirely (~5s vs ~15s).
 - **Guard is a fixer now.** correction_hint tells the model which numbers are wrong.
 - **Temperature=0 on final answer.** Biggest single variance fix.
-- **Next session:** latency breakdown → add_to_vault → multi-turn correction eval.
+- **Next session:** router retrain (465 samples), 1B model for trivial lookups, DuckDB analysis pipeline.
 - **Router retrain ready.** 424 real samples, well past the 100 threshold.
