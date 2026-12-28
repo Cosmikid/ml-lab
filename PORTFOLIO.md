@@ -4,22 +4,40 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
+
 ---
 
 ## What It Does
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 62 notes, 480 chunks, nomic-embed-text |
-| Decides its own steps | ReAct loop, 4 tools (rag_search, list_notes, verify, search_papers) |
+| Knows your work | RAG over 63 notes, 656 chunks, nomic-embed-text |
+| Decides its own steps | ReAct loop, 5 tools (rag_search, list_notes, verify, search_papers, add_to_vault) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
 | Logs decisions | Regex detect, auto-log to Decisions.md, re-embed |
 | Verifies math | Sympy + FACTS dict. Auto-verifies numeric answers. |
 
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
+
 ---
 
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -34,6 +52,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "A pipeline + one conditional edge = an agent" | Articulation |
 | 9B = 14/18, 3 points below 4B (17/18), at 2.3x latency. Model size is not the fix. | Empirical discovery |
 | FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery |
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -51,9 +75,16 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Random forest model router: 424 real samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
+| /ask (lookup, direct synthesis) | **~6.5 s** |
 | /quick (direct) | ~8-12 s |
 | Context window | 256K |
 | Hardware | Ryzen 7 6800U, Radeon 680M, 18 GB RAM |
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -76,6 +107,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 10d | Confidence Guard (rule-based number-grounding, guard.py) | Live |
 | 10e | Model Router (random forest, 4B vs R1 8B) | Live |
 
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
+
 ---
 
 ## RL Experiments (CartPole)
@@ -88,6 +125,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | REINFORCE    | Ep 1000 | Wobbly | ~4 min |
 | DQN (SB3) |  | ~160 steps | 200k timesteps |
 | Tabular Q |  | Does not scale (10k states) | 5000 episodes |
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -103,6 +146,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | ReAct, not fixed graph | 4B does better with free-form loops. |
 | 4B + R1 8B, random forest routes per query | 4B for lookups (7s), R1 for reasoning (35s). New model = new row in router, not new architecture. |
 | Local, not cloud | Privacy is architecture, not a feature. |
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -121,6 +170,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Perturbation eval (FLIP/HOLD/TRANSFER) | 28/30 (±1 variance) + 3-4/5 FLIP |
 
 
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -144,6 +199,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Decision logging | Independent |
 | Self-documenting entry point (index.md + list_notes) | Fivetran Agents Schema (AGENTS.ROOT) |
 
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
+
 ---
 
 ## Skills Demonstrated
@@ -158,12 +219,24 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 - DuckDB for experiment analysis
 - Documentation (dissertation, design logic, changelog)
 
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
+
 ---
 
 ## Quick Start
 
     z3po      # Boot: Ollama + FastAPI + health checks, opens browser
     z3poff    # Shutdown
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
@@ -172,6 +245,12 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
 - [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 27
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
+
+| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Tools | 4 | **5** (+add_to_vault) |
+| Correction eval | Not tested | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
+| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
 
 ---
 
