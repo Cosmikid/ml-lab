@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-25 — V1.0. Random forest router (4B + R1 8B direct synthesis). Mesa/RADV driver: 11.4 tok/s. 26/30 perturbation. 3-4/5 FLIP. 17/18 quality._
+_Last updated: 2026-12-27 — V1.1. Three-path router, search_papers tool, temperature=0, TL;DRs, guard fixer. 28/30 perturbation (±1 variance). 0 guard flags (424 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (58 .md files, flat)                 │
+│       │     ├── notes/ (62 .md files, flat)                 │
 │       │     ├── embed.py (chunk 600 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -173,9 +173,9 @@ python reinforce_cartpole.py
 ### RAG Pipeline
 
 ```
-notes/*.md (58 files, flat)
+notes/*.md (62 files, flat)
     → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 454 chunks)
+    → ChromaDB (persistent, file-based, no server, 480 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -185,7 +185,7 @@ notes/*.md (58 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 454 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 480 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -195,7 +195,7 @@ Why the system is shaped the way it is. The reasoning behind each architectural 
 
 ### Why RAG and not fine-tuning
 
-The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 58 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 62 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
 
 ### Why a confidence guard
 
@@ -203,7 +203,7 @@ Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant M
 
 The fix: if top-5 chunk similarity is below threshold (0.50), skip context injection (Layer 1). Gray zone (0.44–0.50): pass chunks, system prompt tells model to ignore irrelevant ones (Layer 2). The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
 
-Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 58-note vault on 8.5 tok/s GPU.
+Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 62-note vault on 11.4 tok/s GPU.
 
 ### Guard Test Results (Dec 7)
 
@@ -817,7 +817,7 @@ Each module has a verification question that tests whether Z3PO's RAG retrieval 
 | **17: Memory** | "What triggers summarization in Module 8?" | ✅ |
 | **18: Memory** | "What is stored in ChromaDB for cross-session memory?" | ✅ |
 
-**17/18 passing as of 2026-12-21.** (3e-4 = known 4B limitation)
+**17/18 passing as of 2026-12-27.** (3e-4 = known 4B limitation)
 
 ---
 
@@ -854,7 +854,7 @@ _What's novel vs. what's implemented from published work._
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
 │   └── vector_db/            # ChromaDB persistent store (351 chunks)
-├── notes/                    # Notes vault + RAG source (58 .md files)
+├── notes/                    # Notes vault + RAG source (62 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -956,7 +956,7 @@ _What's novel vs. what's implemented from published work._
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadnt caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 | Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
-| Perturbation eval (Dec 19-21) | 26/30 (±4 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
+| Perturbation eval (Dec 19-21) | 28/30 (±1 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
 | R1 8B + Random Forest Router (Dec 21) | Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). New model = new row, not new architecture. |
 | Mesa/RADV driver upgrade (Dec 25) | 8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up. |
 | R1 tool calling broken (Dec 25) | deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). |
@@ -974,7 +974,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (60 notes, 454 chunks, RAG retrieval)
+- **Knows your stuff** (60 notes, 480 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1013,7 +1013,7 @@ That's not a consolation. That's the hard part being over.
 
 A **local-first personal agent** that:
 
-- **Knows your stuff** (60 notes, 454 chunks, RAG retrieval)
+- **Knows your stuff** (60 notes, 480 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1079,7 +1079,7 @@ EOF
 | Test | Score |
 |------|-------|
 | FLIP | 3-4/5 |
-| Perturbation | 26/30 (±4 variance) |
+| Perturbation | 28/30 (±1 variance) |
 | Quality | 17/18 |
 | Memory | PASS (3-4/4 facts, cross-session) |
 
