@@ -176,6 +176,8 @@ You are not building a general-purpose reasoning engine. You are building a **sp
 
 That is not a consolation. That is the hard part being over.
 
+The contribution is not the model. It is the architecture that makes a 4B on a 16-CU iGPU a working private agent that gets better every conversation. That is not in any paper. That is not what anyone else has done on that hardware. The proof is in the test scripts, the 0 guard flags, and the vault that writes its own notes.
+
 ---
 
 ## Module 10b: Pinned Facts (Dec 15)
