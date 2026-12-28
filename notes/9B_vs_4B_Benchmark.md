@@ -1,7 +1,7 @@
 # 9B vs 4B A/B Benchmark
 
-> TL;DR: 4B = 11.4 tok/s (Vulkan, 100% GPU). 9B scored 14/18 vs 4B at 17/18, at 2.3x latency. For RAG, the model should be a deferential reader, not a confident writer. 4B follows context; 9B overrides it.
-n> **TL;DR:** 9B takes 39 seconds per response — 4.6x slower than 4B. It scored 14/18 on the quality test. Bigger model did not fix retrieval; the failure modes (compress, n_arms, same, summary) are identical to 4B.
+
+> TL;DR: 4B = 11.4 tok/s. 9B = ~39s per response (NOT tok/s). 14B = ~60s per response. 9B scored 14/18 at 2.3x latency. Model size is not the fix.
 
 
 _2026-12-19. Same retrieval pipeline, same 18 questions, same reranker._

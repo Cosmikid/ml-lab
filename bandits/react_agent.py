@@ -208,7 +208,7 @@ def run_react(task: str, model: str | None = None):
         {"role": "system", "content": (
             f"{Path('notes/Pinned.md').read_text() if Path('notes/Pinned.md').exists() else ''}\n\nYou are Z3PO, a local AI agent with access to tools. "
             "If you already know the answer, output it immediately. Do NOT search. "
-            "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6, LLM_Agents/ReAct/PocketFlow=7, Memory/summary/session=8, Self_Correction=9, Decisions=10. "
+            "Only search for vault topics. Call rag_search at most 2 times. Module map: bandits/Thompson/epsilon/UCB=1, gridworld/Bellman/MDP=2, Monte Carlo=3, Q-learning/SARSA=4, REINFORCE/A2C/PPO/DQN=5, PyTorch=6, LLM_Agents/ReAct/PocketFlow=7, Memory/summary/session=8, Self_Correction=9, Decisions=10. Query tip: include algorithm name + symptom or metric (e.g. 'DQN overtrained timesteps' not 'DQN bad'). "
             "FOR inference speed / tok/s / GPU / Vulkan / performance / 4B speed / 9B speed / 14B speed / transformer / attention → OMIT the module parameter (search all notes). "
             "Rolling summary = Z3PO's memory compression (Module 8), NOT a pandas windowing function. "
             "After your 2nd rag_search, you MUST give your final answer. "
