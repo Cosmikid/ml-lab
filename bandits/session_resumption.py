@@ -47,7 +47,7 @@ try:
     if coll.count() > 0:
         results = coll.get(include=["documents"], limit=1)
         if results["documents"]:
-            summary = results["documents"][0][:200]
+            summary = results["documents"][0][:300] + "…"
             print(f"\n  Last session summary:")
             print(f"    {summary}")
 except Exception:
