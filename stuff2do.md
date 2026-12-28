@@ -62,7 +62,7 @@ _Last updated: Dec 27, 2026_
 - [x] Dissertation: Automation Session section added
 
 **Remaining 2 failures (4B ceiling):**
-- FLIP "11.4" — model sometimes reads latency column instead of tok/s
+- [x] FLIP "11.4" — **Fixed (Dec 28).** Duplicate TL;DR removed from GPU-Issue.md
 - TRANSFER "DQN overfit" — R1 says "not in context" when answer is in chunks
 
 
