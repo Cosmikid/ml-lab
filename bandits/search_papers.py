@@ -4,6 +4,20 @@ import json
 import urllib.request
 import xml.etree.ElementTree as ET
 
+def _log_search(query):
+    """Log search_papers call for auto_extend tracking."""
+    import json, datetime, pathlib
+    log_file = pathlib.Path("~/projects/ml-lab/bandits/search_papers_log.json").expanduser()
+    entries = []
+    if log_file.exists():
+        try:
+            entries = json.loads(log_file.read_text())
+        except:
+            entries = []
+    entries.append({"query": query, "ts": datetime.datetime.now().isoformat()})
+    log_file.write_text(json.dumps(entries, indent=2))
+
+
 ARXIV_API = "http://export.arxiv.org/api/query"
 NS = {"atom": "http://www.w3.org/2005/Atom"}
 
