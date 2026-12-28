@@ -22,7 +22,7 @@ def get_gpu_temp_c():
 def log(msg):
     ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{ts}] {msg}", flush=True)
-    log_file = pathlib.Path("~/projects/ml-lab/notes/thermal.log").expanduser()
+    log_file = pathlib.Path("~/projects/ml-lab//tmp/thermal.log").expanduser()
     with open(log_file, "a") as f:
         f.write(f"[{ts}] {msg}\n")
 
