@@ -61,7 +61,7 @@ _Last updated: Dec 27, 2026_
 - [x] Weekly.md excluded from auto-embed (no RAG pollution)
 - [x] Dissertation: Automation Session section added
 
-**Remaining 2 failures (4B ceiling):**
+**Remaining 1 failure (4B ceiling):**
 - [x] FLIP "11.4" — **Fixed (Dec 28).** Duplicate TL;DR removed from GPU-Issue.md
 - TRANSFER "DQN overfit" — R1 says "not in context" when answer is in chunks
 

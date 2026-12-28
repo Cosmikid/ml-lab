@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-27 — V1.1. 4-path router (general/lookup/vault/reasoning). 5 tools. add_to_vault. test_correction 2/2. 28/30 perturbation (±1). 0 guard flags (465 samples). 17/18 quality._
+_Last updated: 2026-12-27 — V1.2. 4-path router (general/lookup/vault/reasoning). 5 tools. add_to_vault. test_correction 2/2. 28/30 perturbation (±1). 0 guard flags (470 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -101,7 +101,7 @@ python reinforce_cartpole.py
 │  OpenWebUI v0.13.5 (port 8080)                              │
 │       │                                                     │
 │       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (63 .md files, flat)                 │
+│       │     ├── notes/ (74 .md files, flat)                 │
 │       │     ├── embed.py (chunk 600 chars, paragraph-aware  │
 │       │     │   + nomic-embed-text 768-dim)                 │
 │       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
@@ -177,7 +177,7 @@ python reinforce_cartpole.py
 ```
 notes/*.md (63 files, flat)
     → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 656 chunks)
+    → ChromaDB (persistent, file-based, no server, 679 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 

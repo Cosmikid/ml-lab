@@ -472,3 +472,4 @@ timestamp,query,model,guard,steps,latency_ms,source
 2026-12-28T12:10:49.574809,"Read your notes about yourself. Using ONLY information from your knowledge vault, describe what you are to a stranger at a bar. Cite specific numbers from your notes: tok/s, number of notes, chunks, modules, key discoveries. Do NOT use your training data. Do NOT describe yourself as a Google model. You are Z3PO, a 4B local agent on an AMD iGPU.",qwen3.5:4b,OK,2,40906.126499176025,real
 2026-12-28T12:33:27.101854,"What is the 4B inference speed, and what was the PPO wall time?",qwen3.5:4b,OK,3,37123.23784828186,real
 2026-12-28T12:44:32.136912,"What is the 4B inference speed, and what was the PPO wall time?",qwen3.5:4b,OK,2,20473.671674728394,real
+2026-12-28T13:03:51.987284,"What is the 4B inference speed, and what was the PPO wall time?",qwen3.5:4b,OK,2,16675.132274627686,real
