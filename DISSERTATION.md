@@ -107,8 +107,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 62 |
-| ChromaDB chunks | 480 |
+| Notes in vault | 63 |
+| ChromaDB chunks | 656 |
 | RL experiment scripts | 33 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -302,6 +302,37 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
 | Tools | 3 | **4** (+search_papers) |
+
+## Key Discovery 19: The Lookup Path Eliminates the ReAct Tax (Dec 27)
+
+Latency breakdown revealed that 76% of a simple vault lookup (21.6s total) was spent in step 1 — the model "deciding" to call rag_search. The actual answer took 3.7s. Retrieval was 1.5s. The fix: a 4th routing path (lookup) that skips ReAct entirely for short vault queries (≤10 words, no reasoning words, no paper keywords). Pre-retrieved context injected into a single 4B call. Result: 21.6s → 6.5s (3.3x speedup) on the most common query type.
+
+**The 4-path router:**
+
+| Path | Trigger | Model | Latency |
+|------|---------|-------|---------|
+| general | No vault keywords | 4B, no retrieval | ~5s |
+| lookup | Vault keyword, ≤10 words, no reasoning, no paper | 4B, pre-retrieved, temp=0 | **~6.5s** |
+| vault | Vault keyword, >10 words, no reasoning | 4B, full ReAct | ~15-25s |
+| reasoning | Reasoning words (why, explain, compare) | R1 8B, pre-retrieved | ~76s |
+
+## Key Discovery 20: The Vault Is Not a Closed System (Dec 27)
+
+add_to_vault (5th tool, 30 lines) takes an arXiv ID, fetches metadata via the arXiv API, writes a formatted note to notes/, adds it to index.md, and re-embeds. The model calls it when the user says "y" to the "Save to vault? [y/n]" prompt that follows any search_papers result. The vault grows itself: find a paper → save it → re-embed → permanent. First paper added: Attention_Is_All_You_Need.md (Vaswani et al., 2017).
+
+**Known limitation:** The 4B model skips search_papers when it has partial parametric knowledge of the topic (e.g. "GAE" → answers from weights instead of calling the tool). Same parametric-override failure mode as Key Discovery 10, applied to tool calling. Fix: put known citations in the TL;DR (what you do for every vault note).
+
+## Key Discovery 21: Module 9 Is Proven, Not Just Asserted (Dec 27)
+
+test_correction.py: a 3-turn script that asks a question, logs a correction to Corrections.md, re-embeds, re-asks, and verifies the new answer contains the corrected value. 2/2 PASS. This is the difference between "5/5 regex detection tests passing" (unit test) and "the model changed its answer after a correction" (integration test). The self-correction loop is now proven end-to-end.
+
+**The full loop:**
+
+```
+Turn 1: "What was the A2C wall time?" → "3 minutes" (wrong)
+Turn 2: "No, that's wrong. It was actually 48 seconds." → logged to Corrections.md, re-embedded
+Turn 3: "What was the A2C wall time?" → "48 seconds" (correct)
+```
 
 ## Dec 21 Session: V1.0 Lock-in (original)
 
