@@ -20,7 +20,7 @@
 
 In the stochastic regime, UCB/TS regret is ~50-100 over 5000 rounds. EXP3 is ~1433. That 20x gap is the cost of not assuming stochasticity. EXP3 over-explores because it can't rule out an adversary. In adversarial mode, UCB/TS confidence bounds are wrong and regret is unbounded. EXP3 still bounds it.
 
-The stochastic assumption is a *design choice*, not a fact about the world. UCB/TS assume it. EXP3 doesn't. The confidence guard in Z3PO assumes it (rewards are i.i.d. from a fixed vault). If the vault changes (new notes, corrections), the assumption breaks temporarily — the guard flag is the signal that it broke.
+The stochastic assumption is a design choice, not a fact about the world. UCB/TS assume it. EXP3 doesn't. The confidence guard in Z3PO assumes it (rewards are i.i.d. from a fixed vault). If the vault changes (new notes, corrections), the assumption breaks temporarily — the guard flag is the signal that it broke.
 
 ## Connection to Z3PO
 
