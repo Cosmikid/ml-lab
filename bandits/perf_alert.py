@@ -13,13 +13,24 @@ def log(msg):
     with open(LOG, "a") as f:
         f.write(line + "\n")
 
+def model_loaded():
+    try:
+        r = subprocess.run(['ollama', 'ps'], capture_output=True, text=True, timeout=5)
+        return 'qwen' in r.stdout or '4b' in r.stdout
+    except:
+        return False
+
 def run_speed_test():
+    if not model_loaded():
+        log('Model not loaded — skipping (will run next boot after model is warm)')
+        return None
+
     """Run speed_test.py and parse tok/s from output."""
     try:
         r = subprocess.run(
             ["python", "bandits/speed_test.py"],
             cwd=str(PROJECT),
-            capture_output=True, text=True, timeout=120
+            capture_output=True, text=True, timeout=300
         )
         output = r.stdout + r.stderr
         # Look for tok/s pattern (e.g., "11.4 tok/s" or "~11.4 tok/s")
