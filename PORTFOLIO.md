@@ -7,7 +7,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | | V1.0 (Dec 21) | V1.1 (Dec 27) |
 |---|---|---|
 | Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
-| Tools | 4 | **6** (+add_to_vault) |
+| Tools | 3 | **6** (+search_papers, +add_to_vault, +update_note) |
 | Correction eval | Not tested | **2/2 PASS** |
 | Vault self-expansion | Manual | **Automatic** (add_to_vault) |
 | Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
@@ -26,7 +26,6 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verifies math | Sympy + FACTS dict. Auto-verifies numeric answers. |
 
 ---
-
 
 ---
 
@@ -177,7 +176,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Full Record
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
-- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 27
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 28
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
