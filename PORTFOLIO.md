@@ -6,7 +6,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | | V1.0 (Dec 21) | V1.1 (Dec 27) |
 |---|---|---|
-| Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
+| Lookup path | 21.6s (ReAct) | **8-12s** (direct synthesis) |
 | Tools | 3 | **6** (+search_papers, +add_to_vault, +update_note) |
 | Correction eval | Not tested | **2/2 PASS** |
 | Vault self-expansion | Manual | **Automatic** (add_to_vault) |
@@ -56,7 +56,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
-| /ask (lookup, direct synthesis) | **~6.5 s** |
+| /ask (lookup, direct synthesis) | **~8-12 s** |
 | /quick (direct) | ~8-12 s |
 | Context window | 256K |
 | Hardware | Ryzen 7 6800U, Radeon 680M, 18 GB RAM |

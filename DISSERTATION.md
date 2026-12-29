@@ -345,7 +345,7 @@ Latency breakdown revealed that 76% of a simple vault lookup (21.6s total) was s
 | Path | Trigger | Model | Latency |
 |------|---------|-------|---------|
 | general | No vault keywords | 4B, no retrieval | ~5s |
-| lookup | Vault keyword, ≤10 words, no reasoning, no paper | 4B, pre-retrieved, temp=0 | **~6.5s** |
+| lookup | Vault keyword, ≤10 words, no reasoning, no paper | 4B, pre-retrieved, temp=0 | **~8-12s** |
 | vault | Vault keyword, >10 words, no reasoning | 4B, full ReAct | ~15-25s |
 | reasoning | Reasoning words (why, explain, compare) | R1 8B, pre-retrieved | ~76s |
 

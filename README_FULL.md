@@ -281,7 +281,7 @@ Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~10s** | Was ~75s CPU |
 | Total agent /ask (4B) | **~10–15s** | ReAct loop, 5–6 steps, GPU |
-| Total lookup (4B, direct synthesis) | **~6.5s** | No ReAct. Pre-retrieved context, single call. |
+| Total lookup (4B, direct synthesis) | **~8-12s** | No ReAct. Pre-retrieved context, single call. |
 
 ### GPU Status
 
