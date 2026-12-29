@@ -192,6 +192,10 @@
 
 # Log
 
+## [2026-12-29] ingest | Name.md
+- Added Topic
+- Backlink: → Links
+
 ## [2026-12-28] ingest | EXP3.md
 - Added Adversarial bandit (Module 1 extension)
 - Backlink: → Thompson_Sampling, UCB1

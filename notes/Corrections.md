@@ -23,3 +23,4 @@ EOF
 - [2026-12-15 02:31] Q: For the Pi, top-3 retrieval, no thinking mode, 8 GB RAM, 32 GB SD card ext4 | A: (correction logged)
 - [2026-12-27 23:16] Q: What was the A2C wall time? | A: No, that's wrong. The A2C wall time was actually 48 seconds, not what you said.
 - [2026-12-27 23:17] Q: What is the 4B inference speed? | A: Actually, the 4B inference speed is 11.4 tokens per second.
+> [2026-12-29] User corrected: wrong → right
