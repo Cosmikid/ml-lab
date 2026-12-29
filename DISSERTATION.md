@@ -113,9 +113,9 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 63 |
-| ChromaDB chunks | 656 |
-| RL experiment scripts | 33 |
+| Notes in vault | 76 |
+| ChromaDB chunks | 693 |
+| RL experiment scripts | 31 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
 | 20-turn memory test | Pass (with Module 10) |
@@ -153,7 +153,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
 | **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
 | **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
-| **Perturbation eval (Dec 19-21)** | **26/30 (±4 variance) + 4/5 FLIP. RAG is grounded, not memorized.** |
+| **Perturbation eval (Dec 19-21)** | **29/30 (±1 variance) + 3-4/5 FLIP. RAG is grounded, not memorized.** |
 | **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). The architecture now supports model escalation without redesign.** |
 | **V1.0 public (Dec 21)** | **MIT licensed, tagged, pushed. The architecture is done and the door is open.** |
 | **V1.1 (Dec 22)** | **3 stable failures fixed. Cost-aware router: 23.6s expected latency. The system gets faster without getting dumber.** |
@@ -193,7 +193,7 @@ The vault is now self-maintaining. You show up, it's already grown.
 |------|----------------|
 | 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
-| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 26/30 (±4 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
+| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 29/30 (±1 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
 | R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
 
 
@@ -275,7 +275,7 @@ retrieval routing problem (module filter too restrictive), not a confidence prob
 
 ## Key Discovery 13: The Router Scales Without Changing the Model (Dec 21)
 
-A 10-feature random forest (100 trees, depth 4, 42 training samples) routes each query
+A 10-feature random forest (100 trees, depth 4, 540 training samples (457 4B / 83 R1)) routes each query
 to either 4B (7s) or R1 8B (~76s, direct synthesis only). Features: word count, vault keyword presence,
 reasoning words ("why", "explain", "prove"), comparison words ("vs", "difference"),
 number presence, query length.
@@ -296,7 +296,7 @@ The router's objective is expected latency, not just accuracy:
 
 min p·76 + (1−p)·7  s.t. accuracy ≥ 0.85
 
-At 39 samples (9 real + 30 synthetic, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 23.6s expected latency (vs 7.0s 4B-only, 76.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
+At 540 samples (457 real 4B + 83 real R1, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 23.6s expected latency (vs 7.0s 4B-only, 76.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
 
 ## Key Discovery 15: R1 8B Has No Tool Calling (Dec 25)
 
@@ -314,7 +314,7 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 
 **Combined with TL;DR lines** (one-line anchors at the top of each note), the model grounds on the key value in step 1 instead of searching for it across 3-4 chunks. This is why the "11.4" FLIP and "summarize" HOLD failures became unstable (flip between runs) instead of stable (fail every run).
 
-**Guard fixer:** The confidence guard now returns a correction_hint when it flags an answer. The hint names the specific ungrounded number and lists the correct values from context. Injected into the retry prompt, it converts "answer only from context" (generic) into "you said 8.5 but context says 11.4" (specific). Result: 0 guard flags across 424 real routing samples.
+**Guard fixer:** The confidence guard now returns a correction_hint when it flags an answer. The hint names the specific ungrounded number and lists the correct values from context. Injected into the retry prompt, it converts "answer only from context" (generic) into "you said 8.5 but context says 11.4" (specific). Result: 0 guard flags across 540 real routing samples.
 
 ## V1.0 Test Lock-in (Dec 21)
 

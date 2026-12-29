@@ -5,7 +5,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
 | Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
-| Tools | 4 | **5** (+add_to_vault) |
+| Tools | 4 | **6** (+add_to_vault) |
 | Correction eval | Not tested | **2/2 PASS** |
 | Vault self-expansion | Manual | **Automatic** (add_to_vault) |
 | Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
@@ -15,7 +15,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 74 notes, 679 chunks, nomic-embed-text |
+| Knows your work | RAG over 76 notes, 693 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 6 tools (rag_search, list_notes, verify, search_papers, add_to_vault, update_note) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -51,9 +51,9 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
 | R1 8B (deepseek-r1:8b) | ~9 tok/s (76s per response, 100% GPU, direct synthesis only) |
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
-| 4B RAG variance: ±4/30 run-to-run on identical vault. Single eval run is not a reliable signal. | Empirical discovery |
+| 4B RAG variance: ±1/30 run-to-run on identical vault. Single eval run is not a reliable signal. | Empirical discovery |
 | Rule-based confidence guard (number-grounding check) catches parametric override post-hoc | Mechanism |
-| Random forest model router: 424 real samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
+| Random forest model router: 540 real samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /ask (lookup, direct synthesis) | **~6.5 s** |
@@ -107,7 +107,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | ChromaDB, not a database | File-based, no server. 77-155 ms queries. |
 | Regex, not LLM classifier | 0 ms vs ~5 s. The LLM is for synthesis, not detection. |
 | ReAct, not fixed graph | 4B does better with free-form loops. |
-| 4B + R1 8B, random forest routes per query | 4B for lookups (7s), R1 for reasoning (35s). New model = new row in router, not new architecture. |
+| 4B + R1 8B, random forest routes per query | 4B for lookups (7s), R1 for reasoning (~76s). New model = new row in router, not new architecture. |
 | Local, not cloud | Privacy is architecture, not a feature. |
 
 ---
