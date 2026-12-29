@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-28 — V1.3. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
+Last updated: 2026-12-28 — V1.3. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -9,7 +9,7 @@ A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, R
 
 ## The Story
 
-[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 20.
+[**The Z3PO Dissertation**](DISSERTATION.md) — the full arc, Nov 11 → Dec 28.
 
 [From Blockchain to Machine Learning Local Silicon](STORY.md)
 
@@ -22,13 +22,14 @@ A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, R
 
 | Component | Version | Location |
 |-----------|---------|----------|
-| Python | 3.14 (ml-lab), 3.12 (OpenWebUI) | system |
-| Ollama | 0.40.26 | `~/.ollama` |
-| OpenWebUI | v0.13.5 | `~/openwebui/` |
+| Python | 3.14 | system |
+| Ollama | 0.40.26 | systemd |
+| Swagger (FastAPI docs) | built-in | http://localhost:8000/docs |
 | numpy | latest | `ml-lab/.venv` |
 | gymnasium | latest | `ml-lab/.venv` |
 | torch | latest (CPU) | `ml-lab/.venv` |
 | chromadb | 1.5.9 | `ml-lab/.venv` |
+| duckdb | latest | `ml-lab/.venv` |
 
 ### Workflow Scripts
 
@@ -46,28 +47,25 @@ A sandbox for testing ML pipelines on an AMD Rembrandt mini PC (Ryzen 7 6800U, R
 # Managed by systemd (sudo systemctl edit ollama):
 #   Environment="OLLAMA_VULKAN=1"
 #   Environment="OLLAMA_IGPU_ENABLE=1"
-#   Environment="OLLAMA_KEEP_ALIVE=5m"
+#   Environment="OLLAMA_CONTEXT_LENGTH=8192"
+#   Environment="OLLAMA_KEEP_ALIVE=30m"
 #   Environment="OLLAMA_HOST=127.0.0.1"
+#   Environment="OLLAMA_MAX_LOADED_MODELS=3"
+#   Environment="LLAMA_ARG_CACHE_RAM=0"
 
 sudo systemctl start ollama
 ```
 
 > **Note:** The Radeon 680M (gfx1035) runs 100% GPU via Vulkan (Dec 13). ~11.4 tok/s on 4B. See [GPU-Issue.md](notes/GPU-Issue.md).
 
-### Launch OpenWebUI (Z3PO + RAG)
+
+### RAG API (FastAPI + Swagger)
+
+Started by `start-z3po.sh`. Access at **http://localhost:8000/docs**.
 
 ```bash
-~/projects/ml-lab/start-webui.sh
-```
-
-→ **http://localhost:8080** (admin login)
-
-### Launch RAG API (FastAPI)
-
-```bash
-cd ~/projects/ml-lab
-source .venv/bin/activate
-uvicorn app:app --host 0.0.0.0 --port 8000
+# Manual (if needed):
+cd ~/projects/ml-lab && source .venv/bin/activate && uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
 ### Run the Epsilon-Greedy Agent
@@ -94,86 +92,79 @@ python reinforce_cartpole.py
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  AMD Ryzen 7 6800    │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  Ollama (qwen3.5:4b, nomic-embed-text)                      │
-│       │                                                     │
-│       ▼                                                     │
-│  OpenWebUI v0.13.5 (port 8080)                              │
-│       │                                                     │
-│       ├── Knowledge (RAG)                                   │
-│       │     ├── notes/ (76 .md files, flat)                 │
-│       │     ├── embed.py (chunk 600 chars, paragraph-aware  │
-│       │     │   + nomic-embed-text 768-dim)                 │
-│       │     ├── ChromaDB (file-based, checkpoints/vector_db)│
-│       │     ├── retrieve.py (top-5 chunks)                  │
-│       │     ├── generate.py (context → Z3PO → answer)       │
-│       │     └── Agent loop (ReAct) — /ask → run_react()     │
-│       │                                                     │
-│       ├── Memory (Module 8 — built)       │
-│       │     ├── memory.py (two-buffer rolling summary)      │
-│       │     ├── sessions collection in ChromaDB             │
-│       │     └── Cross-session retrieval at session start    │
-│       │                                                     │
-│       ├── Z3PO (ReAct agent loop — /ask → run_react, Dec 7) │
-│       └── /quick (direct Ollama, no RAG, no ReAct, think)   │
-│                                                             │
-│  Notes vault (~/projects/ml-lab/notes/)                     │
-│       │                                                     │
-│       ├── EpsilonGreedy.md                                  │
-│       ├── Thompson_Sampling.md                              │
-│       ├── ucb1.py (in bandits/)                             │
-│       ├── Markov Decision Process.md                        │
-│       ├── gridworld_value_iteration.md                      │
-│       ├── MonteCarlo.md                                     │
-│       ├── TD_Learning.md                                    │
-│       ├── PolicyGradients.md                                │
-│       ├── PyTorch.md                                        │
-│       ├── a2c_cartpole.md                                   │
-│       ├── ppo_cartpole.md                                   │
-│       ├── Q_Learning.md                                     │
-│       ├── Pendulum.md                                       │
-│       ├── TransformerAttention.md                           │
-│       ├── LLM_Agents.md                                     │
-│       ├── z3po-api.md / z3po-api-startup.md /               │
-│       │   z3po-api-session.md                               │
-│       ├── index.md (catalog)                                │
-│       ├── log.md (changelog, newest first)                  │
-│       ├── NOTES.md / CHANGELOG.md                           │
-│       └── GPU-Issue.md                                      │
-│                                                             │
-││  bandits/ (31 .py + router.pkl)                      │
-│       │                                                     │
-│       ├── epsilon_greedy.py (standalone, CPU)               │
-│       ├── ucb1.py (standalone, CPU)                         │
-│       ├── thompson_sampling.py (standalone, CPU)            │
-│       ├── reinforce_cartpole.py (REINFORCE, CPU)            │
-│       ├── a2c_cartpole.py (custom A2C, CPU)                 │
-│       ├── a2c_sb3.py (SB3 A2C, CPU)                         │
-│       ├── ppo_cartpole.py (custom PPO, CPU)                 │
-│       ├── dqn_cartpole.py (SB3 DQN, CPU)                    │
-│       ├── q_learning_cartpole.py (tabular Q, CPU)           │
-│       ├── gridworld_value_iteration.py (CPU)                │
-│       ├── monte_carlo_gridworld.py (MC, CPU)                │
-│       ├── pendulum_a2c.py (SB3 A2C, CPU)                    │
-│       ├── pendulum_sac.py (SB3 SAC, CPU)                    │
-│       ├── speed_test.py (benchmark, CPU)                    │
-│       ├── embed.py (RAG ingestion)                          │
-│       ├── retrieve.py (RAG retrieval)                       │
-│       ├── generate.py (RAG generation)                      │
-│       ├── tool_call.py (Module 7.1: tool call)
-│       ├── search_papers.py (arXiv API, peer-reviewed sources)
-│       └── add_to_vault.py (arXiv ID → note → embed)              │
-│       ├── react_agent.py (Module 7.2: ReAct loop)           │
-│       └── agent_graph.py (Module 7.3: PocketFlow)           │ 
-│                                                             │
-│  Root: app.py (FastAPI agent server, port 8000)             │
-│  data → symlink to notes/                                   │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
 ```
-
-### RAG Pipeline
+┌─────────────────────────────────────────────────────────────────┐
+│  AMD Ryzen 7 6800U / Radeon 680M (gfx1035)                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  Ollama 0.40.26 (qwen3.5:4b, deepseek-r1:8b, nomic-embed-text)  │
+│       │                                                         │
+│       ▼                                                         │
+│  FastAPI + Swagger (port 8000) — http://localhost:8000/docs     │
+│       │                                                         │
+│       ├── Model Router (Module 10e — router.pkl)                │ 
+│       │     ├── general → 4B direct (~5s)                       │
+│       │     ├── lookup → 4B pre-retrieved, temp=0 (~6.5s)       │
+│       │     ├── vault → 4B full ReAct (~15-25s)                 │
+│       │     └── reasoning → R1 8B direct synthesis (~76s)       │
+│       │                                                         │
+│       ├── Knowledge (RAG)                                       │
+│       │     ├── notes/ (76 .md files, flat)                     │
+│       │     ├── embed.py (chunk 600, nomic-embed-text 768-dim)  │
+│       │     ├── retrieve.py (top-5 chunks)                      │
+│       │     ├── rerank.py (Module 10c: cross-encoder, 62ms)     │
+│       │     └── generate.py (context → model → answer)          │
+│       │                                                         │
+│       ├── Agent Loop (ReAct — /ask → run_react)                 │
+│       │     ├── 6 tools: rag_search, list_notes, verify,        │
+│       │     │   search_papers, add_to_vault, update_note        │
+│       │     └── MAX_STEPS=8                                     │
+│       │                                                         │
+│       ├── Memory (Module 8)                                     │
+│       │     ├── memory.py (two-buffer rolling summary)          │
+│       │     ├── sessions collection in ChromaDB                 │
+│       │     └── Cross-session retrieval at session start        │
+│       │                                                         │
+│       ├── Self-Correction (Module 9)                            │
+│       │     ├── detect_correction() → Corrections.md → re-embed │
+│       │     └── test_correction.py (2/2 integration)            │
+│       │                                                         │
+│       ├── Decision Logging (Module 10)                          │
+│       │     ├── detect_decision() → Decisions.md → re-embed     │
+│       │     └── Pinned Facts (Module 10b) → Pinned.md → sysprompt│
+│       │                                                        │
+│       ├── Confidence Guard (Module 10d — guard.py)             │
+│       │     ├── Number-grounding check post-answer             │
+│       │     ├── correction_hint on flag → retry                │
+│       │     └── 3× sample_weight in router retrain             │
+│       │                                                        │
+│       └── Automation Suite (Dec 28)                            │
+│             ├── Session resumption, thermal watchdog           │
+│             ├── Auto-embed, auto-retrain router                │
+│             ├── Weekly digest, performance alert               │
+│             └── Nightly arXiv watcher                          │
+│                                                                │
+│  Notes vault (~/projects/ml-lab/notes/)                        │
+│       ├── 76 .md files (index.md, log.md, [[wikilinks]])       │
+│       ├── Decisions.md, Pinned.md, Corrections.md              │
+│       └── GPU-Issue.md, Confidence_Guard.md, etc.              │
+│                                                                │
+│  bandits/ (31 .py + router.pkl)                                │
+│       ├── RL: epsilon_greedy, ucb1, thompson, reinforce,       │
+│       │   a2c (custom+SB3), ppo, dqn, q_learning, gridworld,   │
+│       │   monte_carlo, pendulum_a2c, pendulum_sac              │
+│       ├── RAG: embed, retrieve, generate, rerank, guard        │
+│       ├── Agent: tool_call, react_agent, agent_graph           │
+│       ├── Eval: speed_test, perturb, test_perturbation,        │
+│       │   test_correction, test_memory, test_quality           │
+│       └── Tools: search_papers, add_to_vault, verify,          │
+│           LinUCB, EXP3, annotate                               │
+│                                                                │
+│  Root: app.py (FastAPI + Swagger, port 8000)                   │
+│  data → symlink to notes/                                      │
+│                                                                │
+└────────────────────────────────────────────────────────────────┘
+```
 
 ```
 notes/*.md (76 files, flat)
@@ -182,7 +173,7 @@ notes/*.md (76 files, flat)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
-> **Note (Dec 7):** The `/ask` endpoint uses `route()` to pick: general questions → direct Ollama (~8s), vault questions → ReAct loop (~12-15s). The fixed pipeline still works via `generate.py` directly.
+> **Note (Dec 27):** The `/ask` endpoint uses a 4-path router (general/lookup/vault/reasoning). General → direct Ollama (~5s). Lookup → pre-retrieved, single call (~6.5s). Vault → full ReAct (~15-25s). Reasoning → R1 8B direct synthesis (~76s). The fixed pipeline still works via `generate.py` directly.
 ```
 
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
@@ -280,8 +271,10 @@ Measured on AMD Ryzen 7 6800U, 8 threads, 4B on Vulkan (100% GPU, Dec 13).
 | nomic-embed-text | **0.8–2.1s** per chunk | One-time cost during embed |
 | ChromaDB retrieve | **77–155ms** | Instant |
 | Total RAG (4B) | **~10s** | Was ~75s CPU |
-| Total agent /ask (4B) | **~10–15s** | ReAct loop, 5–6 steps, GPU |
-| Total lookup (4B, direct synthesis) | **~8-12s** | No ReAct. Pre-retrieved context, single call. |
+| Total agent /ask (4B) | **~15–25s** | ReAct loop, 6–8 steps, GPU |
+| Total lookup (4B) | **~6.5s** | No ReAct. Pre-retrieved context, single call, temp=0. |
+| Total /quick (4B) | **~8–12s** | One call, no retrieval. |
+| Total reasoning (R1 8B) | **~76s** | Direct synthesis, pre-retrieved, think=False. |
 
 ### GPU Status
 
@@ -297,12 +290,12 @@ See [GPU-Issue.md](notes/GPU-Issue.md) for full diagnostic log.
 
 ### Model Selection
 
-| Model | Speed | Use Case |
-|-------|-------|----------|
-| **qwen3.5:4b** | ~11.4 tok/s | **Default for Z3PO** (interactive) |
-| qwen3.5:9b | ~39s | 100% GPU. iGPU compute ceiling. Parked. |
-| qwen3:14b (4-bit) | **~60s** | 100% GPU. iGPU compute ceiling. Parked. |
-| **deepseek-r1:8b** | **~9 tok/s (~76s)** | **Reasoning model. Direct synthesis only (no tool calling). Routed by random forest.** |
+| Model | Speed | Path | Use Case |
+|-------|-------|------|----------|
+| **qwen3.5:4b** | ~11.4 tok/s | lookup, vault (ReAct), general | **Default. RAG + tool calling.** |
+| qwen3.5:9b | ~39s | — | 100% GPU. iGPU compute ceiling. Parked. |
+| qwen3:14b (4-bit) | ~60s | — | 100% GPU. iGPU compute ceiling. Parked. |
+| **deepseek-r1:8b** | ~9 tok/s | reasoning | **Multi-step reasoning. Direct synthesis only (no tool calling).** |
 
 ---
 
@@ -763,9 +756,12 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 
 | **7** | **LLM Agents & Tool Use** | Tool Calling, ReAct, PocketFlow Graph, Node/Edge/Store | The agent decides its own steps. A pipeline + one conditional edge = an agent. | ✅ Complete |
 | **8** | **Memory & Context Management** | Rolling Summary, Sliding Window, Session Store, Forgetting | The agent remembers across conversations. Compress the past, keep the present sharp. | ✅ Validated |
-| **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. Wrong answer -> correction -> auto-log -> next retrieval pulls the fix. | ✅ Built |
+| **9** | **Self-Correction** | Detect, Auto-Log, Confirm, Feedback Loop | The agent gets better with every conversation. Wrong answer -> correction -> auto-log -> next retrieval pulls the fix. | ✅ Proven (2/2 integration) |
 | **10** | **Decision Logging** | detect_decision(), auto_log_decision(), Decisions.md | Decisions survive summarization. User states constraint → auto-logged to vault → retrieval finds it. | ✅ Live |
 | **10b** | **Pinned Facts** | detect_pin(), auto_log_pin(), Pinned.md | Always-injected constraints. Identity, hard rules. Structurally immune to summarization. | ✅ Live |
+| **10c** | **Cross-Encoder Reranker** | ms-marco-MiniLM-L6-v2, 62ms CPU, 16-point separation gap | Ranking failure mode solved. Relevant vs irrelevant is now unambiguous. | ✅ Live |
+| **10d** | **Confidence Guard** | guard.py: number-grounding check, correction_hint on flag | Catches parametric override post-hoc. 0 flags / 540 samples. | ✅ Live |
+| **10e** | **Model Router** | Random forest (router.pkl), 10 features, 4-path routing | 4B / R1 / lookup / general. New model = new row. Cost-aware: 23.6s expected latency. | ✅ Live |
 
 ### Practical Plan
 
@@ -780,8 +776,13 @@ Based on the works of Zachary Huang (Microsoft Research AI Frontiers, LLM Agents
 
 | #7 LLM Agents | Tool Calling, ReAct, PocketFlow Graph | `tool_call.py`, `react_agent.py`, `agent_graph.py` | ✅ Done |
 | #8 Memory | Rolling summary buffer, session store in ChromaDB, cross-session retrieval | `memory.py` | ✅ Validated |
-| #9 Self-Correction | detect_correction() + auto_log_correction() in app.py | `app.py` | ✅ Built |
+| #9 Self-Correction | detect_correction() + auto_log_correction() + test_correction.py | `app.py`, `test_correction.py` | ✅ Proven (2/2) |
 | #10 Decision Logging | detect_decision() + auto_log_decision() + Decisions.md | `app.py` | ✅ Live |
+| #10b Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md → system prompt | `app.py` | ✅ Live |
+| #10c Reranker | Cross-encoder reranker (ms-marco-MiniLM-L6-v2) | `rerank.py` | ✅ Live |
+| #10d Confidence Guard | Number-grounding check + correction_hint | `guard.py` | ✅ Live |
+| #10e Model Router | Random forest, 4-path routing, cost-aware | `router.pkl` | ✅ Live |
+| #11 Automation Suite | Session resumption, thermal watchdog, auto-embed, auto-retrain, weekly digest, perf alert, arXiv watcher | `automation/` | ✅ Live (Dec 28) |
 
 ### Z3PO ↔ RL Mapping
 
@@ -845,6 +846,10 @@ _What's novel vs. what's implemented from published work._
 | Rule-based confidence guard (number-grounding) catches parametric override post-hoc | Mechanism | If answer's numbers aren't in retrieved context → flag. Catches the exact failure mode of Key Discovery 10. |
 | Random forest model router: 540 samples, 10 features, 4B vs R1 per query. New model = new row. | Mechanism | Model escalation without architecture redesign. The router is the scaling story. |
 | R1 8B has no tool calling (chat template lacks tool-call tokens). Direct-synthesis path: pre-retrieved context, no ReAct, think=False. | Empirical discovery + mechanism | Ollama 0.40.26 stricter parser exposed it. 169s → 76s with think=False. The router's second dimension: model AND path. |
+| Lookup path: 76% of a vault lookup was the model deciding to call rag_search. 4th routing path skips ReAct for ≤10-word queries. 21.6s → 6.5s. | Empirical discovery + mechanism | Latency breakdown revealed the tax. The fix is routing, not model speed. |
+| Temperature=0 on final synthesis: perturbation variance ±4 → ±1. Zero cost. The vault is the source of truth — no benefit to sampling diversity on a retrieval-grounded answer. | Empirical discovery | Combined with TL;DR anchor lines, stable failures became unstable instead of permanent. |
+| Guard as router reward function: guard-flagged rows get 3× sample_weight in rf.fit(). The router learns from confirmed errors at 3× the rate. One line in retrain_router.py. | Mechanism | The loop is closed: query → route → answer → guard → FLAG → weighted retrain → sharper router. No new architecture. |
+| Automation suite: 8 modules (session resumption, thermal watchdog, auto-embed, auto-retrain, weekly digest, performance alert, auto-extend vault, nightly arXiv watcher). The vault is self-maintaining. | Mechanism | Built and tested in one morning. Zero maintenance. You show up, it's already grown. |
 
 "I didn't invent a new algorithm. I identified four failure modes not documented anywhere — rolling summaries dropping decisions, 4B models garbling scientific notation, Ollama runner selection silently disabling GPU acceleration, and distill models lacking tool-call tokens in their chat template — and engineered specific fixes for each under a hardware constraint. The contribution is the failure-mode identification and the mitigation design, not the underlying patterns."
 
@@ -912,13 +917,14 @@ _What's novel vs. what's implemented from published work._
 │   ├── embed.py              # RAG: chunk + embed + upsert
 │   ├── retrieve.py           # RAG: query ChromaDB
 │   ├── generate.py           # RAG: context → Ollama → answer
-|│   │   │   search_papers.py      # arXiv API, peer-reviewed sources
-|│   │   │   add_to_vault.py       # arXiv ID → note → embed
-|│   │   │   LinUCB.py             # Contextual bandit (ridge regression)
-|│   │   │   EXP3.py               # Adversarial bandit (exponential weights)
+│   ├── search_papers.py      # arXiv API, peer-reviewed sources
+│   ├── add_to_vault.py       # arXiv ID → note → embed
+│   ├── LinUCB.py             # Contextual bandit (ridge regression)
+│   ├── EXP3.py               # Adversarial bandit (exponential weights)
 │   ├── memory.py               # Module 8: two-buffer rolling summary
 │   ├── test_memory.py          # Module 8: 31-turn integration test
 │   ├── test_quality.py         # Quality test: checks specific values in answers
+│   ├── test_correction.py    # Module 9 integration test (2/2)
 │   ├── tool_call.py          # Module 7.1: tool call
 │   ├── react_agent.py        # Module 7.2: ReAct loop
 │   └── agent_graph.py        # Module 7.3: PocketFlow
@@ -965,13 +971,19 @@ _What's novel vs. what's implemented from published work._
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadn't caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 | Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
 | Perturbation eval (Dec 19-21) | 29/30 (±1 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
-| R1 8B + Random Forest Router (Dec 21) | Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). New model = new row, not new architecture. |
+| V1.0 public (Dec 21) | MIT licensed, tagged, pushed. The architecture is done and the door is open. |
+| V1.1 (Dec 22) | 3 stable failures fixed. Cost-aware router: 23.6s expected latency. The system gets faster without getting dumber. |
 | Mesa/RADV driver upgrade (Dec 25) | 8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up. |
-| R1 tool calling broken (Dec 25) | deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). |
-
+| R1 tool calling broken (Dec 25) | deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s. |
+| Chunk size experiment (Dec 26) | 400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed. |
+| V1.1 lock-in (Dec 27) | 29/30 (±1 variance), 0 guard flags (540 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2. |
+| Lookup path (Dec 27) | 76% of a simple vault lookup was the model "deciding" to call rag_search. 4th routing path skips ReAct for short queries. 21.6s → 6.5s (3.3× speedup). |
+| Temperature=0 + Guard Fixer (Dec 27) | Perturbation variance ±4 → ±1. Guard returns correction_hint naming the specific ungrounded number. 0 flags across 540 samples. |
+| Automation suite (Dec 28) | 8/8 parked items built and live. The vault now grows, embeds, commits, and reports itself. One box, zero maintenance. |
+| Guard as router reward (Dec 28) | Guard-flagged rows get 3× sample_weight in rf.fit(). The router learns from confirmed errors at 3× the rate. The loop is closed. |
 | Module 8 live test (Dec 10) | 20-turn session: rolling summary did NOT preserve planted decisions. Fix: auto-log decisions to vault (Option C). |
 | Open Book Experiment complete (Dec 10) | 5/5 correct + ball & bat with thinking mode = $0.05. 4B math is sound with thinking budget. |
-| Self AI business plan (Dec 10) | Five defensible "self" claims. Distribution: GitHub \u2192 AMI \u2192 hardware bundle. GPU unlock is the gate. |
+| Self AI business plan (Dec 10) | Five defensible "self" claims. Distribution: GitHub → AMI → hardware bundle. GPU unlock is the gate. |
 > One box. One agent. No cloud. No subscription. Just code and silicon.
 
 
@@ -1071,3 +1083,29 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | Memory | PASS (3-4/4 facts, cross-session) |
 
 **Bugs fixed this session:** 3 runtime (EOF in dqn_cartpole.py, dead return in react_agent.py, format_context in retrieve.py), 25 ruff auto-fixes, .flipbak backup/restore in perturb.py.
+
+## V1.1 Test Lock-in (Dec 27)
+
+| Test | Score |
+|------|-------|
+| Perturbation | **29/30 (±1)** |
+| Guard | **0 / 540 samples** |
+| FLIP | 3-4/5 |
+| Quality | 17/18 |
+| Memory | PASS |
+| Correction (integration) | **2/2** |
+| Tools | **6** |
+| Router paths | **4** |
+
+## V1.3 Test Lock-in (Dec 28)
+
+| Test | V1.0 | V1.3 |
+|------|------|------|
+| Perturbation | 26/30 (±4) | **29/30 (±1)** |
+| Guard | Regular flags | **0 / 540 samples** |
+| FLIP | 3-4/5 | 3-4/5 |
+| Quality | 17/18 | 17/18 |
+| Memory | PASS | PASS |
+| Correction (integration) | — | **2/2** |
+| Tools | 3 | **6** |
+| Router paths | 2 | **4** |
