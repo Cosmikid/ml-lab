@@ -1,6 +1,6 @@
 # Z3PO — Stuff to Do
 
-_Last updated: Dec 28, 2026_
+_Last updated: Dec 29, 2026_
 
 ## Done (Dec 27)
 
@@ -104,7 +104,6 @@ _Last updated: Dec 28, 2026_
 | # | What | Why | When |
 |---|------|-----|------|
 | 24 | 14B quantized (Q4_K_M) on 18 GB | Would fit in RAM. Test when Mesa/RADV improves. | When Ollama ships better gfx1035 14B support |
-| 45 | Tag V1.2 | 1 min | ✅ Done (Dec 28) |
 | 25 | Fine-tune router with real usage data | 540 samples now (457 4B / 83 R1). Well past 100 threshold. | Next session |
 | 26 | Multi-model: add 1B for trivial lookups | Single-fact lookups in 2s. | When curious |
 | 27 | DuckDB analysis pipeline | Query routing_log.csv: latency by model, pass rate by module. | When 500+ samples |
@@ -119,8 +118,8 @@ _Last updated: Dec 28, 2026_
 
 | Metric | Value |
 |--------|-------|
-| Notes | 76 |
-| Chunks | 693 |
+| Notes | 77 |
+| Chunks | 694 |
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
 | Router | router.pkl (540 real samples, 457 4B / 83 R1) |
