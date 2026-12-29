@@ -24,7 +24,7 @@ _Last updated: Dec 28, 2026_
 - [x] start-z3po.sh: z3po-status appended after "Z3PO is online"
 - [x] KVBits.md parked note (2KB int4 KV cache, NVIDIA-only, parked)
 - [x] Feynman.md parked note (Companion research agent, different domain)
-- [x] V1.1 lock-in: 28/30, guard 0 flags (424 samples), variance 25-28
+- [x] V1.1 lock-in: 29/30, guard 0 flags (540 samples), variance 25-28
 
 - [x] Latency breakdown (time.time() in run_react) → revealed 16.4s step-1 waste
 - [x] 4-path router: general/lookup/vault/reasoning (lookup = 6.5s direct synthesis)
@@ -42,8 +42,8 @@ _Last updated: Dec 28, 2026_
 
 | Test | V1.0 (Dec 21) | V1.1 (Dec 27) |
 |------|---------------|---------------|
-| Perturbation | 26/30 (±4 variance) | **28/30 (±1 variance)** |
-| Guard flags | Regular | **0 / 424 samples** |
+| Perturbation | 26/30 (±4 variance) | **29/30 (±1 variance)** |
+| Guard flags | Regular | **0 / 540 samples** |
 | FLIP | 3-4/5 | 3-4/5 |
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
@@ -105,25 +105,13 @@ _Last updated: Dec 28, 2026_
 |---|------|-----|------|
 | 24 | 14B quantized (Q4_K_M) on 18 GB | Would fit in RAM. Test when Mesa/RADV improves. | When Ollama ships better gfx1035 14B support |
 | 45 | Tag V1.2 | 1 min | ✅ Done (Dec 28) |
-| 25 | Fine-tune router with real usage data | 540 samples now (330 4B, 64 R1). Well past 100 threshold. | Next session |
+| 25 | Fine-tune router with real usage data | 540 samples now (457 4B / 83 R1). Well past 100 threshold. | Next session |
 | 26 | Multi-model: add 1B for trivial lookups | Single-fact lookups in 2s. | When curious |
 | 27 | DuckDB analysis pipeline | Query routing_log.csv: latency by model, pass rate by module. | When 500+ samples |
 | KVBits | 2KB int4 KV cache (NVIDIA-only) | Solves serving throughput, not single-stream iGPU compute. | When 9B+ or batch serving |
 | Feynman | Companion research agent | Different domain. search_papers covers the citation use case. | When multi-step lit review needed |
 
-### Automation (Parked)
-
-| # | What | Effort | Why it's cool | When |
-|---|------|--------|---------------|------|
-| 37 | **Nightly arXiv watcher** — cron job checks 3 topics (RL, local LLMs, iGPU inference), adds new papers as TL;DR notes to vault | 45 min | Vault grows overnight while you sleep. Wake up to 2-3 new notes. | After search_papers has 10+ calls logged |
-| 38 | **Auto-retrain router** — when routing_log.csv hits 750/1000 samples, retrain + swap router.pkl automatically | 20 min | The router gets smarter with every query. No manual retrain. | 470 now → 750 (~2 weeks at 20 q/day) |
-| 39 | **Weekly digest** — Sunday night: new notes, corrections, decisions, routing stats, eval score. Prints to terminal + writes to notes/Weekly.md | 30 min | "Here's what Z3PO learned this week." The vault is a living document. | After 37 |
-| 40 | **Thermal watchdog** — if GPU > 85°C, log warning + auto-reduce Ollama concurrency. If > 90°C, pause inference. Log duration above threshold. | 15 min | Protects the hardware. No more "why did the eval take 2x as long?" | QoL |
-| 41 | **Auto-embed on vault edit** — debounced: if a .md file in notes/ changes, wait 30s, then embed + commit. No manual `book` command needed. | 20 min | The vault stays fresh without ritual. | QoL |
-| 42 | **Session resumption prompt** — on `z3po` boot, reads last session summary + Decisions.md + last 3 Corrections.md. Prints: "Here's where we left off." | 15 min | Z3PO feels like a continuing assistant, not a stateless API. | QoL |
-| 43 | **Auto-extend vault from repeated search_papers** — if the model calls search_papers 3+ times on the same topic across sessions, auto-add a TL;DR note | 30 min | The vault learns what you keep asking about. Self-curating. | After 37 |
-| 44 | **Performance regression alert** — weekly (Sunday, alongside #39) speed_test.py. If tok/s drops >10% from baseline, log warning + check driver version. | 20 min | Catches Mesa/RADV regressions before you notice. Same pattern as the Dec 25 driver upgrade. | After 40 |
-
+> All automation items (37–44) shipped Dec 28. See Dissertation.
 
 ---
 
@@ -136,7 +124,7 @@ _Last updated: Dec 28, 2026_
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
 | Router | router.pkl (540 real samples, 457 4B / 83 R1) |
-| Perturbation | 28/30 (±1 variance) |
+| Perturbation | 29/30 (±1 variance) |
 | Quality | 17/18 |
 | FLIP | 3-4/5 |
 | Memory | PASS |
@@ -150,10 +138,9 @@ _Last updated: Dec 28, 2026_
 
 ## Session Handoff Notes (Dec 27)
 
-- **V1.1 locked in.** 28/30, 0 guard flags, variance range tightened from ±4 to ±1.
+- **V1.1 locked in.** 29/30, 0 guard flags, variance range tightened from ±4 to ±1.
 - **search_papers live.** arXiv API, 4th tool. Model calls it for citations not in vault.
 - **Three-path router live.** General questions skip ReAct entirely (~5s vs ~15s).
 - **Guard is a fixer now.** correction_hint tells the model which numbers are wrong.
 - **Temperature=0 on final answer.** Biggest single variance fix.
-- **Next session:** router retrain (540 samples), 1B model for trivial lookups, DuckDB analysis pipeline.
-- **Router retrain ready.** 424 real samples, well past the 100 threshold.
+- **Router retrain ready.** 540 real samples, well past the 100 threshold.
