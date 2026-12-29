@@ -415,3 +415,22 @@ post-hoc. It's a well-behaved Swiss Army knife, not a golem. The system
 improves because the user corrects it, not because it optimizes itself.
 That distinction is the whole design.
 EOF   
+
+## The Vault IS the Weight Update
+
+| Standard ML Concept | Z3PO Equivalent |
+|---|---|
+| Weight update (SGD step) | `update_note()` / `auto_log_correction()` — one targeted edit to the vault |
+| Learning rate | Chunk size (600 chars) — how much context one "step" can affect |
+| Gradient | The user's correction ("no, that's wrong") — the error signal |
+| Loss function | Guard flag (number not grounded in context) |
+| Overfitting | A note so specific it only helps one query (the FLIP eval catches this) |
+| Regularization | TL;DR lines (force generalization across queries) |
+| Fine-tuning | Rewriting a vault note's TL;DR to fix a specific failure mode |
+| Catastrophic forgetting | Rolling summary dropping decisions (fixed by Module 10) |
+| Experience replay | Re-embed after every correction (the new value is immediately retrievable) |
+| Inference | RAG retrieval + 4B synthesis |
+| Training data | The 76 notes (not a dataset — a curated, git-versioned knowledge base) |
+
+"I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads."
+EOF   
