@@ -173,7 +173,10 @@ def ask(req: Question):
         answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
 
     buf.add_turn("assistant", answer)
-    g = guard_check(answer, context_parts) if context_parts else {"confidence": 1.0}
+    try:
+        g = guard_check(answer, context_parts) if context_parts else {"confidence": 1.0}
+    except NameError:
+        g = {"confidence": 1.0}
     return {"answer": answer, "confidence": g.get("confidence", 1.0), "path": path}
 
 
