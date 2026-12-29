@@ -243,7 +243,7 @@ Identical queries, identical vault, identical model produce different answers ac
 Measured variance: ±4/30 on the 30-pair perturbation eval over 5 consecutive runs
 (21, 25, 25, 21, 25). FLIP oscillates 3-4/5. Quality oscillates 15-17/18.
 
-Stable failures (every run): 8.5, summarize — parametric-override class.
+Stable failures (every run): 8.5, summarize _(pre-Mesa; "11.4" replaced "8.5" after Dec 25)_ — parametric-override class.
 0.50 and 39 were fixed by the module-retry mechanism (Dec 21): the model now retries
 without a module filter when it says 'not found,' and finds the correct chunk.
 
@@ -327,26 +327,14 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 
 ## V1.1 Test Lock-in (Dec 27)
 
-| Test | V1.0 (Dec 21) | V1.1 (Dec 27) |
-|------|---------------|---------------|
-| FLIP | 3-4/5 | 3-4/5 |
-| Perturbation | 26/30 (±4 variance) | **28/30 (±1 variance)** |
-| Quality | 17/18 | 17/18 |
-| Memory | PASS | PASS |
-| Guard flags | Regular | **0 / 470 samples** |
-| Perturbation | 26/30 (±4 variance) |
-| Guard | Regular flags |
-
-## V1.1 Test Lock-in (Dec 27)
-
 | Test | V1.0 | V1.1 |
 |------|------|------|
-| Perturbation | 26/30 (±4) | **28/30 (±1)** |
-| Guard | Regular flags | **0 / 424 samples** |
+| Perturbation | 26/30 (±4) | **29/30 (±1)** |
+| Guard | Regular flags | **0 / 540 samples** |
 | FLIP | 3-4/5 | 3-4/5 |
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
-| Tools | 3 | **4** (+search_papers) |
+| Tools | 3 | **6** (+search_papers, +add_to_vault, +update_note) |
 
 ## Key Discovery 19: The Lookup Path Eliminates the ReAct Tax (Dec 27)
 
