@@ -1109,3 +1109,26 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | Correction (integration) | — | **2/2** |
 | Tools | 3 | **6** |
 | Router paths | 2 | **4** |
+
+### Stack (data-flow order)
+
+| Layer | What |
+|-------|------|
+| Hardware | AMD Ryzen 7 6800U, Radeon 680M (gfx1035, 16 CUs, RDNA 2) |
+| OS / Driver | Linux, Mesa/RADV (Vulkan) |
+| Inference runtime | Ollama 0.40.26 (llamacpp runner, Vulkan, 100% GPU) |
+| Models | qwen3.5:4b (default), deepseek-r1:8b (reasoning), nomic-embed-text (embeddings) |
+| Vector store | ChromaDB 1.5.9 (file-based, 694 chunks) |
+| Reranker | ms-marco-MiniLM-L6-v2 (cross-encoder, 62ms CPU) |
+| Router | Random forest (router.pkl, 10 features, 4-path) |
+| Guard | guard.py (number-grounding, correction_hint) |
+| Agent | ReAct loop (react_agent.py, 6 tools, MAX_STEPS=8) |
+| API / UI | FastAPI + Swagger (port 8000) |
+| Language | Python 3.14 |
+| ML framework | PyTorch (CPU, RL experiments) |
+| RL library | stable-baselines3 |
+| Analysis | DuckDB (CSV to SQL to DataFrame) |
+| Verification | sympy (math checks) |
+| Vault | 77 .md files, git-versioned, wikilinks |
+| Automation | inotify auto-embed, arXiv watcher, thermal watchdog, weekly digest, perf alert |
+| VCS | Git to GitHub (Cosmikid/ml-lab) |
