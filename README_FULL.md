@@ -244,7 +244,7 @@ A correction signal is a pattern. Regex catches it in 0ms. An LLM classifier cos
 
 ### Why thinking mode
 
-Qwen3.5:4B has a built-in reasoning mode (). Without it, the model pattern-matches to an answer. With it, the model works through the problem step by step before responding. The thinking trace is returned alongside the answer.
+Qwen3.5:4B has a built-in reasoning mode (`think`). Without it, the model pattern-matches to an answer. With it, the model works through the problem step by step before responding. The thinking trace is returned alongside the answer.
 
 Cost: ~2x slower (~11.4 → ~4 tok/s). At 4B, the model still hedges on output format during thinking (~5-10s overhead on GPU). The math reasoning is sound; the format deliberation is a model-size limitation, not a prompt bug.
 
@@ -911,6 +911,10 @@ _What's novel vs. what's implemented from published work._
 │   ├── embed.py              # RAG: chunk + embed + upsert
 │   ├── retrieve.py           # RAG: query ChromaDB
 │   ├── generate.py           # RAG: context → Ollama → answer
+|│   │   │   search_papers.py      # arXiv API, peer-reviewed sources
+|│   │   │   add_to_vault.py       # arXiv ID → note → embed
+|│   │   │   LinUCB.py             # Contextual bandit (ridge regression)
+|│   │   │   EXP3.py               # Adversarial bandit (exponential weights)
 │   ├── memory.py               # Module 8: two-buffer rolling summary
 │   ├── test_memory.py          # Module 8: 31-turn integration test
 │   ├── test_quality.py         # Quality test: checks specific values in answers
@@ -923,9 +927,7 @@ _What's novel vs. what's implemented from published work._
 │   ├── verify.py                 # Math + fact verification (sympy)
 │   ├── perturb.py                # FLIP eval
 │   ├── test_perturbation.py      # 30-pair perturbation eval
-│   ├── test_quality.py           # 18-question quality test
-│   ├── test_memory.py            # 31-turn memory integration test
-│   └── annotate.py               # Ontology annotation
+│   ├── │   ├── │   └── annotate.py               # Ontology annotation
 └── tools/                    # Legacy RAG + utilities
     ├── __init__.py
     ├── RESEARCH.md           # Future-use doc for research.py
@@ -1014,25 +1016,6 @@ No. Not with a 4B model. The architecture is already right — the gap is the en
 
 That's not a consolation. That's the hard part being over.
 
-### "So what are we creating then?"
-
-A **local-first personal agent** that:
-
-- **Knows your stuff** (76 notes, 693 chunks, RAG retrieval)
-- **Remembers across sessions** (rolling summary + ChromaDB session store)
-- **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
-- **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
-- **Decides its own steps** (ReAct loop: search, read, answer — not a fixed pipeline)
-- **Never leaves your machine** (one box, no cloud, no subscription)
-
-It's not a chatbot. It's not a search engine. It's a **decision-making system grounded in your knowledge** that gets better every time you correct it.
-
-The RL curriculum you built isn't just study material — it's the *operating manual* for how the agent thinks. Bandits → explore/exploit (the confidence guard). MDPs → state transitions (context between turns). Policy gradients → the agent optimizes its own behavior over time.
-
-You're building the thing that doesn't exist yet for a single person on a single machine: **a private, self-improving assistant that actually knows your work.** The 4B model is the engine. The vault is the brain. The ReAct loop is the spine. The memory + correction modules are what make it *yours* instead of generic.
-
-That's the through-line from Midnight City to today. One box. One agent. No cloud. Just code and silicon.
-
 ## Cheat Sheet
 
 | Command | What it does |
@@ -1070,14 +1053,12 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | Analysis | **DuckDB** | Cross-algorithm comparison. CSV → SQL → DataFrame. |
 | Verification | **sympy** | Math claims checked symbolically. Vault facts checked against dict. |
 | Decision logging (Module 10) | — | Independent implementation. No external parallel found. |
-|----------|------------------|------|
 | `index.md` + `list_notes()` | [Fivetran Agents Schema](https://fivetran.com/docs/transformations/context-layer/agents-schema) — `AGENTS.ROOT` | Self-documenting entry point for agent discovery |
 | ChromaDB + nomic-embed-text | Fivetran search indexes | Semantic retrieval over structured context |
 | `[[wikilinks]]` between notes | Fivetran Concepts / Entities / Edges | Knowledge graph via plain markdown |
 | ReAct loop (`list_notes` → `rag_search`) | Agent queries ROOT → drills down | Same pattern, different substrate |
 
 > Local-first equivalent of a warehouse context layer: one notes vault, one vector store, one agent. No cloud, no MCP, no multi-provider unification.
-EOF   
 
 ## V1.0 Test Lock-in (Dec 21)
 
