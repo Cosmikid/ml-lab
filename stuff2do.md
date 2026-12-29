@@ -115,7 +115,7 @@ _Last updated: Dec 28, 2026_
 
 ---
 
-## Vault Status (Dec 27)
+## Vault Status (Dec 28)
 
 | Metric | Value |
 |--------|-------|
@@ -140,7 +140,7 @@ _Last updated: Dec 28, 2026_
 
 - **V1.1 locked in.** 29/30, 0 guard flags, variance range tightened from ±4 to ±1.
 - **search_papers live.** arXiv API, 4th tool. Model calls it for citations not in vault.
-- **Three-path router live.** General questions skip ReAct entirely (~5s vs ~15s).
+- **Four-path router live.** General questions skip ReAct entirely (~5s vs ~15s).
 - **Guard is a fixer now.** correction_hint tells the model which numbers are wrong.
 - **Temperature=0 on final answer.** Biggest single variance fix.
 - **Router retrain ready.** 540 real samples, well past the 100 threshold.
