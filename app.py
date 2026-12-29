@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "bandits"))
 
+from bandits.guard import check as guard_check
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from memory import MemoryBuffer, save_session
@@ -172,7 +173,8 @@ def ask(req: Question):
         answer = run_react(req.query) or "I could not complete the task. Try rephrasing."
 
     buf.add_turn("assistant", answer)
-    return {"answer": answer}
+    g = guard_check(answer, context_parts) if context_parts else {"confidence": 1.0}
+    return {"answer": answer, "confidence": g.get("confidence", 1.0), "path": path}
 
 
 @app.get("/")
