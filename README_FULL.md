@@ -109,7 +109,7 @@ python reinforce_cartpole.py
 │       │     └── reasoning → R1 8B direct synthesis (~76s)       │
 │       │                                                         │
 │       ├── Knowledge (RAG)                                       │
-│       │     ├── notes/ (76 .md files, flat)                     │
+│       │     ├── notes/ (77 .md files, flat)                     │
 │       │     ├── embed.py (chunk 600, nomic-embed-text 768-dim)  │
 │       │     ├── retrieve.py (top-5 chunks)                      │
 │       │     ├── rerank.py (Module 10c: cross-encoder, 62ms)     │
@@ -169,7 +169,7 @@ python reinforce_cartpole.py
 ```
 notes/*.md (76 files, flat)
     → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 693 chunks)
+    → ChromaDB (persistent, file-based, no server, 694 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -179,7 +179,7 @@ notes/*.md (76 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 693 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 694 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -864,7 +864,7 @@ _What's novel vs. what's implemented from published work._
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (693 chunks)
+│   └── vector_db/            # ChromaDB persistent store (694 chunks)
 ├── notes/                    # Notes vault + RAG source (76 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
@@ -994,7 +994,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (76 notes, 693 chunks, RAG retrieval)
+- **Knows your stuff** (76 notes, 694 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)

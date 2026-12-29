@@ -113,8 +113,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 76 |
-| ChromaDB chunks | 693 |
+| Notes in vault | 77 |
+| ChromaDB chunks | 694 |
 | RL experiment scripts | 31 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
