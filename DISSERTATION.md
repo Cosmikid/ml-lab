@@ -58,7 +58,7 @@ The RL curriculum is not just study material. It is the **operating manual** for
 
 ### 1. The Silicon Was There All Along (Dec 13)
 
-Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **11.4 tok/s** (100% GPU). A 12× speedup from a version bump. The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
+Ollama 0.40.22 added Vulkan support for gfx1035. The Radeon 680M went from 0.7 tok/s (CPU) to **8.5 tok/s** (100% GPU). A 12× speedup from a version bump. (Mesa/RADV driver upgrade Dec 25 later added +34% → 11.4 tok/s.) The architecture didn't change. The model didn't change. The silicon was there. The software hadn't caught up.
 
 **Independent validation (Dec 28):** Meganeura (Malyshau, 2026, arXiv:2608.01563) confirms the same pattern on the Radeon 780M (RDNA 3, 20 CUs) — one generation newer than Z3PO's 680M (RDNA 2, 16 CUs). Vulkan on AMD APU iGPU reaches near-parity with ROCm PyTorch for transformer workloads. Z3PO's 11.4 tok/s on the older, weaker 680M is the harder proof.
 
@@ -127,6 +127,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | Total RAG (4B) | ~10s |
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
 | Total /quick (4B) | ~8–12s (one call) |
+| Total lookup (4B) | ~6.5s (pre-retrieved, temp=0, no ReAct) |
 
 ---
 
@@ -162,6 +163,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Chunk size experiment (Dec 26)** | **400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed.** |
 | **Automation suite (Dec 28)** | **8/8 parked items built and live. The vault now grows, embeds, commits, and reports itself. One box, zero maintenance.** |
 | **V1.1 lock-in (Dec 27)** | **29/30 (±1 variance), 0 guard flags (540 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
+| **Lookup path (Dec 27)** | **76% of a vault lookup was the model "deciding" to call rag_search. 4th routing path skips ReAct. 21.6s → 6.5s (3.3× speedup).** |
+| **Temperature=0 + Guard Fixer (Dec 27)** | **Perturbation variance ±4 → ±1. Guard returns correction_hint naming the specific ungrounded number. 0 flags across 540 samples.** |
 
 
 ---
@@ -338,6 +341,20 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 
 ## Key Discovery 19: The Lookup Path Eliminates the ReAct Tax (Dec 27)
 
+
+## V1.3 Test Lock-in (Dec 28)
+
+| Test | V1.0 | V1.1 | V1.3 |
+|------|------|------|------|
+| Perturbation | 26/30 (±4) | 29/30 (±1) | **29/30 (±1)** |
+| Guard | Regular flags | 0 / 540 | **0 / 540** |
+| FLIP | 3-4/5 | 3-4/5 | 3-4/5 |
+| Quality | 17/18 | 17/18 | 17/18 |
+| Memory | PASS | PASS | PASS |
+| Correction (integration) | — | 2/2 | **2/2** |
+| Tools | 3 | 6 | **6** |
+| Router paths | 2 | 4 | **4** |
+| Automation | — | — | **8 modules live** |
 Latency breakdown revealed that 76% of a simple vault lookup (21.6s total) was spent in step 1 — the model "deciding" to call rag_search. The actual answer took 3.7s. Retrieval was 1.5s. The fix: a 4th routing path (lookup) that skips ReAct entirely for short vault queries (≤10 words, no reasoning words, no paper keywords). Pre-retrieved context injected into a single 4B call. Result: 21.6s → 6.5s (3.3x speedup) on the most common query type.
 
 **The 4-path router:**
@@ -435,20 +452,3 @@ EOF
 "I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads."
 EOF   
 
-## The Vault IS the Weight Update
-
-| Standard ML Concept | Z3PO Equivalent |
-|---|---|
-| Weight update (SGD step) | `update_note()` / `auto_log_correction()` — one targeted edit to the vault |
-| Learning rate | Chunk size (600 chars) — how much context one "step" can affect |
-| Gradient | The user's correction ("no, that's wrong") — the error signal |
-| Loss function | Guard flag (number not grounded in context) |
-| Overfitting | A note so specific it only helps one query (the FLIP eval catches this) |
-| Regularization | TL;DR lines (force generalization across queries) |
-| Fine-tuning | Rewriting a vault note's TL;DR to fix a specific failure mode |
-| Catastrophic forgetting | Rolling summary dropping decisions (fixed by Module 10) |
-| Experience replay | Re-embed after every correction (the new value is immediately retrievable) |
-| Inference | RAG retrieval + 4B synthesis |
-| Training data | The 76 notes (not a dataset — a curated, git-versioned knowledge base) |
-
-"I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads."
