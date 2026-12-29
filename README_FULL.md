@@ -67,7 +67,8 @@ sudo systemctl start ollama
 ```bash
 cd ~/projects/ml-lab
 source .venv/bin/activate
-uvicorn app:app --host 0.0.0.0 --port 8000   
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
 
 ### Run the Epsilon-Greedy Agent
 
