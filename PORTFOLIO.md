@@ -4,6 +4,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
+| | V1.0 (Dec 21) | V1.1 (Dec 27) |
+|---|---|---|
 | Lookup path | 21.6s (ReAct) | **6.5s** (direct synthesis) |
 | Tools | 4 | **6** (+add_to_vault) |
 | Correction eval | Not tested | **2/2 PASS** |
@@ -39,6 +41,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "A pipeline + one conditional edge = an agent" | Articulation |
 | 9B = 14/18, 3 points below 4B (17/18), at 2.3x latency. Model size is not the fix. | Empirical discovery |
 | FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery |
+| llamacpp vs ggml = 12× speed difference on gfx1035 | Empirical discovery |
+| R1 8B has no tool calling (chat template lacks tool-call tokens) | Empirical discovery |
 
 ---
 
@@ -51,9 +55,6 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 14B (qwen3:14b) | ~60s (100% GPU, iGPU compute ceiling) |
 | R1 8B (deepseek-r1:8b) | ~9 tok/s (76s per response, 100% GPU, direct synthesis only) |
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
-| 4B RAG variance: ±1/30 run-to-run on identical vault. Single eval run is not a reliable signal. | Empirical discovery |
-| Rule-based confidence guard (number-grounding check) catches parametric override post-hoc | Mechanism |
-| Random forest model router: 540 real samples, 10 features, routes 4B vs R1 per query. New model = new row, not new architecture. | Mechanism |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
 | /ask (lookup, direct synthesis) | **~6.5 s** |
