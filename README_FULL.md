@@ -1,7 +1,7 @@
 
 # ml-lab
 
-_Last updated: 2026-12-27 — V1.2. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
+_Last updated: 2026-12-28 — V1.3. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -961,7 +961,7 @@ _What's novel vs. what's implemented from published work._
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadn't caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 | Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
-| Perturbation eval (Dec 19-21) | 28/30 (±1 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
+| Perturbation eval (Dec 19-21) | 29/30 (±1 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
 | R1 8B + Random Forest Router (Dec 21) | Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). New model = new row, not new architecture. |
 | Mesa/RADV driver upgrade (Dec 25) | 8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up. |
 | R1 tool calling broken (Dec 25) | deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). |
@@ -1084,7 +1084,7 @@ EOF
 | Test | Score |
 |------|-------|
 | FLIP | 3-4/5 |
-| Perturbation | 28/30 (±1 variance) |
+| Perturbation | 26/30 (±4 variance) |
 | Quality | 17/18 |
 | Memory | PASS (3-4/4 facts, cross-session) |
 

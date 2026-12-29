@@ -1,6 +1,6 @@
 # The Z3PO Dissertation
 
-_2026-11-11 → 2026-12-27. One box. One agent. No cloud. Just code and silicon._
+_2026-11-11 → 2026-12-28. One box. One agent. No cloud. Just code and silicon._
 
 ---
 
@@ -44,7 +44,7 @@ These are not limitations to apologize for. They are the design parameters. Ever
 | 10c | Cross-Encoder Reranker | ms-marco-MiniLM-L6-v2 reranks top-5 chunks. 62ms CPU. Attacks ranking failure mode. | ✅ |
 | 10b | Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md. Always-injected constraints, structurally immune to summarization. | ✅ |
 | 10d | Confidence Guard | guard.py: number-grounding check. Catches parametric override post-hoc. | ✅ |
-| 10e | Model Router | Random forest (router.pkl): 4B vs R1 8B. 10 features, 42 samples. | ✅ |
+| 10e | Model Router | Random forest (router.pkl): 4B vs R1 8B. 10 features, 540 samples. | ✅ |
 
 The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
 
@@ -123,7 +123,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | 9B inference speed | ~39s (100% GPU, iGPU compute ceiling) |
 | 14B inference speed | ~60s (100% GPU, iGPU compute ceiling) |
 | R1 8B inference speed | ~9 tok/s (~76s per response, 100% GPU, direct synthesis only) |
-| ChromaDB retrieval | 77–158ms |
+| ChromaDB retrieval | 77–155ms |
 | Total RAG (4B) | ~10s |
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
 | Total /quick (4B) | ~8–12s (one call) |
@@ -161,7 +161,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **R1 tool calling broken (Dec 25)** | **deepseek-r1:8b has no tool-call tokens in its chat template. Ollama 0.40.26 exposed it. Fix: direct-synthesis path (pre-retrieved context, no ReAct, think=False). 169s → 76s.** |
 | **Chunk size experiment (Dec 26)** | **400=25, 600=26, 800=26, 1000=25. 600 is the sweet spot. Item 8 closed.** |
 | **Automation suite (Dec 28)** | **8/8 parked items built and live. The vault now grows, embeds, commits, and reports itself. One box, zero maintenance.** |
-| **V1.1 lock-in (Dec 27)** | **29/30 (±1 variance), 0 guard flags (470 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
+| **V1.1 lock-in (Dec 27)** | **29/30 (±1 variance), 0 guard flags (540 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
 
 
 ---
