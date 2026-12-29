@@ -135,11 +135,11 @@ _Last updated: Dec 29, 2026_
 
 ---
 
-## Session Handoff Notes (Dec 27)
+## Session Handoff Notes (Dec 28)
 
-- **V1.1 locked in.** 29/30, 0 guard flags, variance range tightened from ±4 to ±1.
-- **search_papers live.** arXiv API, 4th tool. Model calls it for citations not in vault.
-- **Four-path router live.** General questions skip ReAct entirely (~5s vs ~15s).
-- **Guard is a fixer now.** correction_hint tells the model which numbers are wrong.
-- **Temperature=0 on final answer.** Biggest single variance fix.
-- **Router retrain ready.** 540 real samples, well past the 100 threshold.
+- **Automation suite live.** 8/8 modules: session resumption, thermal watchdog, auto-embed, auto-retrain, weekly digest, perf alert, auto-extend vault, nightly arXiv watcher. The vault is self-maintaining.
+- **Guard is the router reward function.** Guard-flagged rows get 3x sample_weight in rf.fit(). One line. The loop is closed.
+- **FLIP 11.4 fixed.** Duplicate TL;DR removed from GPU-Issue.md.
+- **V1.3 tagged.** 29/30 (1 variance), 0 guard flags (540), 6 tools, 4-path router, 77 notes, 694 chunks.
+- **Remaining 1 failure:** TRANSFER DQN overfit — R1 says "not in context" when the answer is in chunks. 4B ceiling.
+- **Open items:** 50 (self-directed arXiv watcher), 51 (vault-is-weight-update table), 52 (test correction to update_note via live /ask).
