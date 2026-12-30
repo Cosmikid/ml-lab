@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nightly arXiv watcher — checks 3 topics, adds new papers as TL;DR notes to vault."""
-import subprocess, pathlib, datetime, json, hashlib, re
+import subprocess, pathlib, datetime, json, hashlib, re, time, urllib.parse
 
 PROJECT = pathlib.Path("~/projects/ml-lab").expanduser()
 NOTES   = PROJECT / "notes"
@@ -82,13 +82,13 @@ _TL;DR — auto-added by arXiv watcher ({ts})._
     return note_path.name
 
 def main():
-    import urllib.parse
     log("arXiv watcher started")
     seen = load_seen()
     added = 0
 
     for topic in TOPICS:
         papers = fetch_arxiv(topic, max_results=3)
+        time.sleep(4)
         for p in papers:
             if p["id"] in seen:
                 continue
