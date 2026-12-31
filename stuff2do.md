@@ -140,6 +140,6 @@ _Last updated: Dec 31, 2026_
 - **Automation suite live.** 8/8 modules: session resumption, thermal watchdog, auto-embed, auto-retrain, weekly digest, perf alert, auto-extend vault, nightly arXiv watcher. The vault is self-maintaining.
 - **Guard is the router reward function.** Guard-flagged rows get 3x sample_weight in rf.fit(). One line. The loop is closed.
 - **FLIP 11.4 fixed.** Duplicate TL;DR removed from GPU-Issue.md.
-- **V1.3 tagged.** 30/30, 0 guard flags (540), 6 tools, 4-path router, 77 notes, 694 chunks.
+- **V1.3 tagged.** 30/30, 0 guard flags (540), 6 tools, 4-path router, 77 notes, 698 chunks.
 - **Remaining 1 failure:** TRANSFER DQN overfit — R1 says "not in context" when the answer is in chunks. 4B ceiling.
 - **Open items:** 50 (self-directed arXiv watcher), 51 (vault-is-weight-update table), 52 (test correction to update_note via live /ask).
