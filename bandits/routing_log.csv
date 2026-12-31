@@ -635,3 +635,6 @@ Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
 2026-12-31T11:03:57.343039,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,2,12322.089910507202,real
 2026-12-31T11:04:21.886849,Why did tabular Q-Learning fail? State space size?,qwen3.5:4b,OK,2,24503.772258758545,real
 2026-12-31T11:04:29.316126,What does the verify tool check against?,qwen3.5:4b,OK,1,7389.885902404785,real
+2026-12-31T11:13:06.008458,What was PPO wall time?,qwen3.5:4b,OK,2,13133.584022521973,real
+2026-12-31T11:13:31.078758,What was A2C wall time?,qwen3.5:4b,OK,2,25058.640003204346,real
+2026-12-31T11:13:54.715010,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,23623.563051223755,real
