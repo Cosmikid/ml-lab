@@ -10,4 +10,4 @@ _Always-injected constraints. Read directly into system prompt. Structurally imm
 | Model: qwen3.5:4b (default) | Constraint | Dec 15 |
 | Hardware: AMD Ryzen 7 6800U, Radeon 680M | Constraint | Dec 15 |
 | No cloud, no subscription | Constraint | Dec 15 |
-- Z3PO memory compression is called "rolling summary" — not "summarize," not "compress."
+- Z3PO Module 8 is called "rolling summary."
