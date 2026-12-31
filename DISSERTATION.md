@@ -1,6 +1,6 @@
 # The Z3PO Dissertation
 
-_2026-11-11 → 2026-12-28. One box. One agent. No cloud. Just code and silicon._
+_2026-11-11 → 2026-12-31. One box. One agent. No cloud. Just code and silicon._
 
 ---
 
@@ -114,7 +114,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | Metric | Value |
 |--------|-------|
 | Notes in vault | 77 |
-| ChromaDB chunks | 694 |
+| ChromaDB chunks | 698 |
 | RL experiment scripts | 31 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -154,7 +154,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Module 10 built (Dec 15)** | **Decisions survive summarization. The memory gap is closed** |
 | **Module 10b built (Dec 15)** | **The system prompt is the only permanent context. Pinned facts exploit that guarantee.** |
 | **Reranker live (Dec 19)** | **16-point separation gap. 62ms CPU. The ranking problem is solved.** |
-| **Perturbation eval (Dec 19-21)** | **29/30 (±1 variance) + 3-4/5 FLIP. RAG is grounded, not memorized.** |
+| **Perturbation eval (Dec 19-21)** | **30/30 (±1 variance) + 12/12 FLIP. RAG is grounded, not memorized.** |
 | **R1 8B + Random Forest Router (Dec 21)** | **Two models, learned routing. 4B handles 80% in 7s, R1 handles 20% in ~76s (direct synthesis). The architecture now supports model escalation without redesign.** |
 | **V1.0 public (Dec 21)** | **MIT licensed, tagged, pushed. The architecture is done and the door is open.** |
 | **V1.1 (Dec 22)** | **3 stable failures fixed. Cost-aware router: 23.6s expected latency. The system gets faster without getting dumber.** |
@@ -165,6 +165,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **V1.1 lock-in (Dec 27)** | **29/30 (±1 variance), 0 guard flags (540 samples), 4-path router, add_to_vault (5th tool), test_correction 2/2.** |
 | **Lookup path (Dec 27)** | **76% of a vault lookup was the model "deciding" to call rag_search. 4th routing path skips ReAct. 21.6s → 6.5s (3.3× speedup).** |
 | **Temperature=0 + Guard Fixer (Dec 27)** | **Perturbation variance ±4 → ±1. Guard returns correction_hint naming the specific ungrounded number. 0 flags across 540 samples.** |
+| **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed (arXiv 2603.11513).** |
 
 
 ---
@@ -196,7 +197,7 @@ The vault is now self-maintaining. You show up, it's already grown.
 |------|----------------|
 | 9B/14B as "ask" model | **Confirmed not the fix (Dec 20).** 14B = 0/5 FLIP. Parametric priors override retrieved context. 4B is the correct RAG model. |
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
-| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-21).** 29/30 (±1 variance) + 3-4/5 FLIP. 3 stable failures fixed (A2C wall time, 11.4 tok/s, 0.0079). Remaining: summarize (parametric override). |
+| ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-31).** 30/30 (±1 variance) + 12/12 FLIP. "Summarize" FLIP = 4B parametric ceiling (pin tried, net negative, closed Dec 31). |
 | R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
 
 
@@ -346,9 +347,9 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 
 | Test | V1.0 | V1.1 | V1.3 |
 |------|------|------|------|
-| Perturbation | 26/30 (±4) | 29/30 (±1) | **29/30 (±1)** |
+| Perturbation | 26/30 (±4) | 29/30 (±1) | **30/30 (±1)** |
 | Guard | Regular flags | 0 / 540 | **0 / 540** |
-| FLIP | 3-4/5 | 3-4/5 | 3-4/5 |
+| FLIP | 3-4/5 | 3-4/5 | **12/12** |
 | Quality | 17/18 | 17/18 | 17/18 |
 | Memory | PASS | PASS | PASS |
 | Correction (integration) | — | 2/2 | **2/2** |
@@ -447,9 +448,9 @@ EOF
 | Catastrophic forgetting | Rolling summary dropping decisions (fixed by Module 10) |
 | Experience replay | Re-embed after every correction (the new value is immediately retrievable) |
 | Inference | RAG retrieval + 4B synthesis |
-| Training data | The 76 notes (not a dataset — a curated, git-versioned knowledge base) |
+| Training data | The 77 notes (not a dataset — a curated, git-versioned knowledge base) |
 
 "I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads."
 EOF   
 
-| **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed.** |
+
