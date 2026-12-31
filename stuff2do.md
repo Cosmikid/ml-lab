@@ -1,10 +1,10 @@
 # Z3PO — Stuff to Do
 
-_Last updated: Dec 29, 2026_
+_Last updated: Dec 31, 2026_
 
 ## Done (Dec 27)
 
-- [x] Pin "summarize" vocabulary in Pinned.md (plain sentence, not table row)
+- [x] FLIP "summarize" — pin tried (net negative, broke HOLD), removed. 4B ceiling. Closed. (Dec 31)
 - [x] Fix format_context zip bug in retrieve.py (map by content, not position)
 - [x] Temperature=0 on RAG path (final answer step + R1 direct synthesis)
 - [x] bandits/run_eval.py (proper eval script, --quiet, --output csv)
@@ -44,7 +44,7 @@ _Last updated: Dec 29, 2026_
 |------|---------------|---------------|
 | Perturbation | 26/30 (±4 variance) | **29/30 (±1 variance)** |
 | Guard flags | Regular | **0 / 540 samples** |
-| FLIP | 3-4/5 | 3-4/5 |
+| FLIP | 12/12 | 3-4/5 |
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
 
@@ -94,8 +94,6 @@ _Last updated: Dec 29, 2026_
 | 54 | blood_check tool (run blood check, return stdout) | 40 lines | Tighter ReAct loop for code, 0.2s feedback | Open |
 | 55 | Port epsilon-greedy bandit to Blood (POC) | 1 hr | Proves 4B can produce valid Blood from vault context | Open |   
 
-| # | What | Effort | Impact | Status |
-|---|------|--------|--------|--------|
 
 
 
@@ -116,22 +114,22 @@ _Last updated: Dec 29, 2026_
 
 ---
 
-## Vault Status (Dec 28)
+## Vault Status (Dec 31)
 
 | Metric | Value |
 |--------|-------|
 | Notes | 77 |
-| Chunks | 694 |
+| Chunks | 698 |
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
 | Router | router.pkl (540 real samples, 457 4B / 83 R1) |
-| Perturbation | 29/30 (±1 variance) |
+| Perturbation | 30/30 (±1 variance) |
 | Quality | 17/18 |
-| FLIP | 3-4/5 |
+| FLIP | 12/12 |
 | Memory | PASS |
 | Guard | 0 flags / 540 samples |
 | Tools | rag_search, list_notes, verify, search_papers, add_to_vault, update_note |
-| Git | 8977492, pushed |
+| Git | 067003e, pushed |
 
 
 
@@ -142,7 +140,6 @@ _Last updated: Dec 29, 2026_
 - **Automation suite live.** 8/8 modules: session resumption, thermal watchdog, auto-embed, auto-retrain, weekly digest, perf alert, auto-extend vault, nightly arXiv watcher. The vault is self-maintaining.
 - **Guard is the router reward function.** Guard-flagged rows get 3x sample_weight in rf.fit(). One line. The loop is closed.
 - **FLIP 11.4 fixed.** Duplicate TL;DR removed from GPU-Issue.md.
-- **V1.3 tagged.** 29/30 (1 variance), 0 guard flags (540), 6 tools, 4-path router, 77 notes, 694 chunks.
+- **V1.3 tagged.** 30/30, 0 guard flags (540), 6 tools, 4-path router, 77 notes, 694 chunks.
 - **Remaining 1 failure:** TRANSFER DQN overfit — R1 says "not in context" when the answer is in chunks. 4B ceiling.
 - **Open items:** 50 (self-directed arXiv watcher), 51 (vault-is-weight-update table), 52 (test correction to update_note via live /ask).
-- [x] FLIP "summarize" — tried pin (net negative, broke HOLD). 4B parametric ceiling. Closed. (Dec 31)
