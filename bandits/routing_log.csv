@@ -651,3 +651,17 @@ Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
 2026-12-31T11:17:42.705254,When did PPO first reach the max reward of 500?,qwen3.5:4b,OK,2,26433.45308303833,real
 2026-12-31T11:18:00.541665,Did our gridworld value iteration converge?,qwen3.5:4b,OK,2,17823.657035827637,real
 2026-12-31T11:18:18.480051,Was value iteration successful on the gridworld?,qwen3.5:4b,OK,2,17923.887729644775,real
+2026-12-31T11:18:31.535234,How does Z3PO rolling summary differ from sliding window?,qwen3.5:4b,OK,1,13010.81657409668,real
+2026-12-31T11:18:53.552055,What is the key difference between rolling summary and sliding window?,qwen3.5:4b,OK,2,21975.74543952942,real
+2026-12-31T11:19:12.577839,What is stored in ChromaDB for cross-session memory?,qwen3.5:4b,OK,2,19015.13648033142,real
+2026-12-31T11:19:31.322951,What does Z3PO persist in ChromaDB between sessions?,qwen3.5:4b,OK,1,18735.106468200684,real
+2026-12-31T11:20:00.425096,Difference between first-visit and every-visit Monte Carlo?,qwen3.5:4b,OK,2,29067.33751296997,real
+2026-12-31T11:20:34.153374,Explain how first-visit MC differs from every-visit MC.,qwen3.5:4b,OK,2,33696.43330574036,real
+2026-12-31T11:21:04.861593,Difference between ReAct and PocketFlow. What is a conditional edge?,qwen3.5:4b,OK,2,30666.88323020935,real
+2026-12-31T11:21:35.239694,How does ReAct differ from PocketFlow? Define a conditional edge.,qwen3.5:4b,OK,2,30367.620706558228,real
+2026-12-31T11:22:24.749835,Why did DQN overfit at high timesteps on CartPole?,qwen3.5:4b,OK,4,49470.635175704956,real
+2026-12-31T11:23:21.948161,What is the role of GAE in PPO?,qwen3.5:4b,OK,4,57187.66236305237,real
+2026-12-31T11:24:45.239925,Why does SAC use twin Q-networks?,qwen3.5:4b,OK,6,83254.22048568726,real
+2026-12-31T11:24:57.487579,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,2,12207.6997756958,real
+2026-12-31T11:25:25.013126,Why did tabular Q-Learning fail? State space size?,qwen3.5:4b,OK,2,27486.13166809082,real
+2026-12-31T11:25:33.933677,What does the verify tool check against?,qwen3.5:4b,OK,1,8880.8434009552,real
