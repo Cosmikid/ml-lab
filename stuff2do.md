@@ -99,6 +99,17 @@ _Last updated: Dec 31, 2026_
 
 ---
 
+## Next (Dec 31 — New Year Plan)
+
+| # | What | Effort | Impact | Status |
+|---|------|--------|--------|--------|
+| 56 | Auto-perturbation on Sunday boot (flag if <29/30 in weekly digest) | 30 min | Closes self-test loop. Would have caught pin regression automatically. | Open |
+| 57 | Auto-sync docs after eval (README, README_FULL, DISSERTATION, PORTFOLIO, stuff2do) | 45 min | No more manual 5-file sync after every score change. | Open |
+| 58 | Router confidence fallback (RF prob <0.7 → 4B ReAct) | 20 min | Catches misrouting without full retrain. Safer default. | Open |
+| 59 | Vault health score at boot (0-100: orphans, TL;DR gaps, broken links, stale notes) | 30 min | One glance tells you if the vault is degrading. | Open |
+| 60 | `z3po-stats` command (DuckDB: path distribution, latency, guard rate, top topics) | 40 min | One command, one table. See what the system is actually doing. | Open |
+| 61 | General-path gap detection (3+ same-topic queries → auto-stub note) | 30 min | Vault grows from your questions, not just arXiv. | Open |
+
 ## Parked / Long-term
 
 | # | What | Why | When |
