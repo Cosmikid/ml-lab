@@ -88,3 +88,4 @@ EOF
 | LinUCB | Contextual bandit (Module 1 extension) | → Thompson_Sampling, Markov Decision Process |
 | EXP3 | Adversarial bandit (Module 1 extension) | → Thompson_Sampling, UCB1 |
 | Name | Topic | → Links |
+| Proximal_Policy_Optimization_Algorithms | Proximal Policy Optimization Algorithms | [[LLM_Agents]] |

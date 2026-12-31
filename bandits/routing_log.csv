@@ -638,3 +638,16 @@ Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
 2026-12-31T11:13:06.008458,What was PPO wall time?,qwen3.5:4b,OK,2,13133.584022521973,real
 2026-12-31T11:13:31.078758,What was A2C wall time?,qwen3.5:4b,OK,2,25058.640003204346,real
 2026-12-31T11:13:54.715010,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,23623.563051223755,real
+2026-12-31T11:14:16.206504,At what episode did A2C first hit 500?,qwen3.5:4b,OK,2,21480.5109500885,real
+2026-12-31T11:14:31.381918,What was Thompson Sampling MAE?,qwen3.5:4b,OK,2,15165.73452949524,real
+2026-12-31T11:14:47.717766,What was epsilon-greedy MAE?,qwen3.5:4b,OK,2,16326.035976409912,real
+2026-12-31T11:15:04.212787,What is the 4B inference speed?,qwen3.5:4b,OK,2,16485.849142074585,real
+2026-12-31T11:15:26.049950,What is the 9B inference speed?,qwen3.5:4b,OK,2,21827.07190513611,real
+2026-12-31T11:15:40.913462,"What is the gridworld terminal reward at (0,0)?",qwen3.5:4b,OK,2,14853.613138198853,real
+2026-12-31T11:15:55.216300,"What is the gridworld terminal reward at (3,3)?",qwen3.5:4b,OK,2,14292.870998382568,real
+2026-12-31T11:16:11.236678,What is the confidence guard threshold?,qwen3.5:4b,OK,2,15961.958885192871,real
+2026-12-31T11:16:30.771227,What is the ChromaDB chunk size?,qwen3.5:4b,OK,2,19523.967027664185,real
+2026-12-31T11:17:16.260572,At what episode did PPO first hit 500?,qwen3.5:4b,OK,3,45479.15053367615,real
+2026-12-31T11:17:42.705254,When did PPO first reach the max reward of 500?,qwen3.5:4b,OK,2,26433.45308303833,real
+2026-12-31T11:18:00.541665,Did our gridworld value iteration converge?,qwen3.5:4b,OK,2,17823.657035827637,real
+2026-12-31T11:18:18.480051,Was value iteration successful on the gridworld?,qwen3.5:4b,OK,2,17923.887729644775,real
