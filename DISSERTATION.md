@@ -452,3 +452,4 @@ EOF
 "I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads."
 EOF   
 
+| **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed.** |

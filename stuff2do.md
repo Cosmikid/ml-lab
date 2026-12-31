@@ -145,3 +145,4 @@ _Last updated: Dec 29, 2026_
 - **V1.3 tagged.** 29/30 (1 variance), 0 guard flags (540), 6 tools, 4-path router, 77 notes, 694 chunks.
 - **Remaining 1 failure:** TRANSFER DQN overfit — R1 says "not in context" when the answer is in chunks. 4B ceiling.
 - **Open items:** 50 (self-directed arXiv watcher), 51 (vault-is-weight-update table), 52 (test correction to update_note via live /ask).
+- [x] FLIP "summarize" — tried pin (net negative, broke HOLD). 4B parametric ceiling. Closed. (Dec 31)

@@ -1088,7 +1088,7 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 
 | Test | Score |
 |------|-------|
-| Perturbation | **29/30 (±1)** |
+| Perturbation | **30/30 (±1)** |
 | Guard | **0 / 540 samples** |
 | FLIP | 3-4/5 |
 | Quality | 17/18 |
@@ -1101,7 +1101,7 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 
 | Test | V1.0 | V1.3 |
 |------|------|------|
-| Perturbation | 26/30 (±4) | **29/30 (±1)** |
+| Perturbation | 26/30 (±4) | **30/30 (±1)** |
 | Guard | Regular flags | **0 / 540 samples** |
 | FLIP | 3-4/5 | 3-4/5 |
 | Quality | 17/18 | 17/18 |
