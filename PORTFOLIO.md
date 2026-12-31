@@ -4,26 +4,31 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
-| | V1.0 (Dec 21) | V1.1 (Dec 27) |
-|---|---|---|
-| Lookup path | 21.6s (ReAct) | **8-12s** (direct synthesis) |
-| Tools | 3 | **6** (+search_papers, +add_to_vault, +update_note) |
-| Correction eval | Not tested | **2/2 PASS** |
-| Vault self-expansion | Manual | **Automatic** (add_to_vault) |
-| Paper questions | No routing | **is_paper_question** → ReAct (has search_papers) |
+| | V1.0 (Dec 21) | V1.1 (Dec 27) | V1.3 (Dec 28) |
+|---|---|---|---|
+| Lookup path | 21.6s (ReAct) | **8-12s** (direct synthesis) | **~6.5s** (lookup path) |
+| Tools | 3 | **6** | **6** |
+| Correction eval | Not tested | **2/2 PASS** | **2/2 PASS** |
+| Vault self-expansion | Manual | **Automatic** | **Automatic** |
+| Paper questions | No routing | **is_paper_question** | **is_paper_question** |
+| Perturbation | 26/30 (±4) | 29/30 (±1) | **30/30 (±1)** |
+| Guard flags | Regular | 0/540 | **0/540** |
+| Router paths | 2 | 4 | **4** |
+| Automation | — | — | **8 modules live** |
 ---
 
 ## What It Does
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 76 notes, 693 chunks, nomic-embed-text |
+| Knows your work | RAG over 77 notes, 698 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 6 tools (rag_search, list_notes, verify, search_papers, add_to_vault, update_note) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
 | Logs decisions | Regex detect, auto-log to Decisions.md, re-embed |
 | Verifies math | Sympy + FACTS dict. Auto-verifies numeric answers. |
+| Self-maintains | 8 automation modules: auto-embed, arXiv watcher, thermal watchdog, weekly digest, perf alert, auto-retrain, session resumption, auto-extend vault |
 
 ---
 
@@ -124,7 +129,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | 29/30 (±1 variance) + 3-4/5 FLIP |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 30/30 (±1 variance) + 12/12 FLIP |
 
 
 
@@ -176,7 +181,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Full Record
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
-- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 28
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 31
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
