@@ -575,3 +575,7 @@ CONSTRAINTS:
 - Log all corrections to Corrections.md as normal.
 
 Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
+2026-12-31T10:03:13.507204,What was PPO wall time?,qwen3.5:4b,OK,2,22784.422636032104,real
+2026-12-31T10:03:26.543623,What was A2C wall time?,qwen3.5:4b,OK,2,13023.87285232544,real
+2026-12-31T10:03:40.961292,At what episode did PPO first hit 500?,qwen3.5:4b,OK,2,14405.298233032227,real
+2026-12-31T10:03:52.848921,At what episode did A2C first hit 500?,qwen3.5:4b,OK,2,11875.138998031616,real
