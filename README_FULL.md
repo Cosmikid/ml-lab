@@ -1,7 +1,7 @@
 
 # ml-lab
 
-Last updated: 2026-12-28 — V1.3. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
+Last updated: 2026-12-31 — V1.3. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 30/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -145,7 +145,7 @@ python reinforce_cartpole.py
 │             └── Nightly arXiv watcher                          │
 │                                                                │
 │  Notes vault (~/projects/ml-lab/notes/)                        │
-│       ├── 76 .md files (index.md, log.md, [[wikilinks]])       │
+│       ├── 77 .md files (index.md, log.md, [[wikilinks]])       │
 │       ├── Decisions.md, Pinned.md, Corrections.md              │
 │       └── GPU-Issue.md, Confidence_Guard.md, etc.              │
 │                                                                │
@@ -167,9 +167,9 @@ python reinforce_cartpole.py
 ```
 
 ```
-notes/*.md (76 files, flat)
+notes/*.md (77 files, flat)
     → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 694 chunks)
+    → ChromaDB (persistent, file-based, no server, 698 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -179,7 +179,7 @@ notes/*.md (76 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 694 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 698 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -189,7 +189,7 @@ Why the system is shaped the way it is. The reasoning behind each architectural 
 
 ### Why RAG and not fine-tuning
 
-The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 76 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 77 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
 
 ### Why a confidence guard
 
@@ -197,7 +197,7 @@ Without it, every question forces retrieval. What is a dog? pulls 5 irrelevant M
 
 The fix: if top-5 chunk similarity is below threshold (0.50), skip context injection (Layer 1). Gray zone (0.44–0.50): pass chunks, system prompt tells model to ignore irrelevant ones (Layer 2). The model answers from its own weights. If above threshold, inject the chunks. Grounded for vault questions, free for general ones.
 
-Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 76-note vault on 11.4 tok/s GPU.
+Standard RAG guardrail pattern. Closest parallel: spark-rag-guardrail (ChromaDB + Ollama, threshold 0.40). Ours: simplest version, calibrated for 77-note vault on 11.4 tok/s GPU.
 
 ### Guard Test Results (Dec 7)
 
@@ -864,8 +864,8 @@ _What's novel vs. what's implemented from published work._
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (694 chunks)
-├── notes/                    # Notes vault + RAG source (76 .md files)
+│   └── vector_db/            # ChromaDB persistent store (698 chunks)
+├── notes/                    # Notes vault + RAG source (77 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -970,7 +970,7 @@ _What's novel vs. what's implemented from published work._
 | Module 9 built (Dec 7) | A chatbot answers. An agent that corrects itself gets better with every conversation. |
 | Vulkan GPU unlocked (Dec 13) | The silicon was there all along. Ollama just hadn't caught up. 0.7 to 8.5 tok/s. The 10x unlock changes everything downstream. |
 | Reranker live (Dec 19) | 16-point separation gap. 62ms CPU. Ranking problem solved. |
-| Perturbation eval (Dec 19-21) | 29/30 (±1 variance) + 3-4/5 FLIP. Module retry fixed 0.50 and 39. |
+| Perturbation eval (Dec 19-21) | 30/30 (±1 variance) + 12/12 FLIP. Module retry fixed 0.50 and 39. Pin experiment (Dec 31) confirmed 4B ceiling on "summarize." |
 | V1.0 public (Dec 21) | MIT licensed, tagged, pushed. The architecture is done and the door is open. |
 | V1.1 (Dec 22) | 3 stable failures fixed. Cost-aware router: 23.6s expected latency. The system gets faster without getting dumber. |
 | Mesa/RADV driver upgrade (Dec 25) | 8.5 → 11.4 tok/s (+34%). Same pattern as Vulkan unlock: silicon was there, software hadn't caught up. |
@@ -994,7 +994,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (76 notes, 694 chunks, RAG retrieval)
+- **Knows your stuff** (77 notes, 698 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1088,7 +1088,7 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 
 | Test | Score |
 |------|-------|
-| Perturbation | **30/30 (±1)** |
+| Perturbation | **29/30 (±1)** |
 | Guard | **0 / 540 samples** |
 | FLIP | 3-4/5 |
 | Quality | 17/18 |
@@ -1103,7 +1103,7 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 |------|------|------|
 | Perturbation | 26/30 (±4) | **30/30 (±1)** |
 | Guard | Regular flags | **0 / 540 samples** |
-| FLIP | 3-4/5 | 3-4/5 |
+| FLIP | 3-4/5 | **12/12** |
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
 | Correction (integration) | — | **2/2** |
@@ -1118,7 +1118,7 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | OS / Driver | Linux, Mesa/RADV (Vulkan) |
 | Inference runtime | Ollama 0.40.26 (llamacpp runner, Vulkan, 100% GPU) |
 | Models | qwen3.5:4b (default), deepseek-r1:8b (reasoning), nomic-embed-text (embeddings) |
-| Vector store | ChromaDB 1.5.9 (file-based, 694 chunks) |
+| Vector store | ChromaDB 1.5.9 (file-based, 698 chunks) |
 | Reranker | ms-marco-MiniLM-L6-v2 (cross-encoder, 62ms CPU) |
 | Router | Random forest (router.pkl, 10 features, 4-path) |
 | Guard | guard.py (number-grounding, correction_hint) |
