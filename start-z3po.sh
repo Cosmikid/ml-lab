@@ -93,6 +93,12 @@ python bandits/auto_retrain.py 2>/dev/null
         echo "      Perturbation: $PERTURB_SCORE"
         if [ "$(echo "$PERTURB_SCORE" | cut -d/ -f1)" -lt 29 ] 2>/dev/null; then
             echo "      ⚠ REGRESSION DETECTED — check vault_health + recent commits"
+            _LAST=$(git log -1 --format=%ct -- notes/ 2>/dev/null)
+            _NOW=$(date +%s)
+            if [ -n "$_LAST" ] && [ $((_NOW - _LAST)) -lt 86400 ]; then
+                echo "      Rolling back last notes/ commit..."
+                git revert --no-edit HEAD -- notes/ 2>/dev/null && python3 bandits/embed.py 2>/dev/null && echo "      ✓ Rolled back + re-embedded"
+            fi
             python3 bandits/log_failure_topic.py "rag perturbation regression"
             echo "      Perturbation regression: $PERTURB_SCORE" >> notes/Weekly.md
         fi
