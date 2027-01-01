@@ -21,7 +21,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 77 notes, 698 chunks, nomic-embed-text |
+| Knows your work | RAG over 78 notes, 700 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 6 tools (rag_search, list_notes, verify, search_papers, add_to_vault, update_note) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -61,8 +61,8 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 9B quality vs 4B | 14/18 vs 17/18. Model size is not the fix. |
 | ChromaDB retrieval | 77-155 ms |
 | /ask (ReAct, 6-8 steps) | ~15-25 s |
-| /ask (lookup, direct synthesis) | **~8-12 s** |
-| /quick (direct) | ~8-12 s |
+| /ask (lookup, direct synthesis) | **~6.5s** |
+| /quick (direct) | ~6.5s |
 | Context window | 256K |
 | Hardware | Ryzen 7 6800U, Radeon 680M, 18 GB RAM |
 
@@ -129,7 +129,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Verify tool (unit tests) | 4/5 |
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
-| Perturbation eval (FLIP/HOLD/TRANSFER) | 30/30 (±1 variance) + 12/12 FLIP |
+| Perturbation eval (FLIP/HOLD/TRANSFER) | 29/30 (±1 variance) + 11/12 FLIP |
 
 
 
