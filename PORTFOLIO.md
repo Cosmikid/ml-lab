@@ -21,7 +21,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 78 notes, 700 chunks, nomic-embed-text |
+| Knows your work | RAG over 79 notes, 703 chunks, nomic-embed-text |
 | Decides its own steps | ReAct loop, 6 tools (rag_search, list_notes, verify, search_papers, add_to_vault, update_note) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -29,6 +29,11 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Logs decisions | Regex detect, auto-log to Decisions.md, re-embed |
 | Verifies math | Sympy + FACTS dict. Auto-verifies numeric answers. |
 | Self-maintains | 8 automation modules: auto-embed, arXiv watcher, thermal watchdog, weekly digest, perf alert, auto-retrain, session resumption, auto-extend vault |
+| Multi-hop retrieval | 2+ vault keywords → separate retrieval per keyword, merge context |
+| Vault health | 0-100 score at boot (orphans, broken links, missing TL;DRs, sci-notation) |
+| Self-tests | Auto-perturbation Sunday boot, auto-rollback on regression |
+| Observability | `z3po-stats` (DuckDB: path distribution, latency, guard rate, top topics) |
+| Self-directed learning | arXiv watcher reads papers about its own failure modes overnight |
 
 ---
 
@@ -47,6 +52,11 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery |
 | llamacpp vs ggml = 12× speed difference on gfx1035 | Empirical discovery |
 | R1 8B has no tool calling (chat template lacks tool-call tokens) | Empirical discovery |
+| Word-boundary routing: "capital" contains "api" — 6 weeks of silent misrouting | Empirical discovery + fix |
+| "The vault IS the weight update" | Articulation |
+| Vault health score (0-100) at boot | Mechanism |
+| Multi-hop retrieval (2+ keywords → separate retrieval, merge) | Mechanism |
+| Guard as failure-topic feed for arXiv watcher | Mechanism |
 
 ---
 
@@ -181,7 +191,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 ## Full Record
 
 - [README_FULL.md](README_FULL.md) - every experiment, every debugging log, every number
-- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Dec 31
+- [DISSERTATION.md](DISSERTATION.md) - the narrative arc, Nov 11 to Jan 1
 - [stuff2do.md](stuff2do.md) - every task, every date, every commit
 
 ---
