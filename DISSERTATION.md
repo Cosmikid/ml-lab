@@ -169,6 +169,9 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed (arXiv 2603.11513).** |
 | **Router fix + correction override (Jan 1)** | **Vault+reasoning → ReAct (not R1). Correction pattern forces vault path. Last known bug closed.** |
 | **Vault health score (Jan 1)** | **One number at boot. 95/100. Orphans, broken links, missing TL;DRs, sci-notation, stale notes. Catches vault drift before it becomes a retrieval failure.** |
+| **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Two lines of regex.** |
+| **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Substring matching was silently misrouting general queries to vault for 6 weeks. Two lines of regex.** |
+| **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Substring matching was silently misrouting general queries to vault for 6 weeks. Two lines of regex.** |
 
 
 ---
@@ -467,3 +470,14 @@ In standard ML, learning = weight update. The model's parameters change; the dat
 **The honest framing:** "I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads. And on this hardware, that's the only option that works."   
 
 
+
+## Key Discovery 24: Substring Routing Was Silently Misrouting Queries (Jan 1)
+
+The router used `kw in q` — substring matching. "Capital" contains "api" (c-a-**p-i**-t-a-l). "Sacred" contains "sac". "Episodic" contains "episode". Every one of these was silently routing general-knowledge queries to the vault path, injecting irrelevant ML chunks into the context, and costing 6.5s of lookup latency on questions that should have been 5s general answers.
+
+The bug was invisible because the 4B model was good enough to ignore irrelevant chunks (the confidence guard's Layer 2). The misrouting never produced a *wrong* answer — it just produced a *slower* one. The fix is `re.search(r"\b" + re.escape(kw) + r"\b", q)` — word boundaries. Two lines. Zero cost.
+
+**Why it took 6 weeks to find:** The vault keyword list is 30+ entries. The overlap between English words and 3-letter ML acronyms (api, sac, gpu, ppo, ucb) is small but non-zero. You only notice when you ask a question that *should* be general and see it route to lookup. "What is the capital of Japan?" → `path: lookup` is the tell.
+
+**The lesson:** Substring matching is a shortcut that works until it doesn't. Word boundaries are 10 characters of regex. The router is the first thing every query touches — a silent misroute there is a tax on every single interaction.
+EOF   
