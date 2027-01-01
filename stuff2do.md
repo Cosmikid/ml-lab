@@ -100,6 +100,15 @@ _Last updated: Dec 31, 2026_
 ---
 
 ## Next (Dec 31 — New Year Plan)
+## Next (Jan 1 — Tomorrow)
+
+| # | What | Effort | Impact | Status |
+|---|------|--------|--------|--------|
+| 62 | Wire RF router into live path (replace pre_route heuristic) | 30 min | Biggest accuracy jump. RF has 99% acc on 540 samples. Re-extract features with word boundaries, retrain, swap. | Open |
+| 63 | Auto-rollback on perturbation regression | 15 min | Sunday test catches <29/30, auto-reverts last vault commit + re-embeds. Closes the loop. | Open |
+| 64 | Multi-hop retrieval (2+ vault keywords → 2 retrievals, merge context) | 45 min | Fixes "why did X AND what was Y" class. No ReAct needed. | Open |
+| 65 | Vault hierarchy (topic → subtopic, filter before vector search) | 2 hr | Structural. 700 chunks → ~50 candidates. Reranker works on tighter set. | Open |
+
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
