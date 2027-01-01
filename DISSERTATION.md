@@ -1,6 +1,6 @@
 # The Z3PO Dissertation
 
-_2026-11-11 → 2026-12-31. One box. One agent. No cloud. Just code and silicon._
+_2026-11-11 → 2027-01-01. One box. One agent. No cloud. Just code and silicon._
 
 ---
 
@@ -169,9 +169,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed (arXiv 2603.11513).** |
 | **Router fix + correction override (Jan 1)** | **Vault+reasoning → ReAct (not R1). Correction pattern forces vault path. Last known bug closed.** |
 | **Vault health score (Jan 1)** | **One number at boot. 95/100. Orphans, broken links, missing TL;DRs, sci-notation, stale notes. Catches vault drift before it becomes a retrieval failure.** |
-| **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Two lines of regex.** |
 | **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Substring matching was silently misrouting general queries to vault for 6 weeks. Two lines of regex.** |
-| **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Substring matching was silently misrouting general queries to vault for 6 weeks. Two lines of regex.** |
+| **Auto-perturbation + z3po-stats + gap detection + self-directed watcher + auto-sync (Jan 1)** | **5 more modules. The system tests itself, reports itself, and reads papers about its own failures overnight. 9 items in one session.** |
 
 
 ---
