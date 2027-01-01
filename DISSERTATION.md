@@ -128,6 +128,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | Total agent /ask (4B) | ~15–25s (ReAct, 6–8 steps) |
 | Total /quick (4B) | ~8–12s (one call) |
 | Total lookup (4B) | ~6.5s (pre-retrieved, temp=0, no ReAct) |
+| Vault health score | 95/100 (2 non-issues) |
 
 ---
 
@@ -167,6 +168,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Temperature=0 + Guard Fixer (Dec 27)** | **Perturbation variance ±4 → ±1. Guard returns correction_hint naming the specific ungrounded number. 0 flags across 540 samples.** |
 | **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed (arXiv 2603.11513).** |
 | **Router fix + correction override (Jan 1)** | **Vault+reasoning → ReAct (not R1). Correction pattern forces vault path. Last known bug closed.** |
+| **Vault health score (Jan 1)** | **One number at boot. 95/100. Orphans, broken links, missing TL;DRs, sci-notation, stale notes. Catches vault drift before it becomes a retrieval failure.** |
 
 
 ---
