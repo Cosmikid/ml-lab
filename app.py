@@ -173,7 +173,18 @@ def ask(req: Question):
 
     elif path == 'lookup':
         # Direct synthesis: retrieve → inject context → single 4B call
-        chunks = retrieve(req.query)
+        # Multi-hop: 2+ vault keywords -> separate retrieval per keyword
+        from router_features import VAULT_KEYWORDS, extract_features
+        _kws = [kw for kw in VAULT_KEYWORDS if re.search(r"\b" + re.escape(kw) + r"\b", req.query.lower())]
+        if len(_kws) >= 2:
+            _all = []
+            for _kw in _kws[:3]:
+                _c = retrieve(_kw, n_results=3)
+                _all.extend(_c)
+            _seen = set()
+            chunks = [c for c in _all if c["text"] not in _seen and not _seen.add(c["text"])]
+        else:
+            chunks = retrieve(req.query)
         context = format_context(chunks, req.query) if chunks else ""
         msgs = [
             {"role": "system", "content": f"You are Z3PO. Answer using ONLY the context below. If the answer is not in the context, say 'not in context.'\n\n{context}"},
