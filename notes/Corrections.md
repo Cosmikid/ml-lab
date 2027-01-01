@@ -60,3 +60,4 @@ CONSTRAINTS:
 - Log all corrections to Corrections.md as normal.
 
 Confirm you have the plan. Wait for go. | A: (correction logged)
+- [2027-01-01 01:27] Q: No, the clip value is 0.2, not 0.3 | A: (correction logged)
