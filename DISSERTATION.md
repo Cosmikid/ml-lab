@@ -44,7 +44,7 @@ These are not limitations to apologize for. They are the design parameters. Ever
 | 10c | Cross-Encoder Reranker | ms-marco-MiniLM-L6-v2 reranks top-5 chunks. 62ms CPU. Attacks ranking failure mode. | ✅ |
 | 10b | Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md. Always-injected constraints, structurally immune to summarization. | ✅ |
 | 10d | Confidence Guard | guard.py: number-grounding check. Catches parametric override post-hoc. | ✅ |
-| 10e | Model Router | Random forest (router.pkl): 4B vs R1 8B. 10 features, 540 samples. | ✅ |
+| 10e | Model Router | Random forest (router.pkl): 4B vs R1 8B. 10 features, 665 samples. | ✅ |
 
 The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
 
@@ -113,8 +113,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 78 |
-| ChromaDB chunks | 700 |
+| Notes in vault | 79 |
+| ChromaDB chunks | 703 |
 | RL experiment scripts | 31 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -170,7 +170,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Router fix + correction override (Jan 1)** | **Vault+reasoning → ReAct (not R1). Correction pattern forces vault path. Last known bug closed.** |
 | **Vault health score (Jan 1)** | **One number at boot. 95/100. Orphans, broken links, missing TL;DRs, sci-notation, stale notes. Catches vault drift before it becomes a retrieval failure.** |
 | **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Substring matching was silently misrouting general queries to vault for 6 weeks. Two lines of regex.** |
-| **Auto-perturbation + z3po-stats + gap detection + self-directed watcher + auto-sync (Jan 1)** | **5 more modules. The system tests itself, reports itself, and reads papers about its own failures overnight. 9 items in one session.** |
+| **Auto-perturbation + z3po-stats + gap detection + self-directed watcher + auto-sync (Jan 1)** | **5 more modules. The system tests itself, reports itself, and reads papers about its own failures overnight. 13 items in one session.** |
 
 
 ---
@@ -285,7 +285,7 @@ retrieval routing problem (module filter too restrictive), not a confidence prob
 
 ## Key Discovery 13: The Router Scales Without Changing the Model (Dec 21)
 
-A 10-feature random forest (100 trees, depth 4, 540 training samples (457 4B / 83 R1)) routes each query
+A 10-feature random forest (100 trees, depth 4, 665 training samples (582 4B / 83 R1)) routes each query
 to either 4B (7s) or R1 8B (~76s, direct synthesis only). Features: word count, vault keyword presence,
 reasoning words ("why", "explain", "prove"), comparison words ("vs", "difference"),
 number presence, query length.
@@ -306,7 +306,7 @@ The router's objective is expected latency, not just accuracy:
 
 min p·76 + (1−p)·7  s.t. accuracy ≥ 0.85
 
-At 540 samples (457 real 4B + 83 real R1, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 23.6s expected latency (vs 7.0s 4B-only, 76.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
+At 665 samples (582 real 4B + 83 real R1, weighted 0.3×), the cost-aware retrain produces: 28% R1 split, 23.6s expected latency (vs 7.0s 4B-only, 76.0s R1-only). The router biases toward the cheaper model and only escalates when query features match reasoning patterns. Synthetic samples are down-weighted so real usage data dominates as it accumulates.
 
 ## Key Discovery 15: R1 8B Has No Tool Calling (Dec 25)
 
@@ -355,7 +355,7 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 |------|------|------|------|
 | Perturbation | 26/30 (±4) | 29/30 (±1) | **30/30 (±1)** |
 | Guard | Regular flags | 0 / 540 | **0 / 540** |
-| FLIP | 3-4/5 | 3-4/5 | **12/12** |
+| FLIP | 3-4/5 | 3-4/5 | **11/12 (±1)** |
 | Quality | 17/18 | 17/18 | 17/18 |
 | Memory | PASS | PASS | PASS |
 | Correction (integration) | — | 2/2 | **2/2** |
@@ -444,7 +444,7 @@ EOF
 
 ## Key Discovery 23: The Vault IS the Weight Update (Jan 1)
 
-In standard ML, learning = weight update. The model's parameters change; the dataset doesn't. Z3PO inverts this: the 4B's weights are frozen (never fine-tuned, never LoRA'd, never touched). What changes is what the model *reads*. Every correction, every decision, every new paper added via `add_to_vault` is a targeted edit to 78 markdown files. The model doesn't learn. The vault learns. The model just reads the vault more carefully.
+In standard ML, learning = weight update. The model's parameters change; the dataset doesn't. Z3PO inverts this: the 4B's weights are frozen (never fine-tuned, never LoRA'd, never touched). What changes is what the model *reads*. Every correction, every decision, every new paper added via `add_to_vault` is a targeted edit to 79 markdown files. The model doesn't learn. The vault learns. The model just reads the vault more carefully.
 
 **Why this matters:** The obvious assumption is "the model needs to be updated." Fine-tune, LoRA, RLHF. All of those require GPU compute, training loops, and a dataset. None of them are possible on a 16-CU iGPU with 18 GB shared RAM. The vault-as-weight-update framing is not a metaphor — it is the only learning mechanism that fits the hardware constraint. And it works: 2/2 integration test, 0 guard flags across 540 samples, 30/30 perturbation.
 
@@ -462,7 +462,7 @@ In standard ML, learning = weight update. The model's parameters change; the dat
 | Catastrophic forgetting | Rolling summary dropping decisions | Fixed by Module 10 (write to vault) |
 | Experience replay | Re-embed after every correction | New value immediately retrievable |
 | Inference | RAG retrieval + 4B synthesis | The frozen model reads the updated vault |
-| Training data | The 78 notes (curated, git-versioned) | Not a dataset — a knowledge base with provenance |
+| Training data | The 79 notes (curated, git-versioned) | Not a dataset — a knowledge base with provenance |
 
 **What it does NOT do:** It does not change the model's priors. The 4B still thinks `1.76e-07` is `0.00000`. It still hedges on output format during thinking mode. It still garbles "X is A, not B" into "A is B." The vault cannot fix parametric behavior. It can only *override* it with retrieved context — and the confidence guard catches the cases where the override fails.
 
