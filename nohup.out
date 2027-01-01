@@ -151,3 +151,67 @@ Thanks for verifying — the value is already correct in the vault.
 
 [TIMING] step1 ollama: 16.5s | step1 update_note: 0.0s | step2 ollama: 2.2s | step2 list_notes: 0.0s | step3 ollama: 19.0s | step3 update_note: 0.0s | step4 ollama: 3.9s | step4 rag_search: 0.7s | step5 ollama: 7.5s | step5 rag_search: 0.5s | step6 final: 17.2s | guard: 0.0s | TOTAL: 67.5s
 INFO:     127.0.0.1:54230 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [374483]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-374483-3rxbbsu9'}
+  warnings.warn(
+INFO:     Started server process [380454]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 6559.55it/s]
+[rerank] 5 pairs in 179ms
+INFO:     127.0.0.1:59684 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 251ms
+INFO:     127.0.0.1:39344 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 187ms
+INFO:     127.0.0.1:39350 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 174ms
+Task: What is the capital of Japan?
+
+============================================================
+
+[Step 1] (6.7s)
+  THOUGHT: The capital of Japan is Tokyo.
+
+============================================================
+FINAL ANSWER:
+The capital of Japan is Tokyo.
+  [GUARD OK] conf=1.00 - no numbers to check
+
+[TIMING] step1 final: 6.7s | guard: 0.0s | TOTAL: 6.7s
+INFO:     127.0.0.1:58416 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 142ms
+INFO:     127.0.0.1:36604 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 155ms
+Task: What is the capital of Japan?
+
+============================================================
+
+[Step 1] (7.6s)
+  THOUGHT: The capital of Japan is Tokyo.
+
+============================================================
+FINAL ANSWER:
+The capital of Japan is Tokyo.
+  [GUARD OK] conf=1.00 - no numbers to check
+
+[TIMING] step1 final: 7.6s | guard: 0.0s | TOTAL: 7.6s
+INFO:     127.0.0.1:38444 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [380454]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-380454-6xpbzi5r'}
+  warnings.warn(
+INFO:     Started server process [380812]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:41320 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54996 - "POST /ask HTTP/1.1" 200 OK
+[AUTO-STUB] Created what_is_the.md
+INFO:     127.0.0.1:55006 - "POST /ask HTTP/1.1" 200 OK

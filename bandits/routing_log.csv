@@ -667,3 +667,5 @@ Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
 2026-12-31T11:25:33.933677,What does the verify tool check against?,qwen3.5:4b,OK,1,8880.8434009552,real
 2027-01-01T01:29:36.843455,What is the learning rate for the SB3 A2C run?,qwen3.5:4b,OK,3,33366.4345741272,real
 2027-01-01T01:35:37.715644,"No, the SB3 A2C learning rate is 0.0003",qwen3.5:4b,OK,6,67496.58489227295,real
+2027-01-01T02:04:15.914009,What is the capital of Japan?,qwen3.5:4b,OK,1,6686.631441116333,real
+2027-01-01T02:04:30.772118,What is the capital of Japan?,qwen3.5:4b,OK,1,7613.339900970459,real
