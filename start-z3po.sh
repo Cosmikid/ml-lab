@@ -87,6 +87,15 @@ nohup python bandits/thermal_watchdog.py >> /tmp/thermal_watchdog.log 2>&1 &
 nohup python bandits/auto_embed.py >> /tmp/auto_embed.log 2>&1 &
 python bandits/auto_retrain.py 2>/dev/null
 [ "$(date +%u)" = "7" ] && python bandits/weekly_digest.py 2>/dev/null
+    if [ "$(date +%u)" = "7" ]; then
+        echo "      Running perturbation eval..."
+        PERTURB_SCORE=$(python3 bandits/test_perturbation.py 2>/dev/null | grep -oP "\d+/30" | tail -1)
+        echo "      Perturbation: $PERTURB_SCORE"
+        if [ "$(echo "$PERTURB_SCORE" | cut -d/ -f1)" -lt 29 ] 2>/dev/null; then
+            echo "      ⚠ REGRESSION DETECTED — check vault_health + recent commits"
+            echo "      Perturbation regression: $PERTURB_SCORE" >> notes/Weekly.md
+        fi
+    fi
 [ "$(date +%u)" = "7" ] && python bandits/perf_alert.py 2>/dev/null
 
 z3po-status
