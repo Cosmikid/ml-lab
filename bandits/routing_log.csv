@@ -665,3 +665,4 @@ Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
 2026-12-31T11:24:57.487579,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,2,12207.6997756958,real
 2026-12-31T11:25:25.013126,Why did tabular Q-Learning fail? State space size?,qwen3.5:4b,OK,2,27486.13166809082,real
 2026-12-31T11:25:33.933677,What does the verify tool check against?,qwen3.5:4b,OK,1,8880.8434009552,real
+2027-01-01T01:29:36.843455,What is the learning rate for the SB3 A2C run?,qwen3.5:4b,OK,3,33366.4345741272,real

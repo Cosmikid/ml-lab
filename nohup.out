@@ -19,3 +19,45 @@ INFO:     127.0.0.1:50690 - "POST /ask HTTP/1.1" 200 OK
 INFO:     127.0.0.1:38768 - "POST /ask HTTP/1.1" 200 OK
 [rerank] 5 pairs in 182ms
 INFO:     127.0.0.1:54556 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 157ms
+Task: What is the learning rate for the SB3 A2C run?
+
+============================================================
+INFO:     127.0.0.1:40516 - "POST /retrieve HTTP/1.1" 200 OK
+
+[Step 1] (7.7s ollama, 0.0s tool)
+  THOUGHT: 
+  ACTION:  rag_search({"query": "SB3 A2C learning rate"})
+  OBSERVE: [Q_Learning.md]: | Method | Best Result | Timesteps | Why |
+| - | - | - | - |
+| **A2C (SB3)** | **500 x 5** | 50k (48 sec) | On-policy, direct gradien...
+INFO:     127.0.0.1:58524 - "POST /retrieve HTTP/1.1" 200 OK
+
+[Step 2] (6.0s ollama, 0.0s tool)
+  THOUGHT: 
+  ACTION:  rag_search({"query": "A2C SB3 learning rate actor critic", "module": 5})
+  OBSERVE: [a2c_cartpole.md]: ```
+The critic learns to predict the one-step bootstrap target.  
+  
+\#\# REINFORCE vs A2C — Side by Side  
+  
+| | REINFORCE | A2C ...
+
+[Step 3] (19.6s)
+  THOUGHT: Based on the search results, **Z3PO doesn't have a pinned learning rate value for SB3 A2C in its vau
+
+============================================================
+FINAL ANSWER:
+Based on the search results, **Z3PO doesn't have a pinned learning rate value for SB3 A2C in its vault** — the context mentions `lr=3e-4` (0.0003) for one custom A2C implementation and `0.0003` for actor/`0.001` for critic, but this appears to be from a *different* custom A2C run compared to the SB3 variant you asked about.
+
+The SB3 A2C runs documented (achieving 500×5 in 48 seconds) don't explicitly state their learning rate in the retrieved notes. This appears to be **information not yet saved** in Z3PO's vault — either:
+- It was measured but never written down, or
+- It's from a run that doesn't exist in the current knowledge base
+
+I'd recommend adding this value to your vault if you have access to the actual training logs. Would you like me to help track down where this might be documented, or do you have the specific learning rate values you want saved?
+  [GUARD OK] conf=1.00 - 8/8 numbers grounded
+
+[TIMING] step1 ollama: 7.7s | step1 rag_search: 0.0s | step2 ollama: 6.0s | step2 rag_search: 0.0s | step3 final: 19.6s | guard: 0.0s | TOTAL: 33.4s
+INFO:     127.0.0.1:52592 - "POST /ask HTTP/1.1" 200 OK
+[rerank] 5 pairs in 182ms
+INFO:     127.0.0.1:47862 - "POST /ask HTTP/1.1" 200 OK

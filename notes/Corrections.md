@@ -61,3 +61,4 @@ CONSTRAINTS:
 
 Confirm you have the plan. Wait for go. | A: (correction logged)
 - [2027-01-01 01:27] Q: No, the clip value is 0.2, not 0.3 | A: (correction logged)
+- [2027-01-01 01:29] Q: No, the SB3 A2C learning rate is 0.0003, not 0.001 | A: (correction logged)
