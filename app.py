@@ -45,7 +45,7 @@ class Question(BaseModel):
 def pre_route(query: str) -> str:
     """Four-path routing: general | lookup | vault | reasoning."""
     q = query.lower()
-    has_vault = any(kw in q for kw in [
+    has_vault = any(re.search(r"\b" + re.escape(kw) + r"\b", q) for kw in [
         'ppo', 'a2c', 'bellman', 'react', 'agent', 'policy', 'gradient',
         'thompson', 'sampling', 'mae', 'epsilon', 'ucb', 'cartpole',
         'pendulum', 'dqn', 'sac', 'q-learning', 'monte carlo',
@@ -55,7 +55,7 @@ def pre_route(query: str) -> str:
         'memory', 'session', 'rolling summary', 'pinned',
         'transformer', 'attention', 'wall time', 'episode',
     ])
-    has_reasoning = any(w in q for w in ['why', 'explain', 'prove', 'derive', 'compare', 'difference', 'vs'])
+    has_reasoning = any(re.search(r"\b" + re.escape(w) + r"\b", q) for w in ['why', 'explain', 'prove', 'derive', 'compare', 'difference', 'vs'])
 
     if not has_vault:
         return 'general'
@@ -144,6 +144,21 @@ def ask(req: Question):
         path = "vault"
 
     if path == 'general':
+        import json
+        from pathlib import Path as _P
+        _QLOG = _P.home() / "projects/ml-lab/general_queries.json"
+        _log = json.loads(_QLOG.read_text()) if _QLOG.exists() else {}
+        _topic = " ".join(req.query.lower().split()[:3])
+        _log[_topic] = _log.get(_topic, 0) + 1
+        _QLOG.write_text(json.dumps(_log, indent=2))
+        if _log[_topic] == 3:
+            _stub = _topic.replace(" ", "_") + ".md"
+            _sp = _P.home() / "projects/ml-lab/notes" / _stub
+            if not _sp.exists():
+                _sp.write_text(f"# {_topic.title()}\n\n**TL;DR:** Auto-stub from 3+ general queries. Fill in.\n")
+                _idx = _P.home() / "projects/ml-lab/notes/index.md"
+                _idx.write_text(_idx.read_text() + f"\n- {_stub} \u2014 {_topic} (auto-stub)\n")
+                print(f"[AUTO-STUB] Created {_stub}")
         resp = call_ollama([{"role": "user", "content": req.query}], think=False, temperature=0.7)
         answer = resp["message"]["content"]
 
