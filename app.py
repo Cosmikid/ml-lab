@@ -140,6 +140,8 @@ def ask(req: Question):
         buf.summarize(call_ollama)
 
     path = pre_route(req.query)
+    if CORRECTION_PATTERNS.search(req.query):
+        path = "vault"
 
     if path == 'general':
         resp = call_ollama([{"role": "user", "content": req.query}], think=False, temperature=0.7)
