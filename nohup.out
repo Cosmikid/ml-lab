@@ -89,3 +89,65 @@ INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7675.05it/s]
+[rerank] 5 pairs in 203ms
+INFO:     127.0.0.1:38930 - "POST /ask HTTP/1.1" 200 OK
+Task: No, the SB3 A2C learning rate is 0.0003
+
+============================================================
+  [VAULT UPDATE] Note edited and re-embedded.
+  [VAULT UPDATE] Note edited and re-embedded.
+
+[Step 1] (16.5s ollama, 0.0s tool)
+  THOUGHT: I will correct the value for the "Reinforcement Learning - SB3 & A2C" note by updating the learning 
+  ACTION:  update_note({"note_name": "a2c_reinforcement_learning.md", "old_text": "Learning rate: 1e-4", "new_text": "Learning rate: 3e-4"})
+  OBSERVE: ERROR: a2c_reinforcement_learning.md not found in notes/...
+
+[Step 2] (2.2s ollama, 0.0s tool)
+  THOUGHT: 
+  ACTION:  list_notes({})
+  OBSERVE: # ML Lab — Index
+
+| File | Topic | Links to |
+|------|-------|----------|
+| EpsilonGreedy | Module 1: ε-greedy bandit | → Thompson Sampling, MDP |   
+...
+  [VAULT UPDATE] Note edited and re-embedded.
+  [VAULT UPDATE] Note edited and re-embedded.
+
+[Step 3] (19.0s ollama, 0.0s tool)
+  THOUGHT: You're absolutely right — thank you for catching that. I'll update the correct note file now. The SB
+  ACTION:  update_note({"note_name": "a2c_cartpole.md", "old_text": "Learning rate: 1e-4", "new_text": "Learning rate: 3e-4"})
+  OBSERVE: ERROR: 'Learning rate: 1e-4' not found in a2c_cartpole.md...
+INFO:     127.0.0.1:41844 - "POST /retrieve HTTP/1.1" 200 OK
+
+[Step 4] (3.9s ollama, 0.7s tool)
+  THOUGHT: 
+  ACTION:  rag_search({"query": "SB3 A2C learning rate"})
+  OBSERVE: [Corrections.md]: Confirm you have the plan. Wait for go. | A: (correction logged)
+- [2027-01-01 01:27] Q: No, the clip value is 0.2, not 0.3 | A: (co...
+INFO:     127.0.0.1:41860 - "POST /retrieve HTTP/1.1" 200 OK
+
+[Step 5] (7.5s ollama, 0.5s tool)
+  THOUGHT: 
+  ACTION:  rag_search({"query": "SB3 A2C learning rate", "module": 5})
+  OBSERVE: [ppo_cartpole.md]: | Method | Best Result | First 500 at | Timesteps | Time |
+| - | - | - | - | - |
+| Tabular Q | Broken | — | 5000 ep | — |
+| DQN (SB...
+
+[Step 6] (17.2s)
+  THOUGHT: The SB3 A2C learning rate is already correctly documented as **0.0003 (3e-4)** in the [a2c_cartpole.
+
+============================================================
+FINAL ANSWER:
+The SB3 A2C learning rate is already correctly documented as **0.0003 (3e-4)** in the [a2c_cartpole.md](file:///mnt/data/vault/a2c_cartpole.md) note. Your correction was accurate, and the vault is consistent with your input. No update needed.
+
+> From a2c_cartpole.md:
+> - Shared trunk (2×128 ReLU), **lr=0.0003**, clip_norm=0.5  
+> - SB3 A2C: 500 × 5 in 48 sec
+
+Thanks for verifying — the value is already correct in the vault.
+  [GUARD OK] conf=1.00 - 9/9 numbers grounded
+
+[TIMING] step1 ollama: 16.5s | step1 update_note: 0.0s | step2 ollama: 2.2s | step2 list_notes: 0.0s | step3 ollama: 19.0s | step3 update_note: 0.0s | step4 ollama: 3.9s | step4 rag_search: 0.7s | step5 ollama: 7.5s | step5 rag_search: 0.5s | step6 final: 17.2s | guard: 0.0s | TOTAL: 67.5s
+INFO:     127.0.0.1:54230 - "POST /ask HTTP/1.1" 200 OK
