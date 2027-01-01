@@ -31,5 +31,5 @@ The stochastic assumption is a design choice, not a fact about the world. UCB/TS
 | η (learning rate) | Sample weight (3x for guard flags) |
 | Regret bound | Guard flag rate (should decrease over time) |
 
-[[Thompson_Sampling]] [[UCB1]]
+[[Thompson_Sampling]] [[ucb1]]
 EOF   
