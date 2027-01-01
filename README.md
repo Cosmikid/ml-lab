@@ -2,7 +2,7 @@
 
 _A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
 
-> I built a private AI agent on a $300 mini PC. It runs a 4B model on an integrated GPU at 11 tok/s, reads 78 notes I've written over 7 weeks, corrects itself when I say "no, that's wrong," and grows its own knowledge base overnight from arXiv. No cloud. No subscription. One box. The architecture took 6 weeks. The model is the only thing I didn't build.
+> I built a private AI agent on a $300 mini PC. It runs a 4B model on an integrated GPU at 11 tok/s, reads 79 notes I've written over 7 weeks, corrects itself when I say "no, that's wrong," and grows its own knowledge base overnight from arXiv. No cloud. No subscription. One box. The architecture took 7 weeks. The model is the only thing I didn't build.
 
 
 **Read the [PORTFOLIO](PORTFOLIO.md) for the full version.**
