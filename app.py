@@ -59,7 +59,7 @@ def pre_route(query: str) -> str:
 
     if not has_vault:
         return 'general'
-    if has_reasoning:
+    if has_reasoning and not has_vault:
         return 'reasoning'
     # Simple lookup: short query, no reasoning words → direct synthesis
     is_paper_question = any(w in q for w in ['paper', 'original', 'published', 'author', 'arxiv'])
