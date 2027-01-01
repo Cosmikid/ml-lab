@@ -438,23 +438,30 @@ improves because the user corrects it, not because it optimizes itself.
 That distinction is the whole design.
 EOF   
 
-## The Vault IS the Weight Update
+## Key Discovery 23: The Vault IS the Weight Update (Jan 1)
 
-| Standard ML Concept | Z3PO Equivalent |
-|---|---|
-| Weight update (SGD step) | `update_note()` / `auto_log_correction()` — one targeted edit to the vault |
-| Learning rate | Chunk size (600 chars) — how much context one "step" can affect |
-| Gradient | The user's correction ("no, that's wrong") — the error signal |
-| Loss function | Guard flag (number not grounded in context) |
-| Overfitting | A note so specific it only helps one query (the FLIP eval catches this) |
-| Regularization | TL;DR lines (force generalization across queries) |
-| Fine-tuning | Rewriting a vault note's TL;DR to fix a specific failure mode |
-| Catastrophic forgetting | Rolling summary dropping decisions (fixed by Module 10) |
-| Experience replay | Re-embed after every correction (the new value is immediately retrievable) |
-| Inference | RAG retrieval + 4B synthesis |
-| Training data | The 77 notes (not a dataset — a curated, git-versioned knowledge base) |
+In standard ML, learning = weight update. The model's parameters change; the dataset doesn't. Z3PO inverts this: the 4B's weights are frozen (never fine-tuned, never LoRA'd, never touched). What changes is what the model *reads*. Every correction, every decision, every new paper added via `add_to_vault` is a targeted edit to 78 markdown files. The model doesn't learn. The vault learns. The model just reads the vault more carefully.
 
-"I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads."
-EOF   
+**Why this matters:** The obvious assumption is "the model needs to be updated." Fine-tune, LoRA, RLHF. All of those require GPU compute, training loops, and a dataset. None of them are possible on a 16-CU iGPU with 18 GB shared RAM. The vault-as-weight-update framing is not a metaphor — it is the only learning mechanism that fits the hardware constraint. And it works: 2/2 integration test, 0 guard flags across 540 samples, 30/30 perturbation.
+
+**The mapping is not decorative. It predicts behavior:**
+
+| Standard ML Concept | Z3PO Equivalent | Why the mapping holds |
+|---|---|---|
+| Weight update (SGD step) | `update_note()` / `auto_log_correction()` | One targeted edit, not a full retrain |
+| Learning rate | Chunk size (600 chars) | How much context one "step" can affect |
+| Gradient | The user's correction ("no, that's wrong") | The error signal that drives the edit |
+| Loss function | Guard flag (number not grounded in context) | Detects when the "weights" are wrong |
+| Overfitting | A note so specific it only helps one query | FLIP eval catches this |
+| Regularization | TL;DR lines (force generalization) | Prevents overfitting to one phrasing |
+| Fine-tuning | Rewriting a vault note's TL;DR | Targeted, low-cost, reversible |
+| Catastrophic forgetting | Rolling summary dropping decisions | Fixed by Module 10 (write to vault) |
+| Experience replay | Re-embed after every correction | New value immediately retrievable |
+| Inference | RAG retrieval + 4B synthesis | The frozen model reads the updated vault |
+| Training data | The 78 notes (curated, git-versioned) | Not a dataset — a knowledge base with provenance |
+
+**What it does NOT do:** It does not change the model's priors. The 4B still thinks `1.76e-07` is `0.00000`. It still hedges on output format during thinking mode. It still garbles "X is A, not B" into "A is B." The vault cannot fix parametric behavior. It can only *override* it with retrieved context — and the confidence guard catches the cases where the override fails.
+
+**The honest framing:** "I fine-tuned the vault, not the model. Every correction is a weight update. The learning rate is the chunk size. The loss function is the guard. I never touched the 4B's parameters — I changed what it reads. And on this hardware, that's the only option that works."   
 
 
