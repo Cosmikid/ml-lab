@@ -62,6 +62,7 @@ echo "      GPU: temp=${GPU_TEMP:-n/a}  power=${GPU_PPT:-n/a}"
 
 echo "[4/6] Vault health..."
 "$LAB/vault-status.sh" 2>/dev/null | grep -E "Notes:|chunks:|✓|⚠" | sed 's/^/      /'
+    echo -n "      Health score: " && python3 bandits/vault_health.py 2>/dev/null | head -1 | sed "s/Vault health: //"
 
 echo "[5/6] Git status..."
 cd "$LAB"
