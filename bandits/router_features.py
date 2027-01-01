@@ -25,13 +25,13 @@ def extract_features(query: str) -> list:
     word_count = len(words)
 
     # 2. Vault keyword presence (count of distinct vault keywords found)
-    vault_hits = sum(1 for kw in VAULT_KEYWORDS if kw in q)
+    vault_hits = sum(1 for kw in VAULT_KEYWORDS if re.search(r"\b" + re.escape(kw) + r"\b", q))
 
     # 3. Reasoning word presence
-    reasoning_hits = sum(1 for w in REASONING_WORDS if w in q)
+    reasoning_hits = sum(1 for w in REASONING_WORDS if re.search(r"\b" + re.escape(w) + r"\b", q))
 
     # 4. Comparison words (vs, difference, compare, between)
-    comparison_hits = sum(1 for w in ["vs", "difference", "compare", "between", "versus"] if w in q)
+    comparison_hits = sum(1 for w in ["vs", "difference", "compare", "between", "versus"] if re.search(r"\b" + re.escape(w) + r"\b", q))
 
     # 5. Number presence (any digit in query)
     has_number = 1 if re.search(r'\d', q) else 0

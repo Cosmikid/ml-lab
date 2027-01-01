@@ -139,7 +139,16 @@ def ask(req: Question):
     if buf.needs_summary():
         buf.summarize(call_ollama)
 
-    path = pre_route(req.query)
+    from router_features import extract_features
+    import pickle as _pk
+    _rf = _pk.load(open("bandits/router.pkl", "rb"))
+    _is_r1 = _rf.predict([extract_features(req.query)])[0] == "R1"
+    if _is_r1:
+        path = "reasoning"
+    else:
+        path = pre_route(req.query)
+        if path == "reasoning":
+            path = "vault"
     if CORRECTION_PATTERNS.search(req.query):
         path = "vault"
 
