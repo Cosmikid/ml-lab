@@ -89,7 +89,7 @@ _Last updated: Dec 31, 2026_
 |---|------|--------|--------|--------|
 | 50 | Self-directed arXiv watcher (failure topics → dynamic watcher) | 30 min | Agent reads papers about its own failure modes overnight | Open |
 | 51 | "The vault IS the weight update" table in dissertation | 20 min | ML concept → Z3PO equivalent. "I fine-tuned the vault, not the model." | Open |
-| 52 | Test correction → update_note in live /ask (end-to-end) | 30 min | Proves the full loop via the API | Open |
+| 52 | Test correction → update_note in live /ask (end-to-end) | 30 min | Proves the full loop via the API | ✅ Done (Jan 1) |
 | 53 | Ingest Blood SKILL.md + AGENTS.md as vault notes | 30 min | 4B has Blood syntax in retrieval context | Open |
 | 54 | blood_check tool (run blood check, return stdout) | 40 lines | Tighter ReAct loop for code, 0.2s feedback | Open |
 | 55 | Port epsilon-greedy bandit to Blood (POC) | 1 hr | Proves 4B can produce valid Blood from vault context | Open |   
