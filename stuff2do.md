@@ -1,6 +1,6 @@
 # Z3PO — Stuff to Do
 
-_Last updated: Dec 31, 2026_
+_Last updated: Jan 01, 2027_
 
 ## Done (Dec 27)
 
@@ -44,7 +44,7 @@ _Last updated: Dec 31, 2026_
 |------|---------------|---------------|
 | Perturbation | 26/30 (±4 variance) | **29/30 (±1 variance)** |
 | Guard flags | Regular | **0 / 540 samples** |
-| FLIP | 12/12 | 3-4/5 |
+| FLIP | 11/12 (±1) | 3-4/5 |
 | Quality | 17/18 | 17/18 |
 | Memory | PASS | PASS |
 
@@ -77,17 +77,40 @@ _Last updated: Dec 31, 2026_
 
 **Remaining 1 failure (4B ceiling):**
 - [x] FLIP "11.4" — **Fixed (Dec 28).** Duplicate TL;DR removed from GPU-Issue.md
-- TRANSFER "DQN overfit" — R1 says "not in context" when answer is in chunks
+- [x] TRANSFER "DQN overfit" — **Fixed (Jan 1).** Vault+reasoning → ReAct (not R1 direct synthesis).
 
 
 
 ---
 
+## Done (Jan 01)
+
+- [x] #64 multi-hop retrieval (2+ vault keywords -> separate retrieval per keyword)
+- [x] #63 auto-rollback on perturbation regression
+- [x] #62 RF router wired into live path (word-boundary features, 665 samples, acc=0.96)
+- [x] routing log: Jan 1 samples
+- [x] stuff2do: Jan 2 plan (RF, rollback, multi-hop, hierarchy)
+- [x] README_FULL: Jan 1 updates (numbers, contributions, Through-Line, file structure)
+- [x] Portfolio: numbers current
+- [x] Dissertation: dedupe + Jan 1 Through-Line
+- [x] README: 78 notes, 7 weeks, Jan 1
+- [x] #57 auto-sync docs (README scores)
+- [x] #57 auto-sync docs (README scores)
+- [x] #50 self-directed arXiv watcher (failure topics)
+- [x] Dissertation: KD24 (substring routing) + 61 done
+- [x] vault: auto-embed 2 changed note(s)
+- [x] #61 gap detection + word-boundary routing fix
+- [x] #56 done
+- [x] #56 auto-perturbation on Sunday boot
+- [x] Dissertation: #59 vault health score
+- [x] #59 vault health score at boot + mark done
+- [x] vault: auto-embed 1 changed note(s)
+
 ## Next
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
-| 50 | Self-directed arXiv watcher (failure topics → dynamic watcher) | 30 min | Agent reads papers about its own failure modes overnight | Open |
+| 50 | Self-directed arXiv watcher (failure topics → dynamic watcher) | 30 min | Agent reads papers about its own failure modes overnight | ✅ Done (Jan 01) |
 | 51 | "The vault IS the weight update" table in dissertation | 20 min | ML concept → Z3PO equivalent. "I fine-tuned the vault, not the model." | ✅ Done (Jan 1) |
 | 52 | Test correction → update_note in live /ask (end-to-end) | 30 min | Proves the full loop via the API | ✅ Done (Jan 1) |
 | 53 | Ingest Blood SKILL.md + AGENTS.md as vault notes | 30 min | 4B has Blood syntax in retrieval context | Open |
@@ -99,14 +122,13 @@ _Last updated: Dec 31, 2026_
 
 ---
 
-## Next (Dec 31 — New Year Plan)
 ## Next (Jan 1 — Tomorrow)
 
 | # | What | Effort | Impact | Status |
 |---|------|--------|--------|--------|
-| 62 | Wire RF router into live path (replace pre_route heuristic) | 30 min | Biggest accuracy jump. RF has 99% acc on 540 samples. Re-extract features with word boundaries, retrain, swap. | Open |
+| 62 | Wire RF router into live path (replace pre_route heuristic) | 30 min | Biggest accuracy jump. RF has 99% acc on 540 samples. Re-extract features with word boundaries, retrain, swap. | ✅ Done (Jan 01) |
 | 63 | Auto-rollback on perturbation regression | 15 min | Sunday test catches <29/30, auto-reverts last vault commit + re-embeds. Closes the loop. | ✅ Done (Jan 1) |
-| 64 | Multi-hop retrieval (2+ vault keywords → 2 retrievals, merge context) | 45 min | Fixes "why did X AND what was Y" class. No ReAct needed. | Open |
+| 64 | Multi-hop retrieval (2+ vault keywords → 2 retrievals, merge context) | 45 min | Fixes "why did X AND what was Y" class. No ReAct needed. | ✅ Done (Jan 1) |
 | 65 | Vault hierarchy (topic → subtopic, filter before vector search) | 2 hr | Structural. 700 chunks → ~50 candidates. Reranker works on tighter set. | Open |
 
 
@@ -138,14 +160,14 @@ _Last updated: Dec 31, 2026_
 
 | Metric | Value |
 |--------|-------|
-| Notes | 77 |
-| Chunks | 698 |
+| Notes | 79 |
+| Chunks | 703 |
 | CHUNK_SIZE | 600 |
 | Model | qwen3.5:4b (11.4 tok/s) + deepseek-r1:8b (9 tok/s, direct synthesis) |
-| Router | router.pkl (540 real samples, 457 4B / 83 R1) |
+| Router | router.pkl (665 real samples, 582 4B / 83 R1, RF live) |
 | Perturbation | 30/30 (±1 variance) |
 | Quality | 17/18 |
-| FLIP | 12/12 |
+| FLIP | 11/12 (±1) |
 | Memory | PASS |
 | Guard | 0 flags / 540 samples |
 | Tools | rag_search, list_notes, verify, search_papers, add_to_vault, update_note |
@@ -163,3 +185,25 @@ _Last updated: Dec 31, 2026_
 - **V1.3 tagged.** 30/30, 0 guard flags (540), 6 tools, 4-path router, 77 notes, 698 chunks.
 - **Remaining 1 failure:** TRANSFER DQN overfit — R1 says "not in context" when the answer is in chunks. 4B ceiling.
 - **Open items:** 50 (self-directed arXiv watcher), 51 (vault-is-weight-update table), 52 (test correction to update_note via live /ask).
+
+- [x] #64 multi-hop retrieval (2+ vault keywords -> separate retrieval per keyword)
+- [x] #63 auto-rollback on perturbation regression
+- [x] #62 RF router wired into live path (word-boundary features, 665 samples, acc=0.96)
+- [x] routing log: Jan 1 samples
+- [x] stuff2do: Jan 2 plan (RF, rollback, multi-hop, hierarchy)
+- [x] README_FULL: Jan 1 updates (numbers, contributions, Through-Line, file structure)
+- [x] Portfolio: numbers current
+- [x] Dissertation: dedupe + Jan 1 Through-Line
+- [x] README: 78 notes, 7 weeks, Jan 1
+- [x] #57 auto-sync docs (README scores)
+- [x] #57 auto-sync docs (README scores)
+- [x] #50 self-directed arXiv watcher (failure topics)
+- [x] Dissertation: KD24 (substring routing) + 61 done
+- [x] vault: auto-embed 2 changed note(s)
+- [x] #61 gap detection + word-boundary routing fix
+- [x] #56 done
+- [x] #56 auto-perturbation on Sunday boot
+- [x] Dissertation: #59 vault health score
+- [x] #59 vault health score at boot + mark done
+- [x] vault: auto-embed 1 changed note(s)
+
