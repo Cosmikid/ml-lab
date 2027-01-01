@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Nightly arXiv watcher — checks 3 topics, adds new papers as TL;DR notes to vault."""
 import subprocess, pathlib, datetime, json, hashlib, re, time, urllib.parse
+import json
 
 PROJECT = pathlib.Path("~/projects/ml-lab").expanduser()
 NOTES   = PROJECT / "notes"

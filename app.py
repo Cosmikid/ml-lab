@@ -194,6 +194,9 @@ def ask(req: Question):
         g = guard_check(answer, context_parts) if context_parts else {"confidence": 1.0}
     except NameError:
         g = {"confidence": 1.0}
+    if g.get("confidence", 1.0) < 0.5:
+        import subprocess
+        subprocess.run(["python3", "bandits/log_failure_topic.py", req.query[:40]], cwd=Path.home() / "projects/ml-lab", capture_output=True)
     return {"answer": answer, "confidence": g.get("confidence", 1.0), "path": path}
 
 

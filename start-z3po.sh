@@ -93,6 +93,7 @@ python bandits/auto_retrain.py 2>/dev/null
         echo "      Perturbation: $PERTURB_SCORE"
         if [ "$(echo "$PERTURB_SCORE" | cut -d/ -f1)" -lt 29 ] 2>/dev/null; then
             echo "      ⚠ REGRESSION DETECTED — check vault_health + recent commits"
+            python3 bandits/log_failure_topic.py "rag perturbation regression"
             echo "      Perturbation regression: $PERTURB_SCORE" >> notes/Weekly.md
         fi
     fi
