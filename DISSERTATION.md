@@ -113,8 +113,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 77 |
-| ChromaDB chunks | 698 |
+| Notes in vault | 78 |
+| ChromaDB chunks | 700 |
 | RL experiment scripts | 31 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -166,6 +166,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Lookup path (Dec 27)** | **76% of a vault lookup was the model "deciding" to call rag_search. 4th routing path skips ReAct. 21.6s → 6.5s (3.3× speedup).** |
 | **Temperature=0 + Guard Fixer (Dec 27)** | **Perturbation variance ±4 → ±1. Guard returns correction_hint naming the specific ungrounded number. 0 flags across 540 samples.** |
 | **Pin experiment + 30/30 (Dec 31)** | **Tried pinning "rolling summary" to fix FLIP "summarize." Pin v1 broke HOLD → 28/30. Pin v2 broke both → 26/30. Removed. 30/30 without pin. 4B parametric ceiling confirmed (arXiv 2603.11513).** |
+| **Router fix + correction override (Jan 1)** | **Vault+reasoning → ReAct (not R1). Correction pattern forces vault path. Last known bug closed.** |
 
 
 ---
@@ -199,6 +200,7 @@ The vault is now self-maintaining. You show up, it's already grown.
 | ~~Reranking (cross-encoder)~~ | **Done (Dec 19).** ms-marco-MiniLM-L6-v2, 62ms CPU. |
 | ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-31).** 30/30 (±1 variance) + 12/12 FLIP. "Summarize" FLIP = 4B parametric ceiling (pin tried, net negative, closed Dec 31). |
 | R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
+| DQN transfer bug | **Closed (Jan 1).** Vault+reasoning queries now route to ReAct, not R1 direct synthesis. |
 
 
 ---
@@ -383,6 +385,8 @@ test_correction.py: a 3-turn script that asks a question, logs a correction to C
 Turn 1: "What was the A2C wall time?" → "3 minutes" (wrong)
 Turn 2: "No, that's wrong. It was actually 48 seconds." → logged to Corrections.md, re-embedded
 Turn 3: "What was the A2C wall time?" → "48 seconds" (correct)
+
+**Live /ask proof (Jan 1):** Correction pattern override forces vault path (ReAct) when CORRECTION_PATTERNS matches. Model accessed a2c_cartpole.md via tool call, confirmed value already correct, reported no update needed. The decision-to-skip-update is itself the proof — the agent reads the note, evaluates, and acts.
 ```
 
 ## Dec 21 Session: V1.0 Lock-in (original)
