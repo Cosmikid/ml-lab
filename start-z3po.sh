@@ -131,6 +131,7 @@ else:
         fi
     fi
 [ "$(date +%u)" = "7" ] && python bandits/perf_alert.py 2>/dev/null
+[ "$(date +%u)" = "7" ] && python bandits/self_quiz.py 2>/dev/null
 
 z3po-status
 echo "╚══════════════════════════════════════╝"

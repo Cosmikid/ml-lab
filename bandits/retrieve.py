@@ -143,10 +143,10 @@ def retrieve(query: str, n_results: int = 5, module: int | None = None,
         _is_new = not _dist_log.exists()
         with open(_dist_log, "a") as _f:
             if _is_new:
-                _f.write("timestamp,topic,distance
-")
-            _f.write(f"{_ts},{_topic},{formatted[0]['distance']:.4f}
-")
+                _f.write("timestamp,topic,distance\n")
+
+            _f.write(f"{_ts},{_topic},{formatted[0]['distance']:.4f}\n")
+
 
     # Confidence guard: if top result distance > 0.50, no relevant chunks
     if formatted and formatted[0]["distance"] > 0.7:

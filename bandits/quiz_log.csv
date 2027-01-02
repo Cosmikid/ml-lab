@@ -1,0 +1,16 @@
+timestamp,note,query,pass
+2027-01-01 21:29,Thompson_Sampling,What is the Mean Absolute Error (MAE) achieved by Thompson S,True
+2027-01-01 21:29,Thompson_Sampling,How many arms were used in the experiment where Thompson Sam,True
+2027-01-01 21:29,Thompson_Sampling,What prior distribution does each arm start with according t,True
+2027-01-01 21:29,PolicyGradients,Policy Gradient methods optimize behavior directly without u,True
+2027-01-01 21:29,PolicyGradients,The gradient in Policy Gradient methods points in the direct,True
+2027-01-01 21:29,PolicyGradients,A stochastic policy π\_θ(a|s) is a probability distribution ,True
+2027-01-01 21:29,a2c_cartpole,What is the wall time for the custom A2C algorithm?,True
+2027-01-01 21:29,a2c_cartpole,How many ReLU layers are in the shared trunk of the Actor ne,False
+2027-01-01 21:29,a2c_cartpole,What is the learning rate used in the training experiment?,True
+2027-01-01 21:29,Physics2026,What is the number of qubits in the Google Willow system?,True
+2027-01-01 21:29,Physics2026,When did the Quantum Computing error-correction threshold be,True
+2027-01-01 21:29,Physics2026,What is the logical memory fidelity percentage for the Quant,True
+2027-01-01 21:29,SingularityNET,Who founded SingularityNET?,True
+2027-01-01 21:29,SingularityNET,Which blockchain did SingularityNET migrate from in 2020-202,True
+2027-01-01 21:29,SingularityNET,What specific technology did Dr. Goertzel praise as superior,True
