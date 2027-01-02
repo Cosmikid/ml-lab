@@ -43,6 +43,29 @@ def fetch_arxiv(arxiv_id: str) -> dict | None:
     }
 
 
+def generate_tldr(title, abstract):
+    try:
+        payload = json.dumps({
+            "model": "qwen3.5:4b",
+            "prompt": "Write a single-sentence TL;DR (max 20 words) for this paper. No preamble. Title: " + title + " Abstract: " + abstract[:500],
+            "stream": False,
+            "options": {"temperature": 0}
+        })
+        req = urllib.request.Request(
+            "http://localhost:11434/api/generate",
+            data=payload.encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            result = json.loads(resp.read())
+        t = result.get("response", "").strip()
+        if t and len(t) > 10:
+            return t
+    except Exception:
+        pass
+    return abstract[:200] + "..."
+
+
 def add_to_vault(arxiv_id: str) -> str:
     """Fetch paper, write note, add to index, re-embed. Returns confirmation."""
     paper = fetch_arxiv(arxiv_id)
@@ -64,9 +87,10 @@ def add_to_vault(arxiv_id: str) -> str:
     if len(paper["authors"]) > 5:
         authors_str += " et al."
 
+    tldr = generate_tldr(title, paper["abstract"])
     note = f"""# {title}
 
-> TL;DR: {paper['abstract'][:200]}...
+> TL;DR: {tldr}
 
 ## Metadata
 
