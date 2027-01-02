@@ -1,8 +1,8 @@
 # Z3PO — Local-First AI Agent
 
-_A private, self-improving AI agent. 10 modules. 4B on an AMD iGPU. No cloud._
+_A private, self-improving AI agent. 14 modules. 4B on an AMD iGPU. No cloud._
 
-> I built a private AI agent on a $300 mini PC. It runs a 4B model on an integrated GPU at 11 tok/s, reads 79 notes I've written over 7 weeks, corrects itself when I say "no, that's wrong," and grows its own knowledge base overnight from arXiv. No cloud. No subscription. One box. The architecture took 7 weeks. The model is the only thing I didn't build.
+> I built a private AI agent on a $300 mini PC. It runs a 4B model on an integrated GPU at 11 tok/s, reads 83 notes I've written over 7 weeks, corrects itself when I say "no, that's wrong," and grows its own knowledge base overnight from arXiv. No cloud. No subscription. One box. The architecture took 7 weeks. The model is the only thing I didn't build.
 
 
 **Read the [PORTFOLIO](PORTFOLIO.md) for the full version.**
@@ -29,7 +29,7 @@ Python 3.14, Ollama (Vulkan), ChromaDB, FastAPI, PyTorch, DuckDB
 
 ## Tests
 
-FLIP 11/12, Perturbation 29/30 (±1 variance), Quality 17/18, Memory PASS (3-4/4, cross-session)
+FLIP 12/12, Perturbation 29/30 (±1), Quality 17/18, Memory PASS, Self-quiz 15/15
 
 ---
 
