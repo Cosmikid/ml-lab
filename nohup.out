@@ -215,3 +215,188 @@ INFO:     127.0.0.1:41320 - "POST /ask HTTP/1.1" 200 OK
 INFO:     127.0.0.1:54996 - "POST /ask HTTP/1.1" 200 OK
 [AUTO-STUB] Created what_is_the.md
 INFO:     127.0.0.1:55006 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37252 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33534 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45368 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49658 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54994 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39154 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34192 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42412 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38570 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39598 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58118 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53336 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36444 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47846 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48542 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48468 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42220 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57712 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43548 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44934 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48358 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60520 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33750 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57664 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50550 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57730 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40174 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56326 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41660 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51212 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48766 - "POST /retrieve HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [380812]
+INFO:     Started server process [398256]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49540 - "POST /ask HTTP/1.1" 200 OK
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 6951.01it/s]
+[rerank] 5 pairs in 180ms
+INFO:     127.0.0.1:39872 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [398256]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-398256-4fgktph1'}
+  warnings.warn(
+INFO:     Started server process [400128]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+Task: What was the DQN overfit result and the A2C wall time?
+
+============================================================
+INFO:     127.0.0.1:53488 - "POST /retrieve HTTP/1.1" 200 OK
+
+[Step 1] (10.5s ollama, 0.0s tool)
+  THOUGHT: 
+  ACTION:  rag_search({"query": "DQN overfit result timesteps", "module": 5})
+  OBSERVE: [ppo_cartpole.md]: | Method | Best Result | First 500 at | Timesteps | Time |
+| - | - | - | - | - |
+| Tabular Q | Broken | — | 5000 ep | — |
+| DQN (SB...
+
+[Step 2] (11.5s)
+  THOUGHT: **DQN overfit result**: ~160 (at 200k timesteps)  
+**A2C wall time**: ~3 min or 48 sec depending on 
+
+============================================================
+FINAL ANSWER:
+**DQN overfit result**: ~160 (at 200k timesteps)  
+**A2C wall time**: ~3 min or 48 sec depending on implementation:
+- Custom A2C: ~3 min (~150k timesteps) - wobbly performance (500→60→500)
+- SB3 A2C: 48 seconds (50k timesteps, clean 500×5 result)
+
+The wall time difference comes from training configuration - custom vs stable baseline implementations.
+  [GUARD OK] conf=1.00 - 10/10 numbers grounded
+
+[TIMING] step1 ollama: 10.5s | step1 rag_search: 0.0s | step2 final: 11.5s | guard: 0.0s | TOTAL: 22.0s
+INFO:     127.0.0.1:36534 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48488 - "POST /ask HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/uvicorn/protocols/http/httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/home/daily/projects/ml-lab/.venv/lib/python3.14/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "/home/daily/projects/ml-lab/app.py", line 185, in ask
+    chunks = [c for c in _all if c["id"] not in _seen and not _seen.add(c["id"])]
+                                 ~^^^^^^
+KeyError: 'id'
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [400128]
+INFO:     Started server process [400556]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7177.58it/s]
+[rerank] 6 pairs in 177ms
+INFO:     127.0.0.1:44088 - "POST /ask HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [400556]
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-400556-4fq6g4lc'}
+  warnings.warn(

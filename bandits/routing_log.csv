@@ -699,3 +699,4 @@ Confirm you have the plan. Wait for go.",qwen3.5:4b,OK,1,19733.049869537354,real
 2027-01-01T02:30:01.602234,What is the dimensionality of nomic-embed-text?,qwen3.5:4b,OK,4,24114.5601272583,real
 2027-01-01T02:30:33.146799,Why did tabular Q-Learning fail? State space size?,qwen3.5:4b,OK,2,31513.639211654663,real
 2027-01-01T02:30:44.275360,What does the verify tool check against?,qwen3.5:4b,OK,1,11103.05643081665,real
+2027-01-01T11:12:48.938712,What was the DQN overfit result and the A2C wall time?,qwen3.5:4b,OK,2,22023.545265197754,real
