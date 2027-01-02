@@ -213,12 +213,19 @@ def update_note(note_name: str, old_text: str, new_text: str) -> str:
         return f"ERROR: '{old_text[:50]}' not found in {note_name}"
     content = content.replace(old_text, new_text, 1)
     note_path.write_text(content)
+    # Verify write
+    verify_content = note_path.read_text()
+    if new_text not in verify_content:
+        return f"ERROR: write verified but '{new_text[:40]}' not found on disk in {note_name}"
+
     # Re-embed
-    subprocess.run(
+    result = subprocess.run(
         ["python", "bandits/embed.py"],
         cwd=Path(__file__).parent.parent,
-        capture_output=True, text=True
+        capture_output=True, text=True, timeout=120
     )
+    if result.returncode != 0:
+        return f"OK: replaced '{old_text[:40]}' with '{new_text[:40]}' in {note_name}. WARNING: re-embed failed ({result.stderr[:100]}). Run 'book' manually."
     return f"OK: replaced '{old_text[:40]}' with '{new_text[:40]}' in {note_name}. Re-embedded."
 
 
