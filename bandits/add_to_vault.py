@@ -66,6 +66,26 @@ def generate_tldr(title, abstract):
     return abstract[:200] + "..."
 
 
+def suggest_wikilinks(title, abstract, max_links=5):
+    """Scan existing notes for keyword overlap. Return list of [[NoteName]] links."""
+    import re as _re
+    from pathlib import Path as _P
+    notes_dir = _P(__file__).parent.parent / "notes"
+    # Extract keywords from title + first 200 chars of abstract
+    text = (title + " " + abstract[:200]).lower()
+    words = _re.findall(r"[a-z]{4,}", text)  # words 4+ chars
+    links = []
+    for f in notes_dir.glob("*.md"):
+        if f.name in ("index.md", "topics.json", "Corrections.md", "Weekly.md"):
+            continue
+        note_text = f.read_text()[:300].lower()  # title + TL;DR
+        overlap = sum(1 for w in words if w in note_text)
+        if overlap >= 2:
+            links.append((overlap, f.stem))
+    links.sort(reverse=True)
+    return [f"[[{name}]]" for _, name in links[:max_links]]
+
+
 def add_to_vault(arxiv_id: str) -> str:
     """Fetch paper, write note, add to index, re-embed. Returns confirmation."""
     paper = fetch_arxiv(arxiv_id)
@@ -116,6 +136,12 @@ def add_to_vault(arxiv_id: str) -> str:
     index_line = f"| {safe_name} | {title[:50]} | [[LLM_Agents]] |\n"
     with open(INDEX, "a") as f:
         f.write(index_line)
+
+    # Auto-wikilinks (#74)
+    related = suggest_wikilinks(title, paper["abstract"])
+    if related:
+        with open(note_path, "a") as f:
+            f.write("\n## Related\n\n" + " ".join(related) + "\n")
 
     # Re-embed
     try:
