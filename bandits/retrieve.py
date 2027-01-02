@@ -7,6 +7,8 @@ import urllib.request
 from pathlib import Path
 
 import chromadb
+import datetime
+from collections import defaultdict
 from rerank import rerank
 
 CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"
@@ -133,6 +135,19 @@ def retrieve(query: str, n_results: int = 5, module: int | None = None,
             "topic": meta.get("topic", "misc"),
             "distance": dist,
         })
+    # Log top-1 distance per topic
+    if formatted:
+        _dist_log = Path(__file__).parent.parent / "bandits" / "distance_log.csv"
+        _ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+        _topic = formatted[0].get("topic", "misc")
+        _is_new = not _dist_log.exists()
+        with open(_dist_log, "a") as _f:
+            if _is_new:
+                _f.write("timestamp,topic,distance
+")
+            _f.write(f"{_ts},{_topic},{formatted[0]['distance']:.4f}
+")
+
     # Confidence guard: if top result distance > 0.50, no relevant chunks
     if formatted and formatted[0]["distance"] > 0.7:
         return []

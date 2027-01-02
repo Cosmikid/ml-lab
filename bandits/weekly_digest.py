@@ -52,6 +52,42 @@ def eval_score():
         return "no eval runs"
     return f"latest: {csvs[-1].name}"
 
+def distance_trend():
+    """Flag any topic bucket whose avg top-1 distance drifted >0.05 from 2-week baseline."""
+    import csv as _csv
+    from collections import defaultdict
+    from datetime import timedelta
+    log_file = PROJECT / "bandits" / "distance_log.csv"
+    if not log_file.exists():
+        return "no distance data yet"
+    with open(log_file) as f:
+        rows = list(_csv.DictReader(f))
+    if not rows:
+        return "no distance data yet"
+    now = datetime.datetime.now()
+    recent, baseline = defaultdict(list), defaultdict(list)
+    for r in rows:
+        try:
+            ts = datetime.datetime.strptime(r["timestamp"], "%Y-%m-%d %H:%M")
+            d = float(r["distance"])
+            t = r["topic"]
+            if (now - ts).days <= 7:
+                recent[t].append(d)
+            elif (now - ts).days <= 14:
+                baseline[t].append(d)
+        except (ValueError, KeyError):
+            pass
+    alerts = []
+    for topic in sorted(set(list(recent.keys()) + list(baseline.keys()))):
+        r_avg = sum(recent[topic]) / len(recent[topic]) if recent[topic] else None
+        b_avg = sum(baseline[topic]) / len(baseline[topic]) if baseline[topic] else None
+        if r_avg and b_avg and (r_avg - b_avg) > 0.05:
+            alerts.append(f"{topic}: {b_avg:.3f} -> {r_avg:.3f} (+{r_avg-b_avg:.3f})")
+    if alerts:
+        return "DRIFT: " + "; ".join(alerts)
+    return "stable (no drift >0.05)"
+
+
 def main():
     print()
     print("╔══════════════════════════════════════════════════╗")
@@ -79,7 +115,8 @@ def main():
     # Write to notes/Weekly.md
     digest_path = NOTES / "Weekly.md"
     ts = datetime.datetime.now().strftime("%Y-%m-%d")
-    entry = f"\n## {ts}\n\n- Notes updated: {len(week)}\n- Corrections: {corrections}\n- Decisions: {decisions}\n- Pinned: {pins}\n- Router: {routing_stats()}\n- Eval: {eval_score()}\n"
+    entry = f"\n## {ts}\n\n- Notes updated: {len(week)}\n- Corrections: {corrections}\n- Decisions: {decisions}\n- Pinned: {pins}\n- Router: {routing_stats()}
+- Distance: {distance_trend()}\n- Eval: {eval_score()}\n"
     with open(digest_path, "a") as f:
         f.write(entry)
     print(f"\n  Written to notes/Weekly.md")
