@@ -32,7 +32,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Corrects itself | Regex detect, auto-log to Corrections.md, re-embed |
 | Logs decisions | Regex detect, auto-log to Decisions.md, re-embed |
 | Verifies math | Sympy + FACTS dict. Auto-verifies numeric answers. |
-| Self-maintains | 8 automation modules: auto-embed, arXiv watcher, thermal watchdog, weekly digest, perf alert, auto-retrain, session resumption, auto-extend vault |
+| Self-maintains | 12+ automation modules: auto-embed, arXiv watcher, thermal watchdog, weekly digest, perf alert, auto-retrain, session resumption, auto-extend vault |
 | Multi-hop retrieval | 2+ vault keywords → separate retrieval per keyword, merge context |
 | Vault health | 0-100 score at boot (orphans, broken links, missing TL;DRs, sci-notation) |
 | Self-tests | Auto-perturbation Sunday boot, auto-rollback on regression |
@@ -67,7 +67,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "The vault IS the weight update" | Articulation |
 | Vault health score (0-100) at boot | Mechanism |
 | Multi-hop retrieval (2+ keywords → separate retrieval, merge) | Mechanism |
-| | "Corrections are immune memory — every fix becomes a permanent test" | Mechanism |
+| "Corrections are immune memory — every fix becomes a permanent test" | Mechanism |
 | "Self-diagnosis: the system explains *why* it failed, not just *that* it failed" | Mechanism |
 | "Disambiguation guard: the vault patches itself when the model pulls from the wrong prior" | Mechanism |
 | Topic hierarchy as pre-retrieval filter (structural narrowing before vector search) | Mechanism |
@@ -94,7 +94,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 
 ---
 
-## Architecture (10 Modules)
+## Architecture (14 Modules)
 
 | # | Module | Status |
 |---|--------|--------|
