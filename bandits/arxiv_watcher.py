@@ -80,6 +80,16 @@ _TL;DR — auto-added by arXiv watcher ({ts})._
 *Created: {ts}*
 """
     note_path.write_text(content)
+
+    # Auto-classify topic (#66)
+    from retrieve import classify_topic
+    topic = classify_topic(content[:200]) or "misc"
+    topics_path = pathlib.Path(__file__).parent.parent / "notes" / "topics.json"
+    topics = json.load(open(topics_path)) if topics_path.exists() else {}
+    note_name = note_path.stem
+    topics[note_name] = topic
+    json.dump(topics, open(topics_path, "w"), indent=2)
+
     return note_path.name
 
 def main():
