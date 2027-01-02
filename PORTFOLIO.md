@@ -1,27 +1,31 @@
 # Z3PO — Local-First AI Agent
 
-_A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No cloud. 10 modules. The default model is 4B. 9B/14B run on the same GPU but hit the iGPU compute ceiling. The architecture compensates. I identified four failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint._
+_A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No cloud. 14 modules. The default model is 4B. 9B/14B run on the same GPU but hit the iGPU compute ceiling. The architecture compensates. I identified four failure modes not documented anywhere and engineered specific fixes for each under a hardware constraint._
 
 **Stack:** Python 3.14 · Ollama (Vulkan) · ChromaDB · FastAPI · PyTorch · DuckDB
 
-| | V1.0 (Dec 21) | V1.1 (Dec 27) | V1.3 (Dec 28) |
-|---|---|---|---|
-| Lookup path | 21.6s (ReAct) | **8-12s** (direct synthesis) | **~6.5s** (lookup path) |
-| Tools | 3 | **6** | **6** |
-| Correction eval | Not tested | **2/2 PASS** | **2/2 PASS** |
-| Vault self-expansion | Manual | **Automatic** | **Automatic** |
-| Paper questions | No routing | **is_paper_question** | **is_paper_question** |
-| Perturbation | 26/30 (±4) | 29/30 (±1) | **30/30 (±1)** |
-| Guard flags | Regular | 0/540 | **0/540** |
-| Router paths | 2 | 4 | **4** |
-| Automation | — | — | **8 modules live** |
+| | V1.0 (Dec 21) | V1.1 (Dec 27) | V1.3 (Dec 28) | V1.4 (Jan 1) |
+|---|---|---|---|---|
+| Lookup path | 21.6s (ReAct) | **8-12s** (direct synthesis) | **~6.5s** (lookup path) | **~6.5s** + topic pre-filter |
+| Tools | 3 | **6** | **6** | **6** |
+| Correction eval | Not tested | **2/2 PASS** | **2/2 PASS** | **2/2 PASS** + auto-test gen |
+| Vault self-expansion | Manual | **Automatic** | **Automatic** | **Automatic** + auto-TL;DR + auto-wikilinks |
+| Paper questions | No routing | **is_paper_question** | **is_paper_question** | **is_paper_question** |
+| Perturbation | 26/30 (±4) | 29/30 (±1) | **30/30 (±1)** | **29/30 (±1)** + **15/15 self-quiz** |
+| Guard flags | Regular | 0/540 | **0/540** | **0/540** |
+| Router paths | 2 | 4 | **4** | **4** (RF, 701+ samples) |
+| Automation | — | — | **8 modules live** | **12+ modules live** |
+| Self-diagnosis | — | — | — | **retrieval vs generation** |
+| Smart rollback | — | — | blind revert | **diagnosis-aware** |
+| Topics | — | — | — | **6 (rl, crypto, science, transformers, infra, misc)** |
+| Notes | — | — | 77 | **83** |
 ---
 
 ## What It Does
 
 | Capability | How |
 |-----------|-----|
-| Knows your work | RAG over 79 notes, 703 chunks, nomic-embed-text |
+| Knows your work | RAG over 83 notes, 529 chunks, 6 topics, nomic-embed-text |
 | Decides its own steps | ReAct loop, 6 tools (rag_search, list_notes, verify, search_papers, add_to_vault, update_note) |
 | Routes queries | Random forest router (router.pkl): 4B for lookups, R1 8B for reasoning/comparisons |
 | Remembers across sessions | Rolling summary + ChromaDB session store |
@@ -33,6 +37,13 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Vault health | 0-100 score at boot (orphans, broken links, missing TL;DRs, sci-notation) |
 | Self-tests | Auto-perturbation Sunday boot, auto-rollback on regression |
 | Observability | `z3po-stats` (DuckDB: path distribution, latency, guard rate, top topics) |
+| Topic-filtered retrieval | 6-topic pre-filter narrows 703→~120 candidates before vector search |
+| Auto-ingest pipeline | New notes get topic tag, TL;DR, and wikilinks automatically |
+| Self-quiz (comprehension) | 4B generates questions from random notes, answers via RAG, checks understanding |
+| Disambiguation guard | If quiz answer contradicts note's TL;DR, auto-appends clarification to vault |
+| Immune memory | Every correction auto-generates a permanent perturbation test |
+| Self-diagnosis | Failed evals classified: retrieval_miss vs generation_error |
+| Distance drift alert | Weekly digest flags any topic bucket whose avg distance drifted >0.05 |
 | Self-directed learning | arXiv watcher reads papers about its own failure modes overnight |
 
 ---
@@ -56,6 +67,11 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | "The vault IS the weight update" | Articulation |
 | Vault health score (0-100) at boot | Mechanism |
 | Multi-hop retrieval (2+ keywords → separate retrieval, merge) | Mechanism |
+| | "Corrections are immune memory — every fix becomes a permanent test" | Mechanism |
+| "Self-diagnosis: the system explains *why* it failed, not just *that* it failed" | Mechanism |
+| "Disambiguation guard: the vault patches itself when the model pulls from the wrong prior" | Mechanism |
+| Topic hierarchy as pre-retrieval filter (structural narrowing before vector search) | Mechanism |
+| Self-quiz: the system tests whether it *understands* its own vault, not just retrieves it | Mechanism |
 | Guard as failure-topic feed for arXiv watcher | Mechanism |
 
 ---
@@ -96,6 +112,10 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | 10c | Cross-Encoder Reranker (ms-marco-MiniLM-L6-v2, 62ms CPU) | Live |
 | 10d | Confidence Guard (rule-based number-grounding, guard.py) | Live |
 | 10e | Model Router (random forest, 4B vs R1 8B) | Live |
+| 10f | Topic Filter (6-topic pre-retrieval narrowing) | Live |
+| 10g | Self-Quiz (comprehension check, Sunday) | Live |
+| 10h | Disambiguation Guard (auto-patch on quiz failure) | Live |
+| 10i | Distance Trend (drift alert in weekly digest) | Live |
 
 ---
 
@@ -140,6 +160,7 @@ _A private, self-improving AI agent built on a single AMD Rembrandt mini PC. No 
 | Self-correction detection | 5/5 |
 | Memory integration (31 turns) | 3/3 |
 | Perturbation eval (FLIP/HOLD/TRANSFER) | 29/30 (±1 variance) + 11/12 FLIP |
+| Self-quiz (comprehension, 5 notes × 3 questions) | 15/15 |
 
 
 
