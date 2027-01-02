@@ -80,6 +80,14 @@ def add_to_vault(arxiv_id: str) -> str:
 """
     note_path.write_text(note)
 
+    # Auto-classify topic
+    from retrieve import classify_topic
+    topic = classify_topic(note[:200]) or "misc"
+    topics_path = NOTES / "topics.json"
+    topics = json.load(open(topics_path)) if topics_path.exists() else {}
+    topics[safe_name] = topic
+    json.dump(topics, open(topics_path, "w"), indent=2)
+
     # Add to index.md
     index_line = f"| {safe_name} | {title[:50]} | [[LLM_Agents]] |\n"
     with open(INDEX, "a") as f:
