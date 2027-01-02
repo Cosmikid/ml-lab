@@ -110,6 +110,28 @@ def main():
     print(f"    Pinned:      {pins} active")
 
     print(f"\n  Router:  {routing_stats()}")
+    print(f"  Dist:    {distance_trend()}")
+    # Correction test count (#70)
+    import json as _json
+    _ct_file = PROJECT / "bandits" / "correction_tests.json"
+    _ct_count = len(_json.loads(_ct_file.read_text())) if _ct_file.exists() else 0
+    print(f"  Tests:   {30 + _ct_count} total ({_ct_count} from corrections)")
+    # Failure diagnosis summary (#71)
+    import csv as _csv2
+    _fd_file = PROJECT / "bandits" / "failure_diagnosis.csv"
+    if _fd_file.exists():
+        with open(_fd_file) as _f:
+            _fd_rows = list(_csv2.DictReader(_f))
+        _recent = [r for r in _fd_rows if r["timestamp"][:7] == datetime.datetime.now().strftime("%Y-%m")]
+        if _recent:
+            from collections import Counter as _C2
+            _causes = _C2(r["diagnosis"].split(" (")[0] for r in _recent)
+            _fd_str = ", ".join(f"{v}x {k}" for k, v in _causes.most_common())
+            print(f"  Diag:    {_fd_str}")
+        else:
+            print(f"  Diag:    no failures this month")
+    else:
+        print(f"  Diag:    no failures logged")
     print(f"  Eval:    {eval_score()}")
 
     # Write to notes/Weekly.md
