@@ -96,8 +96,35 @@ python bandits/auto_retrain.py 2>/dev/null
             _LAST=$(git log -1 --format=%ct -- notes/ 2>/dev/null)
             _NOW=$(date +%s)
             if [ -n "$_LAST" ] && [ $((_NOW - _LAST)) -lt 86400 ]; then
-                echo "      Rolling back last notes/ commit..."
-                git revert --no-edit HEAD -- notes/ 2>/dev/null && python3 bandits/embed.py 2>/dev/null && echo "      ✓ Rolled back + re-embedded"
+                # #73: Check diagnosis before reverting
+                _DIAG=$(python3 -c "
+import csv, sys
+from pathlib import Path
+from datetime import datetime
+f = Path('bandits/failure_diagnosis.csv')
+if not f.exists():
+    print('unknown')
+    sys.exit()
+rows = list(csv.DictReader(open(f)))
+recent = [r for r in rows if r['timestamp'][:10] == datetime.now().strftime('%Y-%m-%d')]
+if not recent:
+    print('unknown')
+else:
+    causes = [r['diagnosis'].split(' (')[0] for r in recent]
+    if all(c == 'generation_error' for c in causes):
+        print('generation_only')
+    elif any(c == 'retrieval_miss' for c in causes):
+        print('retrieval')
+    else:
+        print('unknown')
+" 2>/dev/null)
+                if [ "$_DIAG" = "generation_only" ]; then
+                    echo "      ⚠ All failures are generation_error — skipping vault revert."
+                    echo "      Check model/temperature, not the vault."
+                else
+                    echo "      Rolling back last notes/ commit (diagnosis: $_DIAG)..."
+                    git revert --no-edit HEAD -- notes/ 2>/dev/null && python3 bandits/embed.py 2>/dev/null && echo "      ✓ Rolled back + re-embedded"
+                fi
             fi
             python3 bandits/log_failure_topic.py "rag perturbation regression"
             echo "      Perturbation regression: $PERTURB_SCORE" >> notes/Weekly.md
