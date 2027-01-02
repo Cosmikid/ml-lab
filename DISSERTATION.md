@@ -27,7 +27,7 @@ These are not limitations to apologize for. They are the design parameters. Ever
 
 ---
 
-## The Architecture (10 Modules)
+## The Architecture (14 Modules)
 
 | # | Module | What it does | Status |
 |---|--------|-------------|--------|
@@ -45,6 +45,10 @@ These are not limitations to apologize for. They are the design parameters. Ever
 | 10b | Pinned Facts | detect_pin() + auto_log_pin() + Pinned.md. Always-injected constraints, structurally immune to summarization. | ✅ |
 | 10d | Confidence Guard | guard.py: number-grounding check. Catches parametric override post-hoc. | ✅ |
 | 10e | Model Router | Random forest (router.pkl): 4B vs R1 8B. 10 features, 665 samples. | ✅ |
+| 10f | Topic Filter | 6-topic pre-retrieval narrowing. 703→~120 candidates before vector search. | ✅ |
+| 10g | Self-Quiz | 4B generates questions from random notes, answers via RAG, checks comprehension. 15/15. | ✅ |
+| 10h | Disambiguation Guard | If quiz answer contradicts note's TL;DR, auto-appends clarification + re-embeds. | ✅ |
+| 10i | Distance Trend | Logs top-1 distance per topic per query. Weekly digest flags drift >0.05. | ✅ |
 
 The RL curriculum is not just study material. It is the **operating manual** for how the agent thinks:
 
@@ -113,8 +117,8 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 
 | Metric | Value |
 |--------|-------|
-| Notes in vault | 79 |
-| ChromaDB chunks | 703 |
+| Notes in vault | 83 |
+| ChromaDB chunks | 529 |
 | RL experiment scripts | 31 |
 | Test questions passing | 17/18 |
 | Open Book (general knowledge) | 5/5 correct |
@@ -171,6 +175,7 @@ FLIP eval: 4B = 4/5, 14B = 0/5. In 4 of 5 cases, the 14B model read the correct 
 | **Vault health score (Jan 1)** | **One number at boot. 95/100. Orphans, broken links, missing TL;DRs, sci-notation, stale notes. Catches vault drift before it becomes a retrieval failure.** |
 | **Word-boundary routing fix (Jan 1)** | **"Capital" contains "api." Substring matching was silently misrouting general queries to vault for 6 weeks. Two lines of regex.** |
 | **Auto-perturbation + z3po-stats + gap detection + self-directed watcher + auto-sync (Jan 1)** | **5 more modules. The system tests itself, reports itself, and reads papers about its own failures overnight. 13 items in one session.** |
+| **Topic filter + self-quiz + disambiguation guard + immune memory (Jan 1, Session 2)** | **14 items. The system classifies its own notes, quizzes itself, diagnoses its own failures, patches its own vault, and turns every correction into a permanent test. The self-improvement loop is closed.** |
 
 
 ---
@@ -196,6 +201,19 @@ The loop: arXiv watcher and `search_papers` create notes → auto-embed detects 
 
 The vault is now self-maintaining. You show up, it's already grown.
 
+### Session 2 Additions (Jan 1)
+
+Four more modules built alongside the topic filter:
+
+| Module | What it does |
+|--------|-------------|
+| Self-quiz | Sunday boot: 4B generates 3 questions from 5 random notes, answers via full RAG, checks comprehension. 15/15 baseline. |
+| Disambiguation guard | If quiz answer contradicts note's TL;DR, auto-appends clarification + re-embeds. Vault patches itself. |
+| Distance trend | Every retrieval logs top-1 distance per topic. Weekly digest flags any bucket that drifted >0.05 from 2-week baseline. |
+| Smart rollback | Reads failure_diagnosis.csv before reverting. Only reverts vault on retrieval_miss. Skips on generation_error. |
+
+The loop is now: quiz → fail → diagnose → disambiguate → re-embed → quiz passes next time. No human in the loop.
+
 ## What's Left
 
 | Item | Why it's parked |
@@ -205,6 +223,7 @@ The vault is now self-maintaining. You show up, it's already grown.
 | ~~Perturbation eval (FLIP/HOLD/TRANSFER)~~ | **Done (Dec 19-31).** 30/30 (±1 variance) + 12/12 FLIP. "Summarize" FLIP = 4B parametric ceiling (pin tried, net negative, closed Dec 31). |
 | R1 8B in ReAct loop | **Confirmed not possible (Dec 25).** No tool-call tokens in chat template. Direct-synthesis path is the fix. ReAct is 4B-only. |
 | DQN transfer bug | **Closed (Jan 1).** Vault+reasoning queries now route to ReAct, not R1 direct synthesis. |
+| Hybrid BM25 + vector search | **Parked.** ~1 hr. Biggest retrieval quality jump available. Do when perturbation drops below 29/30 consistently. |
 
 
 ---
@@ -285,7 +304,7 @@ retrieval routing problem (module filter too restrictive), not a confidence prob
 
 ## Key Discovery 13: The Router Scales Without Changing the Model (Dec 21)
 
-A 10-feature random forest (100 trees, depth 4, 665 training samples (582 4B / 83 R1)) routes each query
+A 10-feature random forest (100 trees, depth 4, 701+ training samples (582 4B / 83 R1)) routes each query
 to either 4B (7s) or R1 8B (~76s, direct synthesis only). Features: word count, vault keyword presence,
 reasoning words ("why", "explain", "prove"), comparison words ("vs", "difference"),
 number presence, query length.
@@ -349,6 +368,18 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 ## Key Discovery 19: The Lookup Path Eliminates the ReAct Tax (Dec 27)
 
 
+## Key Discovery 25: The Self-Quiz Catches Comprehension Gaps Invisible to Perturbation (Jan 1)
+
+Perturbation tests whether the system can *find* the right chunk. Self-quiz tests whether it can *use* the right chunk. The Jasmin case: the model retrieved the correct note but answered "Java bytecode compiler" (its parametric prior) instead of "verified compiler → constant-time assembly" (the vault's meaning). No perturbation test would catch this — the retrieval was correct, the generation was wrong.
+
+The disambiguation guard closes the loop: if the quiz answer contradicts the note's TL;DR, it auto-appends a `> ⚠ Disambiguation:` line to the note and re-embeds. Next quiz run, the question passes. The system patched its own comprehension gap without human intervention. 14/15 → 15/15 in one cycle.
+
+## Key Discovery 26: Corrections Are Immune Memory (Jan 1)
+
+Every correction that fires `update_note` now auto-generates a permanent perturbation test case. The test suite grows organically from real failures instead of being manually curated. The system remembers its own mistakes forever — a corrected value can never silently regress without triggering a test failure.
+
+Combined with self-diagnosis and smart rollback, the failure loop is: correction → test generated → Sunday eval runs it → if it fails, diagnosis classifies the cause → rollback only fires on retrieval errors, not generation errors. The system doesn't just remember what it got wrong — it knows *why* it got wrong, and only reverts when reverting would actually help.
+
 ## V1.3 Test Lock-in (Dec 28)
 
 | Test | V1.0 | V1.1 | V1.3 |
@@ -362,6 +393,25 @@ Setting temperature=0 on the final-answer step (and R1 direct-synthesis path) re
 | Tools | 3 | 6 | **6** |
 | Router paths | 2 | 4 | **4** |
 | Automation | — | — | **8 modules live** |
+
+## V1.4 Test Lock-in (Jan 1)
+
+| Test | V1.3 | V1.4 |
+|------|------|------|
+| Perturbation | 30/30 (±1) | **29/30 (±1)** |
+| Self-quiz | — | **15/15** |
+| Guard | 0 / 540 | **0 / 540** |
+| FLIP | 11/12 (±1) | **12/12** |
+| Quality | 17/18 | 17/18 |
+| Memory | PASS | PASS |
+| Correction (integration) | 2/2 | **2/2** + auto-test gen |
+| Tools | 6 | **6** |
+| Router paths | 4 | **4** (RF, 701+ samples) |
+| Topics | — | **6** |
+| Automation | 8 modules | **12+ modules** |
+| Self-diagnosis | — | **retrieval vs generation** |
+| Smart rollback | Blind revert | **Diagnosis-aware** |
+| Notes | 77 | **83** |
 Latency breakdown revealed that 76% of a simple vault lookup (21.6s total) was spent in step 1 — the model "deciding" to call rag_search. The actual answer took 3.7s. Retrieval was 1.5s. The fix: a 4th routing path (lookup) that skips ReAct entirely for short vault queries (≤10 words, no reasoning words, no paper keywords). Pre-retrieved context injected into a single 4B call. Result: 21.6s → 6.5s (3.3x speedup) on the most common query type.
 
 **The 4-path router:**
@@ -444,7 +494,7 @@ EOF
 
 ## Key Discovery 23: The Vault IS the Weight Update (Jan 1)
 
-In standard ML, learning = weight update. The model's parameters change; the dataset doesn't. Z3PO inverts this: the 4B's weights are frozen (never fine-tuned, never LoRA'd, never touched). What changes is what the model *reads*. Every correction, every decision, every new paper added via `add_to_vault` is a targeted edit to 79 markdown files. The model doesn't learn. The vault learns. The model just reads the vault more carefully.
+In standard ML, learning = weight update. The model's parameters change; the dataset doesn't. Z3PO inverts this: the 4B's weights are frozen (never fine-tuned, never LoRA'd, never touched). What changes is what the model *reads*. Every correction, every decision, every new paper added via `add_to_vault` is a targeted edit to 83 markdown files. The model doesn't learn. The vault learns. The model just reads the vault more carefully.
 
 **Why this matters:** The obvious assumption is "the model needs to be updated." Fine-tune, LoRA, RLHF. All of those require GPU compute, training loops, and a dataset. None of them are possible on a 16-CU iGPU with 18 GB shared RAM. The vault-as-weight-update framing is not a metaphor — it is the only learning mechanism that fits the hardware constraint. And it works: 2/2 integration test, 0 guard flags across 540 samples, 30/30 perturbation.
 
@@ -462,7 +512,7 @@ In standard ML, learning = weight update. The model's parameters change; the dat
 | Catastrophic forgetting | Rolling summary dropping decisions | Fixed by Module 10 (write to vault) |
 | Experience replay | Re-embed after every correction | New value immediately retrievable |
 | Inference | RAG retrieval + 4B synthesis | The frozen model reads the updated vault |
-| Training data | The 79 notes (curated, git-versioned) | Not a dataset — a knowledge base with provenance |
+| Training data | The 83 notes (curated, git-versioned) | Not a dataset — a knowledge base with provenance |
 
 **What it does NOT do:** It does not change the model's priors. The 4B still thinks `1.76e-07` is `0.00000`. It still hedges on output format during thinking mode. It still garbles "X is A, not B" into "A is B." The vault cannot fix parametric behavior. It can only *override* it with retrieved context — and the confidence guard catches the cases where the override fails.
 
