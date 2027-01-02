@@ -1,7 +1,7 @@
 
 # ml-lab
 
-Last updated: 2027-01-01 — V1.3. 4-path router (general/lookup/vault/reasoning). 6 tools. add_to_vault, update_note. test_correction 2/2. 29/30 perturbation (±1). 0 guard flags (540 samples). 17/18 quality._
+Last updated: 2027-01-01 — V1.4. 4-path router (general/lookup/vault/reasoning). 6 tools. 6-topic pre-filter. Self-quiz 15/15. 29/30 perturbation (±1). 12/12 FLIP. 0 guard flags (540 samples). 17/18 quality. 14 modules._
 
 ## Local-first machine learning experiments. No cloud dependencies.
 
@@ -109,7 +109,7 @@ python reinforce_cartpole.py
 │       │     └── reasoning → R1 8B direct synthesis (~76s)       │
 │       │                                                         │
 │       ├── Knowledge (RAG)                                       │
-│       │     ├── notes/ (79 .md files, flat)                     │
+│       │     ├── notes/ (83 .md files, flat)                     │
 │       │     ├── embed.py (chunk 600, nomic-embed-text 768-dim)  │
 │       │     ├── retrieve.py (top-5 chunks)                      │
 │       │     ├── rerank.py (Module 10c: cross-encoder, 62ms)     │
@@ -145,7 +145,7 @@ python reinforce_cartpole.py
 │             └── Nightly arXiv watcher                          │
 │                                                                │
 │  Notes vault (~/projects/ml-lab/notes/)                        │
-│       ├── 79 .md files (index.md, log.md, [[wikilinks]])       │
+│       ├── 83 .md files (index.md, log.md, [[wikilinks]])       │
 │       ├── Decisions.md, Pinned.md, Corrections.md              │
 │       └── GPU-Issue.md, Confidence_Guard.md, etc.              │
 │                                                                │
@@ -169,7 +169,7 @@ python reinforce_cartpole.py
 ```
 notes/*.md (77 files, flat)
     → embed.py (chunk 600 chars, paragraph-aware + nomic-embed-text 768-dim)
-    → ChromaDB (persistent, file-based, no server, 703 chunks)
+    → ChromaDB (persistent, file-based, no server, 529 chunks)
     → retrieve.py (top-5 most relevant chunks)
     → generate.py (injects context → Z3PO via Ollama → answer)
 
@@ -179,7 +179,7 @@ notes/*.md (77 files, flat)
 - **`embed.py`** — chunks source files from `data/` (symlink → `notes/`), runs through `nomic-embed-text` (274 MB), stores in ChromaDB at `checkpoints/vector_db`
 - **`retrieve.py`** — takes a question, queries ChromaDB, returns top-5 chunks
 - **`generate.py`** — takes retrieved chunks + question, calls Ollama, returns Z3PO's answer
-- **Vector store:** 703 chunks, cosine similarity, collection name `wiki`
+- **Vector store:** 529 chunks, cosine similarity, collection name `wiki`
 
 > **Note:** `tools/` contains an earlier iteration of the RAG scripts. `bandits/` versions are the active ones.
 
@@ -189,7 +189,7 @@ Why the system is shaped the way it is. The reasoning behind each architectural 
 
 ### Why RAG and not fine-tuning
 
-The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 79 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
+The 4B model already knows language, math, physics, and general facts. Fine-tuning would overwrite that with 83 notes of project-specific content. RAG keeps the model general knowledge intact and only injects vault-specific context when relevant. One source of truth (the vault), two consumers (human + agent).
 
 ### Why a confidence guard
 
@@ -844,7 +844,7 @@ _What's novel vs. what's implemented from published work._
 | FLIP eval: 4B extracts values from narrative but fails on bare config numerics | Empirical discovery | Identifies the exact boundary of what 4B can ground. Same failure mode as scientific notation, different surface. |
 | 4B RAG variance: ±4/30 run-to-run. Single eval run is not a reliable signal. | Empirical discovery | No published RAG benchmark reports run-to-run variance for small models. Report as range, not point estimate. |
 | Rule-based confidence guard (number-grounding) catches parametric override post-hoc | Mechanism | If answer's numbers aren't in retrieved context → flag. Catches the exact failure mode of Key Discovery 10. |
-| Random forest model router: 665 samples, 10 features, 4B vs R1 per query. New model = new row. | Mechanism | Model escalation without architecture redesign. The router is the scaling story. |
+| Random forest model router: 701+ samples, 10 features, 4B vs R1 per query. New model = new row. | Mechanism | Model escalation without architecture redesign. The router is the scaling story. |
 | R1 8B has no tool calling (chat template lacks tool-call tokens). Direct-synthesis path: pre-retrieved context, no ReAct, think=False. | Empirical discovery + mechanism | Ollama 0.40.26 stricter parser exposed it. 169s → 76s with think=False. The router's second dimension: model AND path. |
 | Lookup path: 76% of a vault lookup was the model deciding to call rag_search. 4th routing path skips ReAct for ≤10-word queries. 21.6s → 6.5s. | Empirical discovery + mechanism | Latency breakdown revealed the tax. The fix is routing, not model speed. |
 | Temperature=0 on final synthesis: perturbation variance ±4 → ±1. Zero cost. The vault is the source of truth — no benefit to sampling diversity on a retrieval-grounded answer. | Empirical discovery | Combined with TL;DR anchor lines, stable failures became unstable instead of permanent. |
@@ -868,8 +868,8 @@ _What's novel vs. what's implemented from published work._
 ├── .venv/                    # Python 3.14 virtual environment
 ├── data → notes/             # Symlink (embed.py reads from here)
 ├── checkpoints/
-│   └── vector_db/            # ChromaDB persistent store (703 chunks)
-├── notes/                    # Notes vault + RAG source (79 .md files)
+│   └── vector_db/            # ChromaDB persistent store (529 chunks)
+├── notes/                    # Notes vault + RAG source (83 .md files)
 │   ├── index.md              # Catalog
 │   ├── log.md                # Changelog (newest first)
 │   ├── EpsilonGreedy.md
@@ -1003,7 +1003,7 @@ _What's novel vs. what's implemented from published work._
 
 A local-first personal agent that:
 
-- **Knows your stuff** (79 notes, 703 chunks, RAG retrieval)
+- **Knows your stuff** (83 notes, 529 chunks, RAG retrieval)
 - **Remembers across sessions** (rolling summary + ChromaDB session store)
 - **Corrects itself** (detects "no, that's wrong" → logs → re-embeds → next retrieval pulls the fix)
 - **Logs decisions** (detects constraints → writes to Decisions.md → re-embeds → survives summarization)
@@ -1120,6 +1120,30 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | Tools | 3 | **6** |
 | Router paths | 2 | **4** |
 
+## V1.4 Test Lock-in (Jan 1)
+
+| Test | V1.3 | V1.4 |
+|------|------|------|
+| Perturbation | 30/30 (±1) | **29/30 (±1)** |
+| Self-quiz | — | **15/15** |
+| Guard | 0 / 540 | **0 / 540** |
+| FLIP | 11/12 (±1) | **12/12** |
+| Quality | 17/18 | 17/18 |
+| Memory | PASS | PASS |
+| Correction (integration) | 2/2 | **2/2** + auto-test gen |
+| Tools | 6 | **6** |
+| Router paths | 4 | **4** (RF, 701+ samples) |
+| Topics | — | **6** |
+| Automation | 8 modules | **12+ modules** |
+| Self-diagnosis | — | **retrieval vs generation** |
+| Smart rollback | Blind revert | **Diagnosis-aware** |
+| Notes | 77 | **83** |
+| Quality | 17/18 | 17/18 |
+| Memory | PASS | PASS |
+| Correction (integration) | — | **2/2** |
+| Tools | 3 | **6** |
+| Router paths | 2 | **4** |
+
 ### Stack (data-flow order)
 
 | Layer | What |
@@ -1128,7 +1152,7 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | OS / Driver | Linux, Mesa/RADV (Vulkan) |
 | Inference runtime | Ollama 0.40.26 (llamacpp runner, Vulkan, 100% GPU) |
 | Models | qwen3.5:4b (default), deepseek-r1:8b (reasoning), nomic-embed-text (embeddings) |
-| Vector store | ChromaDB 1.5.9 (file-based, 703 chunks) |
+| Vector store | ChromaDB 1.5.9 (file-based, 529 chunks, 6 topics) |
 | Reranker | ms-marco-MiniLM-L6-v2 (cross-encoder, 62ms CPU) |
 | Router | Random forest (router.pkl, 10 features, 4-path) |
 | Guard | guard.py (number-grounding, correction_hint) |
@@ -1139,6 +1163,6 @@ _Documented: 2026-12-07 — independent implementation, external parallel noted 
 | RL library | stable-baselines3 |
 | Analysis | DuckDB (CSV to SQL to DataFrame) |
 | Verification | sympy (math checks) |
-| Vault | 79 .md files, git-versioned, wikilinks |
+| Vault | 83 .md files, git-versioned, wikilinks, 6 topics |
 | Automation | inotify auto-embed, arXiv watcher (self-directed), thermal watchdog, weekly digest, perf alert, auto-perturbation, vault health score, z3po-stats, gap detection, auto-sync docs |
 | VCS | Git to GitHub (Cosmikid/ml-lab) |
