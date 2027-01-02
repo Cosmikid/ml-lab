@@ -14,3 +14,18 @@ timestamp,note,query,pass
 2027-01-01 21:29,SingularityNET,Who founded SingularityNET?,True
 2027-01-01 21:29,SingularityNET,Which blockchain did SingularityNET migrate from in 2020-202,True
 2027-01-01 21:29,SingularityNET,What specific technology did Dr. Goertzel praise as superior,True
+2027-01-01 21:43,z3po-api-startup,What command is used to activate the virtual environment?,True
+2027-01-01 21:43,z3po-api-startup,Which port is assigned to the agent?,True
+2027-01-01 21:43,z3po-api-startup,What package must be installed if uvicorn is missing from th,True
+2027-01-01 21:43,Robotics,What are the four main components of the robotics core loop?,True
+2027-01-01 21:43,Robotics,How many degrees of freedom does a 6-axis arm have?,True
+2027-01-01 21:43,Robotics,Which sensors are listed as part of the sense step in the co,True
+2027-01-01 21:43,Engineering,What is the key math for Mechanical engineering?,True
+2027-01-01 21:43,Engineering,Which field builds aircraft and rockets?,True
+2027-01-01 21:43,Engineering,What does Electrical engineering focus on building?,True
+2027-01-01 21:43,Proximal_Policy_Optimization_Algorithms,Who are the authors of the Proximal Policy Optimization Algo,True
+2027-01-01 21:43,Proximal_Policy_Optimization_Algorithms,What date was the paper published?,True
+2027-01-01 21:43,Proximal_Policy_Optimization_Algorithms,What is the arXiv identifier for this work?,True
+2027-01-01 21:43,a2c_cartpole,What is the learning rate used in the custom A2C implementat,True
+2027-01-01 21:43,a2c_cartpole,How many seconds did the SB3 A2C run take to complete 50k ti,True
+2027-01-01 21:43,a2c_cartpole,What is the dimension size of the hidden layer in the Actor ,True

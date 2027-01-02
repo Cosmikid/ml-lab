@@ -37,6 +37,93 @@ def generate_questions(note_name, note_text):
     lines = [l.strip() for l in result.get("response", "").strip().split("\n") if l.strip() and len(l.strip()) > 10]
     return lines[:N_QUESTIONS]
 
+def check_disambiguation(note_name, note_text, answer):
+    """Check if the answer contradicts the note's TL;DR. If yes, append a disambiguation line."""
+    import urllib.request
+    # Extract TL;DR (first line starting with > TL;DR)
+    tldr = ""
+    for line in note_text.split("\n"):
+        if line.strip().startswith("> TL;DR"):
+            tldr = line.strip()
+            break
+    if not tldr:
+        return False
+
+    prompt = (
+        "A RAG system retrieved this note and generated an answer. "
+        "Does the answer contradict or misinterpret the note's specific meaning? "
+        "Answer ONLY YES or NO.\n\n"
+        f"NOTE TL;DR: {tldr}\n"
+        f"ANSWER: {answer[:300]}"
+    )
+    payload = json.dumps({
+        "model": "qwen3.5:4b",
+        "prompt": prompt,
+        "stream": False,
+        "think": False,
+        "options": {"temperature": 0, "num_predict": 10}
+    })
+    req = urllib.request.Request(
+        "http://localhost:11434/api/generate",
+        data=payload.encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            result = json.loads(resp.read())
+        verdict = result.get("response", "").strip().upper()
+    except Exception:
+        return False
+
+    if "YES" not in verdict:
+        return False
+
+    # Generate disambiguation line
+    prompt2 = (
+        "The RAG answer contradicted the note's meaning. Write a single disambiguation line "
+        "starting with '> ⚠ Disambiguation:' that clarifies what this term means IN THIS VAULT "
+        "vs the common/alternative meaning. Max 20 words. No preamble.\n\n"
+        f"NOTE: {note_text[:400]}\n"
+        f"WRONG ANSWER: {answer[:200]}"
+    )
+    payload2 = json.dumps({
+        "model": "qwen3.5:4b",
+        "prompt": prompt2,
+        "stream": False,
+        "think": False,
+        "options": {"temperature": 0, "num_predict": 100}
+    })
+    req2 = urllib.request.Request(
+        "http://localhost:11434/api/generate",
+        data=payload2.encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req2, timeout=30) as resp:
+            result2 = json.loads(resp.read())
+        disambig = result2.get("response", "").strip()
+    except Exception:
+        return False
+
+    if not disambig or len(disambig) < 15:
+        return False
+
+    # Append to note
+    note_path = NOTES / f"{note_name}.md"
+    if note_path.exists():
+        with open(note_path, "a") as f:
+            f.write(f"\n{disambig}\n")
+        # Re-embed
+        import subprocess
+        subprocess.run(
+            ["python", "bandits/embed.py"],
+            cwd=PROJECT,
+            capture_output=True, text=True, timeout=120
+        )
+        print(f"         ⚠ DISAMBIGUATION ADDED to {note_name}.md")
+    return True
+
+
 def main():
     from react_agent import run_react
 
@@ -63,6 +150,8 @@ def main():
             ok = a is not None and len(a.strip()) > 20
             passed += ok
             results.append({"note": note_file.stem, "query": q[:60], "pass": ok, "answer_len": len(a) if a else 0})
+            if not ok:
+                check_disambiguation(note_file.stem, note_text, a if a else "")
             status = "✓" if ok else "✗"
             print(f"  {status} [{note_file.stem}] {q[:50]}...")
             time.sleep(1)
