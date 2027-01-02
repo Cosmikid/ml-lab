@@ -10,6 +10,7 @@ import chromadb
 DATA_DIR = Path(__file__).parent.parent / "data"
 CHROMA_DIR = Path(__file__).parent.parent / "checkpoints" / "vector_db"
 ONTOLOGY_PATH = Path(__file__).parent.parent / "ontology.json"
+TOPICS_PATH = Path(__file__).parent.parent / "notes" / "topics.json"
 CHUNK_SIZE = 600
 COLLECTION_NAME = "wiki"
 OLLAMA_URL = "http://localhost:11434"
@@ -17,6 +18,11 @@ OLLAMA_URL = "http://localhost:11434"
 
 def load_ontology() -> dict:
     with open(ONTOLOGY_PATH) as f:
+        return json.load(f)
+
+
+def load_topics() -> dict:
+    with open(TOPICS_PATH) as f:
         return json.load(f)
 
 
@@ -35,15 +41,18 @@ def chunk_text(text: str, chunk_size: int = CHUNK_SIZE) -> list[str]:
     return chunks
 
 
-def get_metadata(source_file: str, ontology: dict) -> dict:
+def get_metadata(source_file: str, ontology: dict, topics: dict) -> dict:
     file_to_module = ontology["file_to_module"]
     module = file_to_module.get(source_file, 0)
     modules = ontology["modules"]
     prereqs = modules.get(str(module), {}).get("prerequisites", [])
+    note_name = source_file.removesuffix(".md")
+    topic = topics.get(note_name, "misc")
     return {
         "module": module,
         "source_file": source_file,
         "prerequisites": json.dumps(prereqs),
+        "topic": topic,
     }
 
 
@@ -62,6 +71,7 @@ def embed(texts: list[str]) -> list[list[float]]:
 
 def main():
     ontology = load_ontology()
+    topics = load_topics()
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
@@ -78,7 +88,7 @@ def main():
         chunks = chunk_text(text)
         for i, chunk in enumerate(chunks):
             all_chunks.append(chunk)
-            all_metadatas.append(get_metadata(source_name, ontology))
+            all_metadatas.append(get_metadata(source_name, ontology, topics))
             all_ids.append(f"{source_name}::{i}")
 
     print(f"Chunked {len(all_chunks)} chunks from {len(list(DATA_DIR.glob('*.md')))} files")
@@ -98,7 +108,7 @@ def main():
     )
 
     print(f"✓ Upserted {len(all_chunks)} chunks into '{COLLECTION_NAME}'")
-    print(f"  Modules represented: {sorted({m['module'] for m in all_metadatas})}")
+    print(f"  Topics represented: {sorted({m['topic'] for m in all_metadatas})}")
 
 
 if __name__ == "__main__":
