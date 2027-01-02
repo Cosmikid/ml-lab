@@ -36,6 +36,34 @@ def run_perturbation():
         results.append({"type": ttype, "query": q, "pass": ok, "missing": missing, "latency_s": elapsed})
         if not ok:
             print(f"  FAIL [{ttype}] Q{i}: {q[:50]}... missing={missing} ({elapsed:.1f}s)")
+            # Self-diagnosis (#71)
+            from retrieve import retrieve as _ret, classify_topic as _ct
+            _topic = _ct(q)
+            _chunks = _ret(q, n_results=3, topic=_topic)
+            if not _chunks:
+                _diag = "retrieval_miss (no chunks returned)"
+            else:
+                _top_text = _chunks[0]["text"].lower()
+                _top_dist = _chunks[0]["distance"]
+                _top_src = _chunks[0]["source_file"]
+                _has_answer = all(e.lower() in _top_text for e in expected)
+                if _has_answer:
+                    _diag = f"generation_error (answer in top chunk: {_top_src}, d={_top_dist:.3f})"
+                elif _top_dist > 0.5:
+                    _diag = f"retrieval_miss (d={_top_dist:.3f} > 0.5, topic={_topic})"
+                else:
+                    _diag = f"retrieval_miss (wrong chunk: {_top_src}, d={_top_dist:.3f}, topic={_topic})"
+            print(f"         DIAG: {_diag}")
+            # Log to CSV
+            import datetime as _dt
+            _diag_log = Path(__file__).parent / "failure_diagnosis.csv"
+            _is_new = not _diag_log.exists()
+            with open(_diag_log, "a") as _f:
+                if _is_new:
+                    _f.write("timestamp,type,query,diagnosis
+")
+                _f.write(f"{_dt.datetime.now().strftime('%Y-%m-%d %H:%M')},{ttype},{q[:60]},{_diag}
+")
     return passed, len(tests), results
 
 def main():
