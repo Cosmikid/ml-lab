@@ -226,7 +226,23 @@ def update_note(note_name: str, old_text: str, new_text: str) -> str:
     )
     if result.returncode != 0:
         return f"OK: replaced '{old_text[:40]}' with '{new_text[:40]}' in {note_name}. WARNING: re-embed failed ({result.stderr[:100]}). Run 'book' manually."
-    return f"OK: replaced '{old_text[:40]}' with '{new_text[:40]}' in {note_name}. Re-embedded."
+
+    # Auto-generate perturbation test from correction (#70)
+    import datetime
+    test_file = Path(__file__).parent / "correction_tests.json"
+    tests = json.loads(test_file.read_text()) if test_file.exists() else []
+    # Derive a query from the note name + corrected value
+    query = f"What is the correct value for {old_text[:30].strip()} in {note_name.replace('.md','')}?"
+    tests.append({
+        "type": "FLIP",
+        "query": query,
+        "expected": [new_text[:30].strip()],
+        "tag": f"correction_{datetime.datetime.now().strftime('%Y-%m-%d')}",
+        "note": note_name
+    })
+    test_file.write_text(json.dumps(tests, indent=2))
+
+    return f"OK: replaced '{old_text[:40]}' with '{new_text[:40]}' in {note_name}. Re-embedded. Test auto-generated."
 
 
 

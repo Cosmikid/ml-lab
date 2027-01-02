@@ -10,6 +10,14 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 def run_perturbation():
     from test_perturbation import tests
+    # Merge auto-generated correction tests (#70)
+    import json as _json
+    from pathlib import Path as _P
+    _ct = _P(__file__).parent / "correction_tests.json"
+    if _ct.exists():
+        _extra = _json.loads(_ct.read_text())
+        for _t in _extra:
+            tests.append((_t["type"], _t["query"], _t["expected"]))
     from react_agent import run_react
     passed = 0
     results = []
